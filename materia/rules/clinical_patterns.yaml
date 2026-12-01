@@ -709,6 +709,13 @@ patterns:
         weight: 0.08
         note: "Iodine deficiency can accompany a raised TSH."
     against: []
+    # Shown on a coverage row when this rule was checked and did not fire, next to the
+    # numbers that were compared. A dilute sample understates iodine, so the corrected
+    # value is the interpretable one and the raw value is deliberately not used.
+    no_match_note: >-
+      A urine iodine result is reported per litre, so a dilute sample understates it. The
+      creatinine-corrected value is the interpretable one, and the uncorrected value is only
+      used when the report prints no corrected value.
     confirm:
       - "Review dietary iodine first: iodized salt, seafood, dairy and eggs are the main sources."
       - "Very high iodine intake can also reduce thyroid function; do not supplement without review."

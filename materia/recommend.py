@@ -602,7 +602,7 @@ def coverage_report(
     it: a finding can be interpreted, checked-and-not-matched, or have no rule at all.
     "We looked and found nothing" and "we have no rule for this" must never look the same.
     """
-    from .clinical import rule_reach
+    from .clinical import explain_rule, rule_reach
 
     reach = rule_reach()
     fired_ids = {pattern.id for pattern in patterns}
@@ -613,13 +613,36 @@ def coverage_report(
         if hits:
             fired[analyte] = hits
 
+    rules_by_id = {rule["id"]: rule for rule in load_patterns()}
+
+    def why_not(analyte: str) -> list[dict]:
+        """The checked rules that reached this analyte and did not fire, and why.
+
+        "Rule checked, no match" is honest but not usable on its own: the practitioner
+        needs the number that was compared. The sentences come from the same matcher that
+        made the decision.
+        """
+        out = []
+        for rule_id in sorted(reach.get(analyte, ())):
+            if rule_id in fired_ids:
+                continue
+            rule = rules_by_id.get(rule_id)
+            if rule is None:
+                continue
+            out.append({
+                "rule": rule_id,
+                "label": rule.get("label") or rule_id,
+                "note": rule.get("no_match_note") or "",
+                "criteria": explain_rule(rule, findings),
+            })
+        return out
+
     # A proposed rule that has not fired is still a rule that reaches an analyte: the
     # coverage report says so without pretending it interpreted anything.
     proposed: dict[str, set[str]] = {}
     if candidates:
-        rule_by_id = {rule["id"]: rule for rule in load_patterns()}
         for candidate in candidates:
-            rule = rule_by_id.get(candidate.id)
+            rule = rules_by_id.get(candidate.id)
             if rule is None:
                 continue
             for analyte in pattern_analytes(rule):
@@ -652,6 +675,7 @@ def coverage_report(
             "rules": sorted(reach.get(f.canonical, ())),
             "candidates": sorted(proposed.get(f.canonical, ())),
             "has_rule": f.canonical in reach,
+            "why": why_not(f.canonical) if status == "no_match" else [],
         })
 
     order = {"no_rule": 0, "no_match": 1, "interpreted": 2}

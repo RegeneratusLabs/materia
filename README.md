@@ -55,6 +55,7 @@ lipid panel outside the reference range (total and non-HDL, not only LDL).
   introduces a dose or citation outside the assessment is rejected.
 - Web app: `Lab review` → `What this means` → `Plan` (intake, patterns, options, withheld, gaps,
   sources, chat, accept/modify/reject, print) and a `Review cases` mode for clinician labelling.
+  A multi-page report is browsable page by page, and a value jumps back to the page it was read from.
 
 ## Quick start
 
@@ -136,7 +137,7 @@ CPU baseline. CPU runbook and measured results: [model-runbook.md](docs/model-ru
 .venv/bin/python scripts/audit_rules.py   # citations, doses, freshness, gaps
 ```
 
-- 186 tests.
+- 189 tests.
 - CPU chat, single-turn, **29/29 = 100% [88.3, 100.0]**:
   - Q8: 27 model answers, 2 rejected.
   - Q4: 23 model answers, 1 deterministic answer, 5 rejected.

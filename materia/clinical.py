@@ -533,6 +533,89 @@ def clear_patterns_cache() -> None:
     _PATTERNS = None
 
 
+def _explain(node, index: dict, names: dict[str, str], negated: bool = False) -> list[dict]:
+    """The criteria that decided a `when` node, with the nearest-miss branch for `any`.
+
+    For `any`, the branch the report came closest to satisfying is the one that explains
+    the non-match; listing every branch's misses would show comparisons the engine never
+    needed to make.
+    """
+    if isinstance(node, list):
+        out: list[dict] = []
+        for item in node:
+            out.extend(_explain(item, index, names, negated))
+        return out
+    if not isinstance(node, dict):
+        return []
+    if "any" in node:
+        branches = [_explain(child, index, names, negated) for child in node["any"]]
+        branches = [branch for branch in branches if branch] or [[]]
+        return min(branches, key=lambda branch: sum(0 if e["ok"] else 1 for e in branch))
+    if "all" in node:
+        out = []
+        for child in node["all"]:
+            out.extend(_explain(child, index, names, negated))
+        return out
+    if "not" in node:
+        return _explain(node["not"], index, names, not negated)
+    return [_explain_leaf(node, index, names, negated)]
+
+
+def explain_rule(rule: dict, findings: list["Finding"]) -> list[dict]:
+    """The criteria that decided a rule's `when` block, each with a readable sentence.
+
+    The match itself is decided by `_match_criterion` / `_match_node`, so an explanation can
+    never disagree with the decision. What this adds is the number, the interval and the
+    printed analyte name: a coverage row that says only "rule checked, no match" leaves the
+    practitioner guessing what was compared and with what.
+    """
+    index = _finding_map(findings)
+    names = {analyte.id: analyte.name for analyte in load_catalog()}
+    return _explain(rule.get("when") or {}, index, names)
+
+
+def _explain_leaf(criterion: dict, index: dict, names: dict[str, str], negated: bool) -> dict:
+    analyte_id = criterion.get("analyte")
+    name = names.get(analyte_id) or str(analyte_id or "criterion").replace("_", " ")
+    finding = index.get(analyte_id) if analyte_id else None
+    ok, _reason = _match_criterion({"not": criterion} if negated else criterion, index)
+    return {
+        "analyte": analyte_id,
+        "name": name,
+        "ok": bool(ok),
+        "negated": negated,
+        "missing": bool(analyte_id) and finding is None,
+        "value": None if finding is None else finding.value,
+        "unit": None if finding is None else finding.unit,
+        "sentence": _criterion_sentence(criterion, finding, name),
+    }
+
+
+def _criterion_sentence(criterion: dict, finding: "Finding | None", name: str) -> str:
+    """What the criterion asked for, and what the report actually printed."""
+    if finding is None:
+        return f"{name} is not on this report"
+    if finding.value is None:
+        return f"{name} has no numeric value"
+    value = f"{finding.value:g} {finding.unit}".strip()
+    if "ref" in criterion:
+        ref = criterion["ref"]
+        if ref == "low":
+            if finding.ref_low is None:
+                return f"{name} has no low limit to compare with"
+            return f"{name} {value} is not below {finding.ref_low:g} {finding.unit}".strip()
+        if ref == "high":
+            if finding.ref_high is None:
+                return f"{name} has no high limit to compare with"
+            return f"{name} {value} is not above {finding.ref_high:g} {finding.unit}".strip()
+        return f"{name} {value} is not inside the lab interval"
+    if "op" in criterion:
+        return f"{name} {value} is not {criterion.get('op')} {criterion.get('value')}"
+    if criterion.get("present") is False:
+        return f"{name} is present"
+    return f"{name} is on this report"
+
+
 def _collect_analytes(node, out: set[str]) -> None:
     if isinstance(node, list):
         for item in node:

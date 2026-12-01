@@ -400,3 +400,65 @@ def test_unitless_results_do_not_go_to_review_for_a_missing_unit():
         "2026-01-01",
     )
     assert "no unit" in row["issues"]
+
+
+def _two_page_report(tmp_path, *, table_on_second_page: bool = False):
+    """A 2-page PDF whose second page is a cover, not a table."""
+    import pymupdf
+
+    header = [
+        "Synthetic Pathology Report", "Lab ID 000000000",
+        "Collected 19/12/2025 08:02", "These results may be an incomplete extract.",
+    ]
+    table = ["Test Name", "Result", "Reference", "Interval", "Units"]
+    first = header + ["Biochemistry"] + table + ["Sodium", "140", "135 - 145", "mmol/L"]
+    second = header + (["Interpretation"] + ["This page carries no table."] if not table_on_second_page
+                       else ["Lipid Profile"] + table + ["HDL", "1.63", ">0.89", "mmol/L"])
+    path = tmp_path / "report.pdf"
+    doc = pymupdf.open()
+    for lines in (first, second):
+        page = doc.new_page()
+        y = 72
+        for line in lines:
+            page.insert_text((72, y), line, fontsize=11)
+            y += 16
+    doc.save(str(path))
+    doc.close()
+    return path
+
+
+def test_a_page_without_a_table_can_still_be_viewed(tmp_path, monkeypatch):
+    """Extraction renders only the pages that carry a table; the rest must render on demand.
+
+    Before this, every page request for an unparsed page silently returned page 1, so a
+    16-page report appeared to have one page.
+    """
+    monkeypatch.setattr(server, "_run_ocr", lambda image: (_ for _ in ()).throw(AssertionError("OCR")))
+    path = _two_page_report(tmp_path)
+    payload = server._extract_upload("report.pdf", path.read_bytes(), "application/pdf")
+    session = server.SESSIONS[payload["session"]]
+    assert session["doc"]["page_count"] == 2
+    assert set(session["images"]) == {1}          # only the parsed page was rendered
+
+    rendered = server._session_page_image(session, 2)
+    assert rendered is not None and rendered.exists()
+    assert rendered.read_bytes().startswith(b"\x89PNG")
+    assert session["images"][2] == rendered       # cached, so a second view is free
+
+
+def test_page_endpoint_serves_the_requested_page_and_ignores_one_outside_the_report(tmp_path, live_server):
+    path = _two_page_report(tmp_path)
+    payload = server._extract_upload("report.pdf", path.read_bytes(), "application/pdf")
+    sid = payload["session"]
+
+    status, body, kind = get(f"{live_server}/api/lab/session/{sid}/page?page=2")
+    assert status == 200 and body.startswith(b"\x89PNG")
+    second = body
+
+    status, body, kind = get(f"{live_server}/api/lab/session/{sid}/page?page=1")
+    assert status == 200
+    assert body != second                          # page 2 really is a different image
+
+    # A page that does not exist falls back to the report's own page rather than failing.
+    status, body, kind = get(f"{live_server}/api/lab/session/{sid}/page?page=99")
+    assert status == 200 and body.startswith(b"\x89PNG")

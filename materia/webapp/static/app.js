@@ -225,12 +225,32 @@
     $("#meta-row").innerHTML = chips.map((chip) => `<span class="meta-chip">${esc(chip)}</span>`).join("");
   }
 
-  // A multi-page report shows the page the selected value was read from.
+  // A multi-page report opens on the page the selected value was read from, and a
+  // practitioner can page through the rest. Browsing wins until the next value is
+  // selected, which jumps back to the page that value came from.
+  function rowPage() {
+    const row = state.rows[state.selected];
+    return (row && row.page) || null;
+  }
+
+  function pageCount() {
+    const doc = state.report && state.report.doc;
+    return (doc && doc.page_count) || 0;
+  }
+
   function selectedPage() {
     const doc = state.report && state.report.doc;
     if (!doc || doc.sample) return null;
-    const row = state.rows[state.selected];
-    return (row && row.page) || doc.page_number || 1;
+    if (state.report.page) return state.report.page;
+    return rowPage() || doc.page_number || 1;
+  }
+
+  function goToPage(number) {
+    if (!state.report || !pageCount()) return;
+    const next = Math.min(Math.max(1, number), pageCount());
+    state.report.page = next;
+    renderReport();
+    renderBands();
   }
 
   function pageSrc() {
@@ -256,6 +276,17 @@
       ? `${doc.title || "Sample report"} — synthetic or public sample, not a patient record.`
       : `Page ${page || 1}${doc.page_count ? ` of ${doc.page_count}` : ""} of the uploaded lab report.`;
     $("#open-full-page").href = pageSrc();
+    const nav = $("#page-nav");
+    if (nav) {
+      const total = doc.page_count || 0;
+      const current = page || 1;
+      nav.hidden = Boolean(doc.sample) || total < 2;
+      $("#page-label").textContent = total ? `Page ${current} of ${total}` : `Page ${current}`;
+      $("#page-prev").disabled = current <= 1;
+      $("#page-next").disabled = !total || current >= total;
+      $("#page-prev").setAttribute("aria-disabled", String(current <= 1));
+      $("#page-next").setAttribute("aria-disabled", String(!total || current >= total));
+    }
     $("#provenance-chip").textContent = doc.provenance || "Read locally";
     $("#mode-chip").textContent = doc.sample ? "Sample report" : "Your report";
     $("#footer-note").textContent = doc.sample
@@ -265,6 +296,16 @@
 
   function renderBands() {
     const row = state.rows[state.selected];
+    // The bands are positioned as a percentage of the page the row was read from, so a
+    // page the practitioner has browsed to must not carry that row's highlight.
+    const shown = selectedPage();
+    const where = rowPage();
+    if (row && where && shown && shown !== where) {
+      $("#bands").innerHTML = "";
+      $("#highlight-caption").textContent = `${row.analyte} is on page ${where}`;
+      $("#report-help").textContent = `Browsing page ${shown}. Select the value to jump back to page ${where}.`;
+      return;
+    }
     if (!row || row.y == null) {
       $("#bands").innerHTML = "";
       $("#highlight-caption").textContent = row ? `${row.analyte} selected` : "—";
@@ -670,10 +711,23 @@
     const rows = (cov.items || []).map(item => {
       const shown = item.value == null ? "—" : `${item.limit ? esc(item.limit) : ""}${Number(item.value)}`;
       const state = status[item.status] || { text: item.status, variant: "muted" };
+      // "Rule checked, no match" on its own leaves the practitioner guessing what was
+      // compared. The engine sends the numbers it compared, so show them. A rule that did
+      // not fire is not in assessment.patterns, so its label comes from the coverage entry.
+      const missed = (item.why || []).map(entry => {
+        const compared = (entry.criteria || [])
+          .filter(criterion => !criterion.ok && !criterion.negated)
+          .map(criterion => criterion.sentence);
+        return [...compared, ...(entry.note ? [entry.note] : [])];
+      }).flat();
+      const stop = (text) => /[.!?]$/.test(String(text).trim()) ? String(text).trim() : `${String(text).trim()}.`;
+      const checkedLabels = (item.why || []).length
+        ? (item.why || []).map(entry => entry.label)
+        : (item.rules || []).map(labelFor);
       const detail = item.status === "interpreted"
         ? (item.patterns || []).map(labelFor).join(", ")
         : item.status === "no_match"
-          ? `Rule ${(item.rules || []).map(labelFor).join(", ")} was checked and did not match.`
+          ? [...new Set([`${checkedLabels.join(", ")} was checked and did not match.`, ...missed.map(stop)])].join(" ")
           : "No rule covers this analyte yet, so nothing is inferred from it.";
       return `<div class="coverage-row">
         <span class="coverage-name">${esc(item.analyte)} <b>${shown}</b> <small>${esc(item.unit || "")}</small></span>
@@ -1188,9 +1242,13 @@
   }
 
   document.addEventListener("click", event => {
+    if (event.target.closest("#page-prev")) { goToPage((selectedPage() || 1) - 1); return; }
+    if (event.target.closest("#page-next")) { goToPage((selectedPage() || 1) + 1); return; }
     const select = event.target.closest("[data-select]");
     if (select) {
       state.selected = Number(select.dataset.select);
+      // Choosing a value means "show me where this came from", so browsing stops here.
+      if (state.report) state.report.page = null;
       renderReport();
       renderBands();
       renderList();

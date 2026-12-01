@@ -452,10 +452,31 @@ def _extract_upload(filename: str, data: bytes, content_type: str) -> dict:
         "doc": doc,
         "rows": clean_rows,
         "dir": work,
+        "source": source,
         "images": images,
         "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     return {"session": session, "sample": False, "doc": doc, "rows": clean_rows}
+
+
+def _session_page_image(session: dict, number: int) -> Path | None:
+    """The image for one page of an uploaded report, rendered on first request.
+
+    Extraction only renders the pages that carried a table, so a 16-page report had one
+    viewable page and every other page request silently returned page 1. Rendering is a
+    pymupdf call with no model involved, so any page can be produced on demand.
+    """
+    images = session.setdefault("images", {})
+    if number in images:
+        return images[number]
+    source = session.get("source")
+    work = session.get("dir")
+    if not source or work is None or Path(source).suffix.lower() != ".pdf":
+        return None
+    with OCR_LOCK:
+        target = ocr.render_page(source, number, Path(work) / "pages")
+    images[number] = target
+    return target
 
 
 def _status_payload() -> dict:
@@ -614,12 +635,20 @@ class Handler(BaseHTTPRequestHandler):
                     if not session or not images:
                         self.send_error_json("Session not found.", HTTPStatus.NOT_FOUND)
                         return
+                    doc = session["doc"]
                     wanted = parse_qs(parsed.query).get("page", [None])[0]
                     try:
-                        number = int(wanted) if wanted else session["doc"].get("page_number", 1)
+                        number = int(wanted) if wanted else doc.get("page_number", 1)
                     except (TypeError, ValueError):
-                        number = session["doc"].get("page_number", 1)
-                    target = images.get(number) or images[sorted(images)[0]]
+                        number = doc.get("page_number", 1)
+                    # A page outside the report is a bad request, not a reason to show a
+                    # different page while the caption claims otherwise.
+                    total = doc.get("page_count") or 0
+                    if total and not 1 <= number <= total:
+                        number = doc.get("page_number") or 1
+                    target = _session_page_image(session, number)
+                    if target is None:
+                        target = images.get(doc.get("page_number", 1)) or images[sorted(images)[0]]
                     self.send_file(Path(target))
                     return
             if path.startswith("/api/"):

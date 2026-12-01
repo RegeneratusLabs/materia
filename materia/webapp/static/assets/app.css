@@ -305,6 +305,23 @@
     border-color: rgba(180, 115, 90, .55);
     box-shadow: 0 0 0 2px rgba(180, 115, 90, .08);
   }
+  .page-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 4px 0;
+  }
+  .page-nav[hidden] { display: none; }
+  .page-nav .quiet-link { padding: 0; border: 0; background: none; font-size: 11px; }
+  .page-nav .quiet-link:disabled { opacity: .35; cursor: default; }
+  .page-nav .quiet-link:disabled:hover { color: var(--muted); }
+  .page-count {
+    color: var(--faint);
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums;
+  }
   .report-foot {
     display: flex;
     align-items: center;

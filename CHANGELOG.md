@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased — 2026-12-01
+
+Follow-up to the 2026-11-28 round, closing the two gaps it named as unfinished.
+
+- **Every page of a report is viewable.** Extraction renders only the pages that carry a
+  table, and the page endpoint answered any other page with page 1, so a 16-page report
+  looked like a one-page report. The session now keeps the uploaded file and renders a
+  requested page on demand (pymupdf, no model), clamping a page number outside the report
+  instead of quietly substituting a different page.
+- **Page navigation in the report card.** Previous/Next with "Page N of 16", disabled at
+  both ends. Browsing wins until a value is selected, which jumps back to the page that
+  value was read from, and a row highlight is not drawn on a page it does not belong to.
+- **"Rule checked, no match" now says what was compared.** The coverage row carries the
+  criteria that decided the non-match with the number and the lab interval, plus a curator
+  note where the reason is not obvious: urine iodine is reported per litre, so the
+  uncorrected 399 µg/L is deliberately not used when a corrected 155 µg/L is printed. The
+  sentences come from the same matcher that made the decision, and only the branch the
+  report came closest to satisfying is shown.
+- 189 tests, 73/73 contract checks.
+
 ## Unreleased — 2026-11-28
 
 Driven by a real 16-page NPAAC/Sonic Dx report (67 results) run through the web UI.

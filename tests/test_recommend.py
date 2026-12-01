@@ -552,3 +552,33 @@ def test_rule_loaders_are_cached_and_can_be_cleared():
     assert load_recommendations() is not rules
     assert load_patterns() == patterns          # and they reparse to the same rules
     assert load_recommendations() == rules
+
+
+def test_coverage_no_match_says_what_was_compared(conn):
+    """'Rule checked, no match' is not enough: the row carries the numbers compared.
+
+    The real panel's iodine case: the raw urine value is high, the creatinine-corrected
+    value is inside the interval, so the deficiency rule correctly does not fire. A row
+    that says only 'checked, no match' leaves the practitioner unable to tell that from a
+    rule that was never written.
+    """
+    rows = [
+        # the lab printed "H" on the raw value; there is no high limit to derive it from
+        {"analyte": "Urine iodine", "value": 399, "unit": "µg/L", "flag": "H",
+         "ref_low": 100, "ref_high": None},
+        {"analyte": "Creat Corr. Iodine", "value": 155, "unit": "µg/L", "ref_low": 100, "ref_high": None},
+    ]
+    a = recommend(rows, intake={"age": 35, "sex": "male"}, conn=conn)
+    item = next(i for i in a.coverage["items"] if i["canonical"] == "urine_iodine")
+    assert item["status"] == "no_match"
+    assert [entry["rule"] for entry in item["why"]] == ["iodine_low"]
+    entry = item["why"][0]
+    assert entry["label"] == "Low iodine intake pattern"
+    assert "dilute" in entry["note"]
+    sentences = " ".join(c["sentence"] for c in entry["criteria"] if not c["ok"])
+    assert "155" in sentences and "not below" in sentences
+    assert "Creatinine-corrected urine iodine" in sentences   # the catalogue's own name
+    # Only the branch that decided the non-match is shown, not every branch in the rule.
+    assert len(entry["criteria"]) == 1
+    # An item with no checked rule explains nothing rather than pretending to.
+    assert all(i["why"] == [] for i in a.coverage["items"] if i["status"] != "no_match")
