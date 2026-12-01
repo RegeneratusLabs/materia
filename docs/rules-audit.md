@@ -1,7 +1,7 @@
 # materia — rule audit
 
-**Patterns:** 24 · **Options:** 31 · **Critical values:** 9
-**Grades:** {'B': 24, 'A': 1, 'C': 6} · **Kinds:** {'nutrient': 7, 'herb': 3, 'lifestyle': 5, 'referral': 16}
+**Patterns:** 28 · **Options:** 35 · **Critical values:** 9
+**Grades:** {'B': 27, 'A': 1, 'C': 7} · **Kinds:** {'nutrient': 7, 'herb': 3, 'lifestyle': 6, 'referral': 19}
 **Stale evidence (> 5 years):** 0
 
 ## Options
@@ -39,6 +39,10 @@
 | thrombocytopenia-review | thrombocytopenia | referral | B | — | — | 3 | 2026 |
 | hyperthyroid-review | hyperthyroidism | referral | B | — | — | 2 | 2026 |
 | amino-acid-review | amino_acid_abnormality | referral | C | — | — | 3 | 2026 |
+| copper-review | copper_low | referral | C | — | — | 2 | 2025 |
+| thyroid-autoantibody-review | thyroid_autoimmunity | referral | B | — | — | 3 | 2026 |
+| iodine-diet | iodine_low | lifestyle | B | — | — | 2 | 2025 |
+| lipid-review | dyslipidaemia | referral | B | — | — | 3 | 2026 |
 
 ## Stale evidence
 

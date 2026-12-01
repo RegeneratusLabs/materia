@@ -64,6 +64,12 @@ ARTICLES: dict[str, tuple[str, list[str]]] = {
     "000354": ("Folate deficiency", ["folate"]),
     "002405": ("Vitamin D", ["vitamin d"]),
     "000315": ("Magnesium deficiency", ["magnesium"]),
+    # Added 2026-11-28: a real NPAAC report carried low serum copper, positive thyroid
+    # antibodies and a low urine iodine that the rule library could not cite at all.
+    # These are the public-domain encyclopedia pages that carry those claims.
+    "002419": ("Copper in diet", ["copper"]),
+    "002421": ("Iodine in diet", ["iodine", "thyroid"]),
+    "000371": ("Chronic thyroiditis (Hashimoto disease)", ["thyroid", "autoimmune"]),
 }
 
 SECTION_MAP: list[tuple[str, str, str]] = [

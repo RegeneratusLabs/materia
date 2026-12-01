@@ -197,7 +197,9 @@ def test_zinc_option_is_cited_and_copper_monitored(conn):
     zinc = next(o for o in a.options if o.id == "zinc-oral")
     assert zinc.dose_text == "50 mg/day elemental zinc"
     assert zinc.grade == "C"
-    assert any("copper" in n.text.lower() for n in zinc.safety_notes)
+    # notes are dicts now: curated label + the chunk it came from
+    assert any("copper" in (n.get("text") or "").lower() for n in zinc.safety_notes)
+    assert all(n.get("chunk_id") for n in zinc.safety_notes)
 
 
 def test_inr_critical_value(conn):
@@ -446,3 +448,107 @@ def test_amino_acid_abnormality_is_a_referral(conn):
     assert a.options[0].id == "amino-acid-review"
     assert a.options[0].kind == "referral"
     assert a.options[0].dose_text is None
+
+
+def test_coverage_tells_interpreted_from_no_rule_from_no_match(conn):
+    """The three states a practitioner must be able to tell apart."""
+    rows = [
+        {"analyte": "Copper-serum", "value": 8.1, "unit": "µmol/L",
+         "ref_low": 11, "ref_high": 22},                       # rule fires
+        {"analyte": "Urine iodine", "value": 34, "unit": "µg/L",
+         "ref_low": 100, "ref_high": None},                    # rule exists, no match
+        {"analyte": "Creat Corr. Iodine", "value": 155, "unit": "µg/L",
+         "ref_low": 100, "ref_high": None},
+        {"analyte": "Sodium", "value": 158, "unit": "mmol/L",
+         "ref_low": 135, "ref_high": 145},                     # no rule at all
+        {"analyte": "LDL", "value": 3.0, "unit": "mmol/L",
+         "ref_low": None, "ref_high": 4.1},                    # in range
+    ]
+    a = recommend(rows, intake={"age": 35, "sex": "male"}, conn=conn)
+    cov = a.coverage
+    assert cov["results"] == 5
+    by_name = {item["analyte"]: item for item in cov["items"]}
+    assert by_name["Copper-serum"]["status"] == "interpreted"
+    assert "copper_low" in by_name["Copper-serum"]["patterns"]
+    assert by_name["Urine iodine"]["status"] == "no_match"
+    assert by_name["Urine iodine"]["has_rule"] is True
+    assert by_name["Sodium"]["status"] == "no_rule"
+    assert by_name["Sodium"]["has_rule"] is False
+    assert "LDL" not in by_name                     # in range, not covered here
+    assert cov["uncovered_analytes"] == ["Sodium"]
+
+
+def test_every_note_carries_the_curated_sentence_and_its_chunk(conn):
+    rows = [{"analyte": "Copper-serum", "value": 8.1, "unit": "µmol/L",
+             "ref_low": 11, "ref_high": 22}]
+    a = recommend(rows, intake={"age": 35, "sex": "male"}, conn=conn)
+    option = next(o for o in a.options if o.id == "copper-review")
+    assert option.safety_notes
+    for note in option.safety_notes:
+        assert note.get("chunk_id")
+        assert note.get("label")
+
+
+def test_assessment_candidates_are_empty_unless_proposals_are_given(conn):
+    rows = [{"analyte": "Ferritin", "value": 8, "unit": "ng/mL",
+             "ref_low": 15, "ref_high": 150}]
+    plain = recommend(rows, intake={"age": 42, "sex": "female"}, conn=conn)
+    assert plain.candidates == []
+    assert plain.as_dict()["candidates"] == []
+    assert plain.proposals_rejected == []
+    assert plain.as_dict()["proposals_rejected"] == []
+    assert "CONSIDERED, NOT CONFIRMED" not in render_text(plain)
+
+
+def test_coverage_items_name_the_proposed_rules_that_reach_them(conn):
+    # the lab flagged it, so it is a coverage item; no rule fires on it
+    rows = [{"analyte": "Ferritin", "value": 45, "unit": "ng/mL", "flag": "L",
+             "ref_low": 15, "ref_high": 150}]
+    a = recommend(rows, intake={"age": 42, "sex": "female"}, conn=conn,
+                  proposals=[{"id": "iron_deficiency"}, {"id": "no_such_rule"}])
+    item = next(i for i in a.coverage["items"] if i["canonical"] == "ferritin")
+    assert item["candidates"] == ["iron_deficiency"]
+    # a candidate is not a match: the item's status is decided by the engine alone
+    assert item["status"] == "no_match"
+    assert item["patterns"] == []
+
+    plain = recommend(rows, intake={"age": 42, "sex": "female"}, conn=conn)
+    plain_item = next(i for i in plain.coverage["items"] if i["canonical"] == "ferritin")
+    assert plain_item["candidates"] == []
+
+
+def test_rule_reach_is_cached_and_can_be_cleared():
+    """coverage_report asks for the reach map once per assessment; re-parsing the rule
+    file there cost seconds on the review-cases endpoint."""
+    from materia.clinical import clear_rule_reach_cache, rule_reach
+
+    clear_rule_reach_cache()
+    first = rule_reach()
+    assert rule_reach() is first          # one parse, one shared map
+    clear_rule_reach_cache()
+    second = rule_reach()
+    assert second is not first            # the cache really was dropped
+    assert second == first
+
+
+def test_rule_loaders_are_cached_and_can_be_cleared():
+    """Both rule files parse in ~60 ms, and a 51-case review pass asked for each 51
+    times -- that was the bulk of the review-cases endpoint's 10 s budget."""
+    from materia.clinical import clear_rule_reach_cache, load_patterns
+    from materia.recommend import clear_recommendations_cache
+
+    clear_rule_reach_cache()
+    clear_recommendations_cache()
+    patterns = load_patterns()
+    rules = load_recommendations()
+    assert patterns                     # non-empty, so the identity check means something
+    assert rules
+    assert load_patterns() is patterns          # one parse, one shared list
+    assert load_recommendations() is rules
+
+    clear_rule_reach_cache()                    # the rule-file entry point clears both
+    clear_recommendations_cache()
+    assert load_patterns() is not patterns      # both caches really were dropped
+    assert load_recommendations() is not rules
+    assert load_patterns() == patterns          # and they reparse to the same rules
+    assert load_recommendations() == rules

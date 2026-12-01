@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 import yaml
 
-from . import config
+from . import config, propose
 from .clinical import (
     Intake,
     PatternAssessment,
@@ -23,8 +23,10 @@ from .clinical import (
     assess,
     critical_alerts,
     findings_from_rows,
+    load_patterns,
     match_criterion,
     parse_intake,
+    pattern_analytes,
 )
 from .verify import claim_support, dose_supported, extract_doses
 
@@ -97,8 +99,8 @@ class Option:
     monitoring_text: str
     monitoring_chunk: str
     safety_flags: list[str]
-    safety_notes: list[Evidence]
-    notes: list[Evidence]
+    safety_notes: list[dict]
+    notes: list[dict]
     score: float
     score_parts: dict
     status: str = "offered"
@@ -112,9 +114,8 @@ class Option:
                      if self.dose_text else None),
             "evidence": [e.as_dict() for e in self.evidence],
             "monitoring": {"text": self.monitoring_text, "chunk_id": self.monitoring_chunk},
-            "safety": {"flags": self.safety_flags,
-                       "notes": [e.as_dict() for e in self.safety_notes]},
-            "notes": [e.as_dict() for e in self.notes],
+            "safety": {"flags": self.safety_flags, "notes": self.safety_notes},
+            "notes": self.notes,
             "score": round(self.score, 3), "score_parts": self.score_parts,
             "status": self.status,
         }
@@ -142,6 +143,12 @@ class Assessment:
     withheld: list[Withheld]
     gaps: list[dict] = field(default_factory=list)
     critical_alerts: list[dict] = field(default_factory=list)
+    coverage: dict = field(default_factory=dict)
+    # Proposed rules the engine was asked to check. Hypotheses about which existing rule
+    # may apply — never a pattern match, never a source of an option.
+    candidates: list = field(default_factory=list)
+    # Proposals the engine refused (unknown, malformed or duplicate ids), with the reason.
+    proposals_rejected: list[dict] = field(default_factory=list)
 
     def as_dict(self) -> dict:
         return {
@@ -151,7 +158,12 @@ class Assessment:
             "recommendations": [o.as_dict() for o in self.options],
             "withheld": [w.as_dict() for w in self.withheld],
             "gaps": self.gaps,
+            "coverage": self.coverage,
             "critical_alerts": self.critical_alerts,
+            "candidates": [
+                c.as_dict() if hasattr(c, "as_dict") else c for c in self.candidates
+            ],
+            "proposals_rejected": self.proposals_rejected,
             "disclaimer": (
                 "Clinical decision support only. Patterns are hypotheses, not diagnoses. "
                 "Every option is an evidence-linked suggestion for a qualified practitioner "
@@ -201,8 +213,29 @@ def _chunk(conn: sqlite3.Connection, chunk_id: str) -> Evidence | None:
 
 # --------------------------------------------------------------------------- rules
 
+_RECOMMENDATIONS: list[dict] | None = None
+
+
 def load_recommendations() -> list[dict]:
-    return yaml.safe_load((RULES_DIR / "recommendations.yaml").read_text())["recommendations"]
+    """The cited options from recommendations.yaml.
+
+    Cached at module level (same pattern as clinical._PATTERNS): the file parses in
+    ~64 ms, and a 51-case review pass calls this 51 times. Call
+    clear_recommendations_cache() after editing the rules. The returned list is shared;
+    callers must not mutate it.
+    """
+    global _RECOMMENDATIONS
+    if _RECOMMENDATIONS is None:
+        _RECOMMENDATIONS = yaml.safe_load(
+            (RULES_DIR / "recommendations.yaml").read_text()
+        )["recommendations"]
+    return _RECOMMENDATIONS
+
+
+def clear_recommendations_cache() -> None:
+    """Drop the cached options, so a test or a rule edit sees the file as it is now."""
+    global _RECOMMENDATIONS
+    _RECOMMENDATIONS = None
 
 
 def validate_rule(rule: dict, conn: sqlite3.Connection) -> list[str]:
@@ -321,6 +354,7 @@ def recommend(
     *,
     intake: Intake | dict | None = None,
     conn: sqlite3.Connection | None = None,
+    proposals: list[dict] | None = None,
 ) -> Assessment:
     conn = conn or open_corpus()
     if isinstance(intake, dict):
@@ -380,14 +414,17 @@ def recommend(
         score, parts = score_option(pattern, evidence, float(rule.get("rank_hint", 1.0)))
         dose = rule.get("dose") or {}
         monitoring = rule.get("monitoring") or {}
+        # A note carries the curated sentence *and* the chunk it came from, so the UI can
+        # show one readable line with the source attached instead of dumping the whole
+        # monograph paragraph (which is where the repeated caution wall came from).
         safety_notes = []
         for item in (rule.get("safety") or {}).get("notes") or []:
             if ev := _chunk(conn, item.get("chunk", "")):
-                safety_notes.append(ev)
+                safety_notes.append({**ev.as_dict(), "label": item.get("text", "")})
         notes = []
         for item in rule.get("notes") or []:
             if ev := _chunk(conn, item.get("chunk", "")):
-                notes.append(ev)
+                notes.append({**ev.as_dict(), "label": item.get("text", "")})
 
         options.append(Option(
             id=rule["id"], pattern=rule["pattern"],
@@ -426,9 +463,19 @@ def recommend(
                 "reason": "no recommendation rule matched this pattern",
             })
 
+    # Proposals are read after the engine has finished, and only when they were given:
+    # they can add a candidate, never a pattern, an option or a score.
+    candidates: list = []
+    proposals_rejected: list[dict] = []
+    if proposals is not None:
+        candidates, proposals_rejected = propose.verify(proposals, findings, conn=conn)
+
     return Assessment(
         intake=intake_obj, findings=findings, patterns=patterns,
         options=options, withheld=withheld, gaps=gaps, critical_alerts=alerts,
+        coverage=coverage_report(findings, patterns, candidates=candidates),
+        candidates=candidates,
+        proposals_rejected=proposals_rejected,
     )
 
 
@@ -496,7 +543,7 @@ def render_text(a: Assessment) -> str:
         if o.monitoring_text:
             lines.append(f"     Monitor: {o.monitoring_text}")
         for n in o.notes:
-            lines.append(f"     · {n.text[:260].strip()}")
+            lines.append(f"     · {(n.get('label') or n.get('text', ''))[:260].strip()}")
         lines.append("")
 
     if a.withheld:
@@ -521,6 +568,16 @@ def render_text(a: Assessment) -> str:
             lines.append(f"  [{e.chunk_id}] {e.source} · {e.tier} · {e.date} · {e.section}")
             lines.append(f"    {e.text[:400].strip()}")
     lines.append("")
+    if a.candidates:
+        lines.append("CONSIDERED, NOT CONFIRMED")
+        for c in a.candidates:
+            cites = f" [{', '.join(c.citations)}]" if c.citations else ""
+            lines.append(f"  {c.label} — {c.status}: {c.reason}{cites}")
+            if c.rationale:
+                lines.append(f"    why: {c.rationale}")
+        lines.append("  A candidate is a hypothesis about which existing rule may apply. "
+                     "It is not a diagnosis and it adds no option.")
+        lines.append("")
     lines.append("Clinical decision support only. Patterns are hypotheses, not diagnoses; "
                  "every option is for a qualified practitioner to accept or reject.")
     return "\n".join(lines)
@@ -531,3 +588,81 @@ def load_case(path: str | Path) -> tuple[list[dict], dict]:
     rows = data.get("rows") or data.get("findings") or []
     intake = data.get("intake") or data.get("patient") or {}
     return rows, intake
+
+
+def coverage_report(
+    findings: list,
+    patterns: list[PatternAssessment],
+    *,
+    candidates: list | None = None,
+) -> dict:
+    """What the engine did, and did not, have to say about this report.
+
+    The distinction that matters to a practitioner is three-way, and the UI used to blur
+    it: a finding can be interpreted, checked-and-not-matched, or have no rule at all.
+    "We looked and found nothing" and "we have no rule for this" must never look the same.
+    """
+    from .clinical import rule_reach
+
+    reach = rule_reach()
+    fired_ids = {pattern.id for pattern in patterns}
+    # analyte -> the patterns that actually fired and can speak about it
+    fired: dict[str, set[str]] = {}
+    for analyte, pattern_ids in reach.items():
+        hits = {pid for pid in pattern_ids if pid in fired_ids}
+        if hits:
+            fired[analyte] = hits
+
+    # A proposed rule that has not fired is still a rule that reaches an analyte: the
+    # coverage report says so without pretending it interpreted anything.
+    proposed: dict[str, set[str]] = {}
+    if candidates:
+        rule_by_id = {rule["id"]: rule for rule in load_patterns()}
+        for candidate in candidates:
+            rule = rule_by_id.get(candidate.id)
+            if rule is None:
+                continue
+            for analyte in pattern_analytes(rule):
+                proposed.setdefault(analyte, set()).add(candidate.id)
+
+    items: list[dict] = []
+    counts = {"interpreted": 0, "no_match": 0, "no_rule": 0, "normal": 0}
+    for f in findings:
+        flagged = str((f.raw or {}).get("flag") or "").strip().upper() in ("L", "H")
+        if f.direction == "normal" and not flagged:
+            counts["normal"] += 1
+            continue
+        if f.canonical in fired:
+            status = "interpreted"
+        elif f.canonical in reach:
+            status = "no_match"
+        else:
+            status = "no_rule"
+        counts[status] += 1
+        items.append({
+            "analyte": f.analyte,
+            "canonical": f.canonical,
+            "value": f.value,
+            "unit": f.unit,
+            "direction": f.direction,
+            "flag": str((f.raw or {}).get("flag") or "").upper() or None,
+            "limit": f.limit,
+            "status": status,
+            "patterns": sorted(fired.get(f.canonical, ())),
+            "rules": sorted(reach.get(f.canonical, ())),
+            "candidates": sorted(proposed.get(f.canonical, ())),
+            "has_rule": f.canonical in reach,
+        })
+
+    order = {"no_rule": 0, "no_match": 1, "interpreted": 2}
+    items.sort(key=lambda item: (order[item["status"]], item["analyte"].lower()))
+    return {
+        "results": len(findings),
+        "abnormal": len(items),
+        "interpreted": counts["interpreted"],
+        "no_match": counts["no_match"],
+        "no_rule": counts["no_rule"],
+        "normal": counts["normal"],
+        "items": items,
+        "uncovered_analytes": sorted({i["analyte"] for i in items if i["status"] == "no_rule"}),
+    }

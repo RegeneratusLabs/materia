@@ -1,0 +1,98 @@
+{
+ "doc_id": "medlineplus-002419",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Copper in diet",
+ "title_extra": null,
+ "date": "2025-01-21",
+ "revised": "2025-01-21",
+ "retrieved_at": "2026-11-28",
+ "next_review_due": "2027-05-28",
+ "url": "https://medlineplus.gov/ency/article/002419.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/002419.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:c137b0a9a0475f4ba354bd3de4561341d5dbff63abb5d80171de293343f23286",
+ "entities": [
+  "Copper in diet"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-002419#001",
+   "text": "Food Sources: Oysters and other shellfish, whole grains, beans, nuts, potatoes, and organ meats (kidneys, liver) are good sources of copper. Dark leafy greens, dried fruits such as prunes, cocoa, black pepper, and yeast are also sources of copper in the diet.",
+   "section": "indications",
+   "assertion_type": "efficacy",
+   "topics": [
+    "copper",
+    "liver",
+    "renal"
+   ],
+   "entities": [
+    "Copper in diet"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 42
+  },
+  {
+   "chunk_id": "medlineplus-002419#002",
+   "text": "Side Effects: People normally get enough copper from the foods they eat.\nMenkes disease\n(kinky hair syndrome) is a very rare disorder of copper\nmetabolism\nthat is present before birth. It occurs in male infants and affects their copper levels.\nLack of copper may lead to anemia and osteoporosis.\nIn large amounts, copper is poisonous. A rare inherited disorder,\nWilson disease\n, causes deposits of copper in the liver, brain, and other organs. The increased copper in these tissues leads to\nhepatitis\n, kidney compromise, brain disorders, and other problems.",
+   "section": "cautions",
+   "assertion_type": "safety",
+   "topics": [
+    "copper",
+    "children",
+    "liver",
+    "renal"
+   ],
+   "entities": [
+    "Copper in diet"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 90
+  },
+  {
+   "chunk_id": "medlineplus-002419#003",
+   "text": "Recommendations: Dosages for copper, as well as other nutrients, are provided in the Dietary Reference Intakes (DRIs) developed by the Food and Nutrition Board at the National Academies of Sciences, Engineering, and Medicine. DRI is a term for a set of reference intakes that are used to plan and assess the nutrient intakes of healthy people. These values, which vary by age and sex, include:\nRecommended Dietary Allowance (RDA)\n: The average daily level of intake that is enough to meet the nutrient needs of nearly all (97% to 98%) healthy people. An RDA is an intake level based on scientific research evidence.\nAdequate Intake (AI)\n: This level is established when there is not enough scientific research evidence to develop an RDA. It is set at a level that is thought to ensure enough nutrition.\nDietary Reference Intakes for copper:\nInfants (AI)\n0 to 6 months: 200 micrograms per day (mcg/day)\n7 to 12 months: 220 mcg/day\nChildren (RDA)\n1 to 3 years: 340 mcg/day\n4 to 8 years: 440 mcg/day\n9 to 13 years: 700 mcg/day\nAdolescents and adults (RDA)\nMales and females age 14 to 18 years: 890 mcg/day\nMales and females age 19 and older: 900 mcg/day\nPregnant females: 1,000 mcg/day\nLactating females: 1,300 mcg/day",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "copper",
+    "pregnancy",
+    "children"
+   ],
+   "entities": [
+    "Copper in diet"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 209
+  },
+  {
+   "chunk_id": "medlineplus-002419#004",
+   "text": "Recommendations: The best way to get the daily requirement of essential vitamins is to eat a balanced diet that contains a variety of foods from the food guide plate.\nSpecific recommendations depend on age, sex, and other factors (such as pregnancy). Women who are pregnant or producing breast milk (lactating) need higher amounts. Ask your health care provider which amount is best for you.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "copper",
+    "pregnancy"
+   ],
+   "entities": [
+    "Copper in diet"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 64
+  }
+ ]
+}

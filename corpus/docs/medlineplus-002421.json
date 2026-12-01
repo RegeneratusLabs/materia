@@ -1,0 +1,98 @@
+{
+ "doc_id": "medlineplus-002421",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Iodine in diet",
+ "title_extra": null,
+ "date": "2025-01-21",
+ "revised": "2025-01-21",
+ "retrieved_at": "2026-11-28",
+ "next_review_due": "2027-05-28",
+ "url": "https://medlineplus.gov/ency/article/002421.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/002421.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:82d07b61cc278265320ed8d2d45aa8422ade5ecf5b148f4727aadc3a69bb3d5f",
+ "entities": [
+  "Iodine in diet"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-002421#001",
+   "text": "Food Sources: Iodized salt is table salt with iodine added. It is the main food source of iodine.\nSeafood is naturally rich in iodine. Cod, sea bass, haddock, and perch are good sources.\nKelp is the most common vegetable harvested from the sea. It is a rich source of iodine.\nDairy products also contain iodine.\nOther good sources are plants grown in iodine-rich soil.",
+   "section": "indications",
+   "assertion_type": "efficacy",
+   "topics": [
+    "iodine",
+    "thyroid"
+   ],
+   "entities": [
+    "Iodine in diet"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 64
+  },
+  {
+   "chunk_id": "medlineplus-002421#002",
+   "text": "Side Effects: Lack of enough iodine (deficiency) may occur in places that have iodine-poor soil. Many months of iodine deficiency in a person's diet may cause\ngoiter\nor\nhypothyroidism\n. Without enough iodine, the thyroid cells and the thyroid gland become enlarged.\nLack of iodine is more common in women than in men. It is also common in pregnant women and older children. Getting enough iodine in the diet may prevent a form of physical and mental abnormality called\ncretinism\n. Cretinism is very rare in the United States because iodine deficiency is generally not a problem.\nIodine poisoning is rare in the US. Very high intake of iodine can reduce the function of the thyroid gland. Taking high doses of iodine with anti-thyroid medicines can have an additive effect and could cause hypothyroidism.",
+   "section": "cautions",
+   "assertion_type": "safety",
+   "topics": [
+    "iodine",
+    "thyroid",
+    "pregnancy",
+    "children"
+   ],
+   "entities": [
+    "Iodine in diet"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 134
+  },
+  {
+   "chunk_id": "medlineplus-002421#003",
+   "text": "Recommendations: The best way to get the daily requirement of essential vitamins is to eat a balanced diet that contains a variety of foods from the food guide plate.\nMost people are able to meet the daily recommendations by eating seafood, iodized salt, and plants grown in iodine-rich soil. When buying salt make sure it is labeled \"iodized.\" There are 78 micrograms of iodine in 1/4 teaspoon of iodized salt. A 3 ounce (oz) portion of cod provides 146 micrograms of iodne.\nDosages for iodine, as well as other nutrients, are provided in the Dietary Reference Intakes (DRIs) developed by the Food and Nutrition Board at the National Academies of Sciences, Engineering, and Medicine. DRI is a term for a set of reference intakes that are used to plan and assess the nutrient intakes of healthy people. These values, which vary by age and sex, include:\nRecommended Dietary Allowance (RDA)\n: The average daily level of intake that is enough to meet the nutrient needs of nearly all (97% to 98%) healthy people. An RDA is an intake level based on scientific research evidence.\nAdequate Intake (AI)\n: This level is established when there is not enough scientific research evidence to develop an RDA. It is set at a level that is thought to ensure enough nutrition.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "iodine",
+    "thyroid"
+   ],
+   "entities": [
+    "Iodine in diet"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 217
+  },
+  {
+   "chunk_id": "medlineplus-002421#004",
+   "text": "Recommendations: Dietary Reference Intakes for iodine:\nInfants (AI)\n0 to 6 months: 110 micrograms per day (mcg/day)\n7 to 12 months: 130 mcg/day\nChildren (RDA)\n1 to 3 years: 90 mcg/day\n4 to 8 years: 90 mcg/day\n9 to 13 years: 120 mcg/day\nAdolescents and adults (RDA)\nMales age 14 and older: 150 mcg/day\nFemales age 14 and older: 150 mcg/day\nPregnant females of all ages: 220 mcg/day\nLactating females of all ages: 290 mcg/day\nSpecific recommendations depend on age, sex, and other factors (such as pregnancy). Women who are pregnant or producing breast milk (lactating) need higher amounts. Ask your health care provider which amount is best for you.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "iodine",
+    "thyroid",
+    "pregnancy",
+    "children"
+   ],
+   "entities": [
+    "Iodine in diet"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 110
+  }
+ ]
+}

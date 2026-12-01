@@ -769,3 +769,99 @@ recommendations:
           chunk: pmc-pmc13447054#003
         - text: "AA concentrations were influenced by sample preparation, analytical methods, age and pathological conditions."
           chunk: pmc-pmc13447054#008
+
+  # ---- added 2026-11-28: options for the four patterns above -------------------------
+  # Each is a referral or lifestyle step, so no dose is claimed. That is deliberate:
+  # copper and iodine are both harmful in excess, and positive thyroid antibodies do not
+  # by themselves call for thyroid hormone. Every note resolves to a corpus chunk.
+
+  - id: copper-review
+    pattern: copper_low
+    intervention: Low copper review
+    kind: referral
+    goal: Find the cause of a low serum copper before any supplementation; copper deficiency and copper excess are both harmful.
+    grade: C
+    rank_hint: 1.10
+    evidence:
+      - medlineplus-002419#002
+      - medlineplus-002419#003
+    monitoring:
+      text: "Repeat serum copper with caeruloplasmin; review zinc intake, malabsorption, liver disease and Wilson disease."
+      chunk: medlineplus-002419#002
+    safety:
+      veto_contexts: []
+      flag_contexts:
+        - pregnancy
+      notes:
+        - text: "In large amounts, copper is poisonous."
+          chunk: medlineplus-002419#002
+        - text: "Lack of copper may lead to anemia and osteoporosis."
+          chunk: medlineplus-002419#002
+
+  - id: thyroid-autoantibody-review
+    pattern: thyroid_autoimmunity
+    intervention: Thyroid antibody follow-up
+    kind: referral
+    goal: Track thyroid function over time; positive antibodies alone do not mean thyroid hormone is needed.
+    grade: B
+    rank_hint: 1.05
+    evidence:
+      - medlineplus-000371#003
+      - medlineplus-000371#004
+      - medlineplus-000371#001
+    monitoring:
+      text: "Repeat TSH and free T4 in 6–12 months, or sooner if symptoms change."
+      chunk: medlineplus-000371#003
+    safety:
+      veto_contexts: []
+      flag_contexts:
+        - pregnancy
+      notes:
+        - text: "Not everyone with thyroiditis or a goiter has low levels of thyroid hormone."
+          chunk: medlineplus-000371#004
+
+  - id: iodine-diet
+    pattern: iodine_low
+    intervention: Dietary iodine review
+    kind: lifestyle
+    goal: Raise iodine intake from food before considering a supplement.
+    grade: B
+    rank_hint: 1.00
+    evidence:
+      - medlineplus-002421#001
+      - medlineplus-002421#003
+    monitoring:
+      text: "Review iodized salt, seafood and dairy intake; repeat a urine iodine if deficiency is suspected."
+      chunk: medlineplus-002421#003
+    safety:
+      veto_contexts: []
+      flag_contexts:
+        - pregnancy
+      notes:
+        - text: "Iodized salt is table salt with iodine added. It is the main food source of iodine."
+          chunk: medlineplus-002421#001
+        - text: "Very high intake of iodine can reduce the function of the thyroid gland."
+          chunk: medlineplus-002421#002
+
+  - id: lipid-review
+    pattern: dyslipidaemia
+    intervention: Lipid and cardiovascular risk review
+    kind: referral
+    goal: Read the whole lipid pattern and cardiovascular risk before adding a supplement.
+    grade: B
+    rank_hint: 1.10
+    evidence:
+      - medlineplus-007813#004
+      - medlineplus-007812#005
+      - medlineplus-007812#006
+    monitoring:
+      text: "Repeat the fasting lipid panel in 8–12 weeks; review blood pressure, smoking, weight, glucose and family history."
+      chunk: medlineplus-007812#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "A high total cholesterol level may lead to atherosclerosis."
+          chunk: medlineplus-007813#004
+        - text: "If your lipid profile testing is abnormal, your provider may recommend lifestyle changes, cholesterol-lowering medicine, or continued monitoring."
+          chunk: medlineplus-007812#006

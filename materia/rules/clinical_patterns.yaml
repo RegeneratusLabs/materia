@@ -306,12 +306,12 @@ patterns:
     base_confidence: 0.55
     when:
       any:
+        # The lab's own interval decides "elevated" for this report (AGENTS.md: the lab
+        # interval wins for the individual report; a rule threshold is the screening
+        # default and any conflict is displayed). The old absolute 2.6 mmol/L branch made
+        # every adult with an in-range LDL look "elevated"; it is now a target, not a flag.
         - analyte: ldl
           ref: high
-        - analyte: ldl
-          op: ">"
-          value: 2.6
-          unit: mmol/L
     supporting:
       - when: {analyte: triglycerides, op: ">", value: 1.7, unit: mmol/L}
         weight: 0.05
@@ -633,3 +633,109 @@ patterns:
       - "Assess nutrition, liver, kidney, medicines and sample handling before treating an isolated value."
       - "Do not start a single amino-acid supplement without clinical or metabolic review."
     citations: [pmc-pmc13447054#002, pmc-pmc13447054#003, pmc-pmc13447054#008]
+
+  # ---- added 2026-11-28 from a real NPAAC/Sonic report -----------------------------
+  # These four cover findings the library previously could not speak about at all: a low
+  # serum copper, positive thyroid antibodies, a low urine iodine and a lipid panel that
+  # was outside the lab's range in total and non-HDL cholesterol but not in LDL.
+  # No threshold here is invented: every trigger is either the report's own interval
+  # (`ref:`) or an arithmetic ratio, and each citation resolves to a corpus chunk.
+
+  - id: copper_low
+    label: Low serum copper pattern
+    category: mineral
+    severity: moderate
+    base_confidence: 0.55
+    when:
+      any:
+        - analyte: copper
+          ref: low
+    supporting:
+      - when: {analyte: zinc, op: ">", value: 19, unit: µmol/L}
+        weight: 0.08
+        note: "High-dose zinc supplementation can cause copper deficiency."
+    against: []
+    confirm:
+      - "Repeat serum copper with caeruloplasmin before treating; confirm the sample was not contaminated."
+      - "Review zinc intake, malabsorption, liver disease and, if copper stays low, Wilson disease."
+    citations: [medlineplus-002419#002]
+
+  - id: thyroid_autoimmunity
+    label: Thyroid autoimmunity pattern
+    category: thyroid
+    severity: moderate
+    base_confidence: 0.60
+    when:
+      any:
+        - analyte: thyroid_peroxidase_ab
+          ref: high
+        - analyte: thyroglobulin_ab
+          ref: high
+    supporting:
+      - when: {analyte: tsh, ref: high}
+        weight: 0.15
+        note: "A raised TSH alongside positive antibodies points towards an underactive thyroid."
+      - when: {analyte: free_t4, ref: low}
+        weight: 0.15
+        note: "A low free T4 with positive antibodies supports overt hypothyroidism."
+    against:
+      - when: {analyte: tsh, op: "<", value: 0.3, unit: mIU/L}
+        weight: 0.10
+        note: "A suppressed TSH points away from hypothyroidism."
+    confirm:
+      - "Repeat TSH and free T4 in 6–12 months; antibodies can be positive for years before function changes."
+      - "Thyroid autoantibodies are part of the thyroid workup; they are not on their own a diagnosis."
+    citations: [medlineplus-000371#003, medlineplus-000371#001]
+
+  - id: iodine_low
+    label: Low iodine intake pattern
+    category: mineral
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        # The creatinine-corrected value is the interpretable one when the lab prints it:
+        # a dilute sample understates iodine. Where no correction is printed, fall back to
+        # the raw urine value rather than staying silent.
+        - analyte: creat_corr_iodine
+          ref: low
+        - all:
+            - analyte: urine_iodine
+              ref: low
+            - analyte: creat_corr_iodine
+              present: false
+    supporting:
+      - when: {analyte: tsh, ref: high}
+        weight: 0.08
+        note: "Iodine deficiency can accompany a raised TSH."
+    against: []
+    confirm:
+      - "Review dietary iodine first: iodized salt, seafood, dairy and eggs are the main sources."
+      - "Very high iodine intake can also reduce thyroid function; do not supplement without review."
+    citations: [medlineplus-002421#002, medlineplus-002421#001]
+
+  - id: dyslipidaemia
+    label: Lipid panel outside the reference range
+    category: lipid
+    severity: moderate
+    base_confidence: 0.55
+    when:
+      any:
+        - analyte: total_cholesterol
+          ref: high
+        - analyte: non_hdlc
+          ref: high
+        - analyte: ldl
+          ref: high
+    supporting:
+      - when: {analyte: hdl, ref: low}
+        weight: 0.05
+        note: "Low HDL adds to cardiovascular risk."
+      - when: {analyte: triglycerides, op: ">", value: 1.7, unit: mmol/L}
+        weight: 0.05
+        note: "High triglycerides commonly accompany an atherogenic lipid pattern."
+    against: []
+    confirm:
+      - "Repeat the lipid panel fasting and read the whole pattern, not one number."
+      - "Non-HDL cholesterol is total cholesterol minus HDL; it is derived, so check both inputs."
+    citations: [medlineplus-007813#004, medlineplus-007812#005]

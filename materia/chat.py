@@ -14,11 +14,6 @@ import urllib.request
 from . import config
 from .verify import dose_supported, extract_doses
 
-PATTERN_COVERAGE = (
-    "iron, vitamin B12, folate, vitamin D, liver enzymes and triglycerides"
-)
-
-
 def _options(assessment: dict) -> list[dict]:
     return assessment.get("recommendations") or []
 
@@ -72,6 +67,79 @@ def _cite(ids: list[str]) -> str:
     return " [" + ", ".join(seen) + "]" if seen else ""
 
 
+_GENERIC_ANALYTE_WORDS = {
+    "acid", "blood", "serum", "plasma", "level", "test", "count", "total",
+    "free", "corrected", "random", "fasting", "range", "value", "index",
+}
+
+
+def _analyte_terms(item: dict) -> set[str]:
+    text = f"{item.get('analyte', '')} {item.get('canonical', '')}"
+    words = {w for w in re.split(r"\W+", text.lower()) if len(w) >= 4}
+    return words - _GENERIC_ANALYTE_WORDS
+
+
+def _analyte_hits(question: str, assessment: dict) -> list[tuple[dict, dict | None]]:
+    """Findings the question names, with their coverage entry when they have one.
+
+    "What does the low copper mean" and "do my thyroid antibodies matter" were both
+    answered with a summary of an unrelated curcumin option, because the responder had no
+    way to attach a question to a result. This is that way.
+    """
+    low = question.lower()
+    coverage = {i.get("canonical"): i for i in (assessment.get("coverage") or {}).get("items") or []}
+    hits: list[tuple[dict, dict | None]] = []
+    for finding in assessment.get("findings") or []:
+        terms = _analyte_terms(finding)
+        if terms and any(term in low for term in terms):
+            hits.append((finding, coverage.get(finding.get("canonical"))))
+    return hits
+
+
+def _analyte_answer(hits: list[tuple[dict, dict | None]], assessment: dict) -> dict:
+    patterns = {p["id"]: p for p in _patterns(assessment)}
+    by_pattern: dict[str, list[dict]] = {}
+    for option in _options(assessment):
+        by_pattern.setdefault(option.get("pattern"), []).append(option)
+
+    parts: list[str] = []
+    cites: list[str] = []
+    for finding, item in hits[:4]:
+        value = finding.get("value")
+        unit = finding.get("unit") or ""
+        shown = f"{finding.get('analyte')} {value:g} {unit}".strip() if isinstance(value, (int, float)) else (
+            f"{finding.get('analyte')} {finding.get('limit') or ''}{value if value is not None else ''} {unit}".strip()
+        )
+        direction = finding.get("direction") or "normal"
+        status = (item or {}).get("status")
+        if status == "interpreted":
+            ids = [i for i in (item or {}).get("patterns") or [] if i in patterns]
+            labels = ", ".join(patterns[i]["label"] for i in ids)
+            parts.append(f"{shown} is {direction} against the lab range and fits the {labels}.")
+            for pid in ids:
+                pattern = patterns[pid]
+                cites += pattern.get("citations") or []
+                if pattern.get("confirm"):
+                    parts.append(" ".join(pattern["confirm"]))
+                for option in by_pattern.get(pid, []):
+                    parts.append(f"Option offered: {option['intervention']} (grade {option['grade']}).")
+        elif status == "no_match":
+            rules = ", ".join((item or {}).get("rules") or []) or "a rule"
+            parts.append(
+                f"{shown} is {direction} against the lab range. A rule covers it ({rules}), "
+                "but it did not match this report, so nothing is inferred from this value."
+            )
+        elif status == "no_rule":
+            parts.append(
+                f"{shown} is {direction} against the lab range. There is no rule for this analyte yet, "
+                "so it is not interpreted. That is a coverage gap, not a clean result."
+            )
+        else:
+            parts.append(f"{shown} is within the lab range, so no pattern applies to it.")
+    return {"answer": " ".join(parts).strip(), "citations": list(dict.fromkeys(cites)),
+            "mode": "assessment", "grounded": True}
+
+
 def _fallback(question: str, assessment: dict) -> dict:
     low = question.lower()
     options = _options(assessment)
@@ -87,11 +155,18 @@ def _fallback(question: str, assessment: dict) -> dict:
         return {"answer": text, "citations": [a.get("citation") for a in alerts if a.get("citation")],
                 "mode": "assessment", "grounded": True}
 
+    hits = _analyte_hits(question, assessment)
+    if hits:
+        return _analyte_answer(hits, assessment)
+
     if not options and not patterns:
+        cov = assessment.get("coverage") or {}
         text = (
-            "This panel did not match a cited pattern. The engine's current patterns cover "
-            f"{PATTERN_COVERAGE}. No supplement or herb option is offered without a matched pattern "
-            "and a resolvable source. That is a coverage gap, not a clean result."
+            "This panel matched no cited pattern. "
+            + (f"{cov.get('abnormal', 0)} of {cov.get('results', 0)} results are outside range and "
+               f"{cov.get('no_rule', 0)} of them have no rule at all. " if cov else "")
+            + "No supplement or herb option is offered without a matched pattern and a resolvable "
+            "source. That is a coverage gap, not a clean result."
         )
         return {"answer": text, "citations": [], "mode": "assessment", "grounded": True}
 
@@ -221,7 +296,17 @@ def _fallback(question: str, assessment: dict) -> dict:
     withheld_text = " Withheld: " + "; ".join(
         f"{w.get('intervention')} ({w.get('reason')})" for w in withheld
     ) + "." if withheld else ""
-    text = _urgent_note(patterns) + f"Patterns: {pat}. Options: {opt}.{withheld_text} Gaps: {gap}."
+    cov = assessment.get("coverage") or {}
+    cover = ""
+    if cov:
+        cover = (
+            f" Coverage: {cov.get('abnormal', 0)} of {cov.get('results', 0)} results outside range — "
+            f"{cov.get('interpreted', 0)} interpreted, {cov.get('no_match', 0)} covered by a rule that "
+            f"did not match, {cov.get('no_rule', 0)} with no rule."
+        )
+        if cov.get("uncovered_analytes"):
+            cover += " No rule exists for: " + ", ".join(cov["uncovered_analytes"]) + "."
+    text = _urgent_note(patterns) + f"Patterns: {pat}. Options: {opt}.{withheld_text} Gaps: {gap}.{cover}"
     return {"answer": text, "citations": list(_evidence_ids(assessment)), "mode": "assessment", "grounded": True}
 
 

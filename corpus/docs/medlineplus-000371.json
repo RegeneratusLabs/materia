@@ -1,0 +1,146 @@
+{
+ "doc_id": "medlineplus-000371",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Chronic thyroiditis (Hashimoto disease)",
+ "title_extra": null,
+ "date": "2026-01-25",
+ "revised": "2026-01-25",
+ "retrieved_at": "2026-11-28",
+ "next_review_due": "2027-05-28",
+ "url": "https://medlineplus.gov/ency/article/000371.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/000371.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:8a3ad1f6f807a81648fbd80a3a2fa2b6523d1cc7bd564125356424df91f60b71",
+ "entities": [
+  "Chronic thyroiditis (Hashimoto disease)"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-000371#001",
+   "text": "Causes: Hashimoto disease is a common thyroid gland disorder. It can occur at any age, but is most often seen in middle-aged women. It is caused by a\nreaction of the immune system\nagainst the thyroid gland.\nThe disease begins slowly. It may take months or even years for the condition to be detected and for thyroid hormone levels to become lower than normal. Hashimoto disease is most common in people with a family history of thyroid disease.\nIn rare cases, the disease may be related to other hormone problems caused by the immune system. It can occur with poor adrenal function and type 1 diabetes. In these cases, the condition is called type 2 polyglandular autoimmune syndrome (PGA II).\nRarely (usually in children), Hashimoto disease occurs as part of a condition called type 1 polyglandular autoimmune syndrome (PGA I), along with:\nPoor function of the adrenal glands\nFungal infections of the mouth and nails\nUnderactive parathyroid gland",
+   "section": "differential",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "thyroid",
+    "autoimmune",
+    "children",
+    "diabetes",
+    "renal"
+   ],
+   "entities": [
+    "Chronic thyroiditis (Hashimoto disease)"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 158
+  },
+  {
+   "chunk_id": "medlineplus-000371#002",
+   "text": "Symptoms: Symptoms of Hashimoto disease may include any of the following:\nCold intolerance\nConstipation\nDifficulty concentrating or thinking\nDry skin\nEnlarged neck or presence of a\ngoiter\n, which may be the only early symptom\nFatigue\nHair loss\nIrregular (or heavy) menstrual periods in women\nMood changes\nSmall or shrunken thyroid gland (late in the disease)\nWeight gain",
+   "section": "differential",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "thyroid",
+    "autoimmune"
+   ],
+   "entities": [
+    "Chronic thyroiditis (Hashimoto disease)"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 58
+  },
+  {
+   "chunk_id": "medlineplus-000371#003",
+   "text": "Exams and Tests: Lab tests to determine thyroid function include:\nFree T4 test\nSerum TSH\nThyroid autoantibodies\nImaging studies and fine needle biopsy are generally not needed to diagnose Hashimoto thyroiditis.\nThis disease may also change the results of the following tests:\nComplete blood count\nSerum prolactin\nSerum sodium\nTotal cholesterol\nUntreated hypothyroidism can change how your body uses medicines that you may take for other conditions, such as epilepsy. You'll likely need to have regular blood tests to check the levels of the medicines in your body.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "thyroid",
+    "autoimmune"
+   ],
+   "entities": [
+    "Chronic thyroiditis (Hashimoto disease)"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 88
+  },
+  {
+   "chunk_id": "medlineplus-000371#004",
+   "text": "Treatment: If you have findings of an underactive thyroid, you may receive thyroid replacement medicine.\nNot everyone with thyroiditis or a goiter has low levels of thyroid hormone. You may just need regular follow-up by your health care provider.",
+   "section": "indications",
+   "assertion_type": "efficacy",
+   "topics": [
+    "thyroid",
+    "autoimmune"
+   ],
+   "entities": [
+    "Chronic thyroiditis (Hashimoto disease)"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 39
+  },
+  {
+   "chunk_id": "medlineplus-000371#005",
+   "text": "Possible Complications: This condition can occur with other autoimmune disorders. In rare cases,\nthyroid cancer\nor thyroid lymphoma may develop.\nSevere untreated hypothyroidism can lead to a change in consciousness,\ncoma\n, and death. This usually occurs if people get an infection, are injured, or take medicines, such as opioids.",
+   "section": "cautions",
+   "assertion_type": "safety",
+   "topics": [
+    "thyroid",
+    "autoimmune",
+    "cancer"
+   ],
+   "entities": [
+    "Chronic thyroiditis (Hashimoto disease)"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 50
+  },
+  {
+   "chunk_id": "medlineplus-000371#006",
+   "text": "When to Contact a Medical Professional: Contact your provider if you develop symptoms of chronic thyroiditis or hypothyroidism.",
+   "section": "red_flags",
+   "assertion_type": "safety",
+   "topics": [
+    "thyroid",
+    "autoimmune"
+   ],
+   "entities": [
+    "Chronic thyroiditis (Hashimoto disease)"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 18
+  },
+  {
+   "chunk_id": "medlineplus-000371#007",
+   "text": "Prevention: There is no known way to prevent this disorder. Being aware of risk factors may allow earlier diagnosis and treatment.",
+   "section": "indications",
+   "assertion_type": "efficacy",
+   "topics": [
+    "thyroid",
+    "autoimmune"
+   ],
+   "entities": [
+    "Chronic thyroiditis (Hashimoto disease)"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 21
+  }
+ ]
+}

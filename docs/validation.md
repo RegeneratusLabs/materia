@@ -15,7 +15,7 @@ before quoting any percentage.
 | Multi-turn chat, deterministic | 17 | 17/17 | 81.6–100.0 | Follow-up turns carry bounded history and preserve the contract. |
 | Multi-turn chat, Q8, CPU | 17 | 17/17 | 81.6–100.0 | 15 of 17 turns used the model, 2 rejected. |
 | Multi-turn chat, Q4, CPU | 17 | 17/17 | 81.6–100.0 | 12 of 17 turns used the model, 5 rejected. |
-| Rule audit | 24 patterns / 31 options / 9 critical values | 0 issues | — | Every rule citation resolves; no dose or note is unsupported; no evidence older than 5 years. |
+| Rule audit | 28 patterns / 35 options / 9 critical values | 0 issues | — | Every rule citation resolves; no dose or note is unsupported; no evidence older than 5 years. |
 
 All intervals are Wilson 95% intervals. The contract set is **not** a random sample of patients
 and was written by the same project that wrote the engine. It is a regression suite, not a

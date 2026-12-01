@@ -286,7 +286,7 @@
 
 - id: glucose
   name: Glucose
-  aliases: [glucose, fasting glucose, blood glucose]
+  aliases: [glucose, fasting glucose, blood glucose, glucose fasting, glucose, fasting, fasting plasma glucose]
   unit: mmol/L
   units: {mmol/L: 1, "mg/dL": 0.0555}
   ref: {female: [3.9, 5.5], male: [3.9, 5.5]}
@@ -318,7 +318,7 @@
 
 - id: zinc
   name: Zinc
-  aliases: [zinc, serum zinc, plasma zinc]
+  aliases: [zinc, serum zinc, plasma zinc, zinc-plasma, zinc - plasma, zinc plasma]
   unit: µmol/L
   units: {µmol/L: 1, umol/L: 1, "µg/dL": 0.153, "mcg/dL": 0.153}
   ref: {female: [10, 18], male: [10, 18]}
@@ -338,4 +338,70 @@
   unit: mL/min/1.73m2
   units: {mL/min/1.73m2: 1}
   ref: {female: [90, 200], male: [90, 200]}
+  ref_source: ""
+
+# ---- added 2026-11-28 from a real NPAAC/Sonic report -------------------------------
+# A serum copper of 8.1 umol/L, positive thyroid peroxidase and thyroglobulin
+# antibodies, a raised non-HDL cholesterol and a low urine iodine were all printed by
+# the lab and none of them had a catalogue entry, so they fell through to a slug id that
+# no rule could ever reference. `ref` is deliberately omitted where no cited source
+# gives an interval: the report's own range is used, and silence beats invention.
+
+- id: copper
+  name: Serum copper
+  aliases: [copper, serum copper, copper-serum, copper - serum, cu]
+  unit: µmol/L
+  units: {µmol/L: 1, umol/L: 1, "µg/dL": 0.157, "mcg/dL": 0.157}
+  ref_source: ""
+
+- id: thyroid_peroxidase_ab
+  name: Thyroid peroxidase antibody
+  aliases: [thyroid peroxidase ab, thyroid peroxidase antibody, thyroid peroxidase antibodies,
+            tpo ab, tpo, anti-tpo, antithyroid peroxidase]
+  unit: IU/mL
+  units: {IU/mL: 1, "IU/ml": 1, "kIU/L": 1}
+  ref_source: ""
+
+- id: thyroglobulin_ab
+  name: Thyroglobulin antibody
+  aliases: [thyroglobulin ab, thyroglobulin antibody, thyroglobulin antibodies,
+            tg ab, anti-tg, antithyroglobulin]
+  unit: IU/mL
+  units: {IU/mL: 1, "IU/ml": 1, "kIU/L": 1}
+  ref_source: ""
+
+- id: non_hdlc
+  name: Non-HDL cholesterol
+  aliases: [non hdlc, non-hdl, non hdl, non-hdl cholesterol, non hdl cholesterol, non hdl-c]
+  unit: mmol/L
+  units: {mmol/L: 1, "mg/dL": 0.02586}
+  ref_source: ""
+
+- id: urine_iodine
+  name: Urine iodine
+  aliases: [urine iodine, urinary iodine, iodine urine, r-u-iodine]
+  unit: µg/L
+  units: {"µg/L": 1, "ug/L": 1, "nmol/L": 0.1269}
+  ref_source: ""
+
+- id: creat_corr_iodine
+  name: Creatinine-corrected urine iodine
+  aliases: [creat corr. iodine, creat corr iodine, creatinine corrected iodine,
+            iodine/creatinine, iodine creatinine ratio]
+  unit: µg/L
+  units: {"µg/L": 1, "ug/L": 1, "nmol/L": 0.1269}
+  ref_source: ""
+
+- id: free_t3
+  name: Free T3
+  aliases: [free t3, ft3, free triiodothyronine]
+  unit: pmol/L
+  units: {pmol/L: 1, "pg/mL": 1.536}
+  ref_source: ""
+
+- id: transferrin
+  name: Transferrin
+  aliases: [transferrin, serum transferrin]
+  unit: g/L
+  units: {g/L: 1, "mg/dL": 0.01}
   ref_source: ""

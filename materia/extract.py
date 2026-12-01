@@ -107,6 +107,9 @@ PLAUSIBLE: dict[str, tuple[float, float, str | tuple[str, ...] | None]] = {
     "progesterone": (0.1, 1000, "nmol/L"),
     "dheas": (0.1, 100, "µmol/L"),
     "cortisol am": (10, 5000, "nmol/L"),
+    # Added 2026-11-28: a real report printed 25-OH vitamin D and the gate did not know it.
+    "25-oh vitamin d": (10, 400, "nmol/L"),
+    "25 hydroxy vitamin d": (10, 400, "nmol/L"),
     "cortisol": (10, 5000, "nmol/L"),
 }
 
@@ -115,6 +118,14 @@ PLAUSIBLE: dict[str, tuple[float, float, str | tuple[str, ...] | None]] = {
 UNIT_BOUNDS: dict[tuple[str, str], tuple[float, float]] = {
     ("hba1c", "%"): (2, 20),
     ("hba1c", "mmol/mol"): (10, 200),
+}
+
+# Results that a lab legitimately prints with no unit: ratios, indices and estimates. A
+# missing unit is not a reason to send them to review, and four of them did exactly that on
+# a real report (eGFR, haemolysis index, the total-cholesterol/HDL ratio and haematocrit).
+UNITLESS_OK = {
+    "egfr", "haemolysis index", "haematocrit", "tot chol/hdl", "ratio",
+    "cholesterol/hdl ratio", "ldl/hdl ratio",
 }
 
 KNOWN_UNITS = {
@@ -168,7 +179,8 @@ def check(record: dict, *, collected_at: str | None = None) -> list[str]:
         # ">128" is a limit of quantitation, not a measurement. Say so; never round it.
         issues.append(f"result printed as {value_text}, a limit rather than a single number")
     if not unit:
-        issues.append("no unit")
+        if _key(analyte) not in UNITLESS_OK:
+            issues.append("no unit")
     elif unit not in KNOWN_UNITS and unit.replace("μ", "µ") not in KNOWN_UNITS:
         issues.append(f"unrecognised unit {unit!r}")
     if low is None and high is None:

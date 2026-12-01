@@ -187,6 +187,72 @@ def _section_before(lines: list[str], index: int) -> str | None:
     return None
 
 
+def _orphan_block(lines: list[str], i: int) -> tuple[dict | None, int]:
+    """A name/value/unit/interval block printed with no column header above it.
+
+    Some labs drop a single result under the page footer, e.g. ``25-OH Vitamin D / 108 /
+    nmol/L / 50 - 150``. There is no "Test Name" row to anchor to, so the block is
+    accepted only when all four lines are present and in order: name, value, unit,
+    interval. Requiring the unit and the interval is what keeps comment prose out.
+    """
+    n = len(lines)
+    while i < n and not lines[i].strip():
+        i += 1
+    if i >= n:
+        return None, i
+    name = lines[i].strip()
+    if not _is_name(name) or len(name) > 40 or name.endswith(".") or len(name.split()) > 6:
+        return None, i
+
+    j = i + 1
+    while j < n and not lines[j].strip():
+        j += 1
+    if j >= n:
+        return None, i
+    text = lines[j].strip()
+    plain = _RESULT.match(text)
+    limit = _RESULT_LIMIT.match(text)
+    if not (plain or limit):
+        return None, i
+    row = _blank(name.strip("*").strip())
+    if plain:
+        row["value"] = float(plain.group(1))
+        row["lab_flag"] = plain.group(2)
+    else:
+        row["value_text"] = text
+        row["limit"] = limit.group(1)
+        row["lab_flag"] = limit.group(3)
+
+    j += 1
+    while j < n and not lines[j].strip():
+        j += 1
+    if j >= n or not _UNIT.match(lines[j].strip()):
+        return None, i
+    row["unit"] = normalise_unit(lines[j].strip())
+
+    j += 1
+    while j < n and not lines[j].strip():
+        j += 1
+    if j >= n:
+        return None, i
+    interval = _INTERVAL.match(lines[j].strip())
+    one_sided = _INTERVAL_LIMIT.match(lines[j].strip())
+    if interval:
+        row["ref_low"] = float(interval.group(1))
+        row["ref_high"] = float(interval.group(2))
+        row["ref_text"] = f"{interval.group(1)} - {interval.group(2)}"
+    elif one_sided:
+        op, number = one_sided.group(1), float(one_sided.group(2))
+        if op.startswith("<"):
+            row["ref_high"] = number
+        else:
+            row["ref_low"] = number
+        row["ref_text"] = lines[j].strip()
+    else:
+        return None, i
+    return row, j + 1
+
+
 def extract_rows(text: str) -> list[dict]:
     """Every lab row in a page's text layer, in printed order. Empty list = no table."""
     lines = text.splitlines()
@@ -196,6 +262,17 @@ def extract_rows(text: str) -> list[dict]:
         if _HEADER.match(lines[i].strip()):
             table, i = _parse_table(lines, i, _section_before(lines, i))
             rows.extend(table)
+            continue
+        if not lines[i].strip():
+            i += 1
+            continue
+        # Outside a table, look for a headerless single-result block. This is only
+        # tried on a line that starts a block, and _orphan_block requires the full
+        # name/value/unit/interval shape, so prose cannot become a row.
+        block, after = _orphan_block(lines, i)
+        if block is not None:
+            rows.append(block)
+            i = after
             continue
         i += 1
     return rows

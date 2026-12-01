@@ -259,6 +259,10 @@ class Finding:
     direction: str
     severity: str
     page: int | None = None
+    # ">" or "<" when the lab printed a bound (">128", "<0.5") instead of a measurement.
+    # The true value is then unknown on one side, so a comparison may only assert what
+    # the bound already guarantees. See _match_criterion.
+    limit: str | None = None
     raw: dict = field(default_factory=dict)
 
     def as_dict(self) -> dict:
@@ -271,6 +275,7 @@ class Finding:
             "ref_high": self.ref_high,
             "direction": self.direction,
             "severity": self.severity,
+            "limit": self.limit,
             "page": self.page,
         }
 
@@ -289,17 +294,18 @@ def make_finding(row: dict, intake: Intake | None = None) -> Finding | None:
     if not name:
         return None
     value = row.get("value")
+    limit: str | None = None
     if value is None:
         value_text = str(row.get("value_text") or "").strip()
         m = re.fullmatch(r"([<>])\s*(\d+(?:\.\d+)?)", value_text)
         if not m:
             return None
-        # Keep the bound as the value and mark the direction: a limit is still a finding.
+        # A limit is a bound, not a measurement: "Active B12 >128" is not "B12 = 128".
+        # Keep the bound so the row can be shown and compared, but remember that the real
+        # value lies beyond it in one direction. The lab's own H/L marker is still used
+        # when it printed one; the bound alone never invents a direction.
+        limit = m.group(1)
         value = float(m.group(2))
-        if m.group(1) == "<":
-            row = {**row, "flag": row.get("flag") or "L"}
-        else:
-            row = {**row, "flag": row.get("flag") or "H"}
     try:
         value = float(value)
     except (TypeError, ValueError):
@@ -333,6 +339,11 @@ def make_finding(row: dict, intake: Intake | None = None) -> Finding | None:
     lab_flag = str(row.get("flag") or "").strip().upper()
     if lab_flag in ("L", "H"):
         direction = "low" if lab_flag == "L" else "high"
+    elif limit == ">":
+        # Only a lower bound that already clears the top of the interval proves "high".
+        direction = "high" if (ref_high is not None and value > ref_high) else "normal"
+    elif limit == "<":
+        direction = "low" if (ref_low is not None and value < ref_low) else "normal"
     elif ref_low is not None and value < ref_low:
         direction = "low"
     elif ref_high is not None and value > ref_high:
@@ -351,7 +362,7 @@ def make_finding(row: dict, intake: Intake | None = None) -> Finding | None:
     return Finding(
         analyte=name, canonical=canonical, value=value, unit=unit,
         ref_low=ref_low, ref_high=ref_high, direction=direction, severity=severity,
-        page=row.get("page"), raw=dict(row),
+        page=row.get("page"), limit=limit, raw=dict(row),
     )
 
 
@@ -422,19 +433,29 @@ def _match_criterion(criterion: dict, index: dict[str, Finding]) -> tuple[bool, 
     if not analyte_id:
         return False, "criterion has no analyte"
     f = index.get(analyte_id)
+    if criterion.get("present") is False:
+        # "this report does not print it": decide on absence, not on a value.
+        return f is None, f"{analyte_id} {'absent' if f is None else 'present'}"
     if f is None:
         return False, f"{analyte_id} not on this report"
-    if criterion.get("present") is False:
-        return True, f"{analyte_id} absent"
     if f.value is None:
         return False, f"{analyte_id} has no numeric value"
     if "ref" in criterion:
         ref = criterion["ref"]
         if ref == "low":
+            if f.limit == ">":
+                return False, f"{analyte_id} only known to be above {f.value:g} {f.unit}"
             ok = f.ref_low is not None and f.value < f.ref_low
         elif ref == "high":
+            if f.limit == "<":
+                return False, f"{analyte_id} only known to be below {f.value:g} {f.unit}"
             ok = f.ref_high is not None and f.value > f.ref_high
         elif ref == "normal":
+            # "Normal" cannot be proven when the unknown side of the bound is unbounded.
+            if f.limit == ">" and f.ref_high is not None:
+                return False, f"{analyte_id} is only a lower bound; it may exceed the interval"
+            if f.limit == "<" and f.ref_low is not None:
+                return False, f"{analyte_id} is only an upper bound; it may fall below the interval"
             ok = (f.ref_low is None or f.value >= f.ref_low) and (f.ref_high is None or f.value <= f.ref_high)
         else:
             return False, f"unknown ref {ref!r}"
@@ -444,14 +465,27 @@ def _match_criterion(criterion: dict, index: dict[str, Finding]) -> tuple[bool, 
         if threshold is None:
             return False, f"{analyte_id}: cannot convert threshold to {f.unit}"
         op = criterion["op"]
-        ops = {
-            "<": f.value < threshold, "<=": f.value <= threshold,
-            ">": f.value > threshold, ">=": f.value >= threshold,
-            "==": abs(f.value - threshold) < 1e-9,
-        }
-        if op not in ops:
+        if op not in ("<", "<=", ">", ">=", "=="):
             return False, f"unknown op {op!r}"
-        return ops[op], f"{analyte_id} {f.value:g} {f.unit} {op} {threshold:g} {f.unit}"
+        # A bound may satisfy a comparison only if every value it admits does. ">128"
+        # can prove ">100" and can never prove "<219"; "<0.5" can prove "<1.9" only
+        # because 0.5 < 1.9 already.
+        if f.limit == ">":
+            if op in ("<", "<=") or op == "==":
+                return False, f"{analyte_id} is a lower bound ({f.limit}{f.value:g}); cannot be shown {op} {threshold:g} {f.unit}"
+            ok = f.value >= threshold if op in (">", ">=") else False
+        elif f.limit == "<":
+            if op in (">", ">=") or op == "==":
+                return False, f"{analyte_id} is an upper bound ({f.limit}{f.value:g}); cannot be shown {op} {threshold:g} {f.unit}"
+            ok = f.value <= threshold if op in ("<", "<=") else False
+        else:
+            ops = {
+                "<": f.value < threshold, "<=": f.value <= threshold,
+                ">": f.value > threshold, ">=": f.value >= threshold,
+                "==": abs(f.value - threshold) < 1e-9,
+            }
+            ok = ops[op]
+        return ok, f"{analyte_id} {f.value:g} {f.unit} {op} {threshold:g} {f.unit}"
     # No operator and no ref: treat as presence.
     return True, f"{analyte_id} present"
 
@@ -477,8 +511,81 @@ def _match_node(node: Any, index: dict[str, Finding]) -> tuple[bool, str]:
     return _match_criterion(node, index)
 
 
+_PATTERNS: list[dict] | None = None
+
+
 def load_patterns() -> list[dict]:
-    return yaml.safe_load((RULES_DIR / "clinical_patterns.yaml").read_text())["patterns"]
+    """The cited pattern rules from clinical_patterns.yaml.
+
+    Cached at module level (same pattern as _CRITICAL and _REACH): the file parses in
+    ~58 ms, and a 51-case review pass calls this 51 times. Call clear_rule_reach_cache()
+    after editing the rule file. The returned list is shared; callers must not mutate it.
+    """
+    global _PATTERNS
+    if _PATTERNS is None:
+        _PATTERNS = yaml.safe_load((RULES_DIR / "clinical_patterns.yaml").read_text())["patterns"]
+    return _PATTERNS
+
+
+def clear_patterns_cache() -> None:
+    """Drop the cached pattern list, so a test or a rule edit sees the file as it is now."""
+    global _PATTERNS
+    _PATTERNS = None
+
+
+def _collect_analytes(node, out: set[str]) -> None:
+    if isinstance(node, list):
+        for item in node:
+            _collect_analytes(item, out)
+    elif isinstance(node, dict):
+        analyte = node.get("analyte")
+        if isinstance(analyte, str):
+            out.add(analyte)
+        for key in ("all", "any", "not"):
+            if key in node:
+                _collect_analytes(node[key], out)
+
+
+def pattern_analytes(pattern: dict) -> set[str]:
+    """Every analyte id a pattern can speak about, trigger or modifier.
+
+    Used by the coverage report: an analyte that appears nowhere in this set has no rule
+    at all, which is a different thing from a rule that was checked and did not match.
+    """
+    out: set[str] = set()
+    _collect_analytes(pattern.get("when"), out)
+    for key in ("supporting", "against"):
+        for item in pattern.get(key) or []:
+            _collect_analytes(item.get("when"), out)
+    return out
+
+
+_REACH: dict[str, list[str]] | None = None
+
+
+def rule_reach() -> dict[str, list[str]]:
+    """analyte id -> pattern ids that reference it.
+
+    Cached at module level (same pattern as _CRITICAL): every coverage report asks for
+    it, and re-parsing clinical_patterns.yaml once per assessment cost ~3 s on the
+    51-case review endpoint. Call clear_rule_reach_cache() after editing the rule file.
+    The returned dict is shared; callers must not mutate it.
+    """
+    global _REACH
+    if _REACH is None:
+        reach: dict[str, list[str]] = {}
+        for pattern in load_patterns():
+            for analyte in pattern_analytes(pattern):
+                reach.setdefault(analyte, []).append(pattern["id"])
+        _REACH = reach
+    return _REACH
+
+
+def clear_rule_reach_cache() -> None:
+    """Drop the cached rules and reach map, so a test or a rule edit sees the file now."""
+    global _REACH
+    _REACH = None
+    clear_patterns_cache()
 
 
 def assess(findings: list[Finding], intake: Intake | None = None) -> list[PatternAssessment]:
