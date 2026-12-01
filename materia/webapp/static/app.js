@@ -182,6 +182,12 @@
     $("#ring").style.setProperty("--p", pct.toFixed(2));
     $("#ring-count").textContent = String(c.confirmed);
     $("#ring-total").textContent = `of ${state.rows.length}`;
+    const ready = state.rows.filter(row => row.status === "ready").length;
+    const bulk = $("#confirm-ready");
+    if (bulk) {
+      bulk.hidden = ready === 0;
+      bulk.textContent = `Confirm the ${ready} that read cleanly`;
+    }
     $("#count-all").textContent = String(state.rows.length);
     $("#count-finish").textContent = String(c.left);
     $("#count-notes").textContent = String(c.flags);
@@ -418,6 +424,33 @@
     if (confirm) confirm.addEventListener("click", () => confirmSelected());
   }
 
+  async function confirmReady() {
+    if (!state.report || state.busy) return;
+    const ready = state.rows.filter(row => row.status === "ready");
+    if (!ready.length) return;
+    state.busy = true;
+    try {
+      if (!state.report.sample) {
+        await api("/api/lab/confirm", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session: state.report.session, plausible: true })
+        });
+      }
+      for (const row of state.rows) {
+        if (row.status === "ready") { row.status = "confirmed"; row.review_reason = null; }
+      }
+      saveConfirmations();
+      renderAll();
+      const left = state.rows.filter(row => row.status !== "confirmed").length;
+      toast(`${ready.length} values confirmed. ${left} still need a look.`);
+    } catch (error) {
+      toast(error.message, 4200);
+    } finally {
+      state.busy = false;
+    }
+  }
+
   async function confirmSelected() {
     const row = state.rows[state.selected];
     if (!row || state.busy) return;
@@ -492,7 +525,9 @@
 
     const cant = [
       doc.collected ? `Collection date: ${esc(formatDate(doc.collected))}.` : "No collection date was read from this report.",
-      "Age- and sex-specific ranges are not read from this page.",
+      (doc.patient && (doc.patient.age != null || doc.patient.sex))
+        ? `Patient context read from the header: ${doc.patient.sex ? esc(doc.patient.sex) : "sex not stated"}${doc.patient.age != null ? `, age ${esc(doc.patient.age)}` : ""}.`
+        : "Age and sex were not readable from this page; reference ranges fall back to the printed interval only.",
       "Fasting status and specimen handling are not stated.",
       doc.sample
         ? "This is a public sample report, not a patient record."
@@ -504,6 +539,40 @@
       ? `Source: page ${doc.page_number || 1} of the public sample report. No clinical interpretation is generated. <a href="${esc(doc.source_url)}" target="_blank" rel="noopener noreferrer">Open the source ↗</a>`
       : "Source: the uploaded page. No clinical interpretation is generated.";
     $("#interpret-note").innerHTML = source;
+  }
+
+  // Source monographs often carry the regulator's expanded boilerplate five times
+  // ("Ask a health care practitioner/health care provider/health care professional/
+  // doctor/physician before use if..."). Rendered raw it reads as a wall of repeats, so
+  // collapse the phrasing, split into sentences and drop exact duplicates.
+  function cleanNote(text) {
+    return String(text || "")
+      .replace(/Ask a health care practitioner\/health care provider\/health care professional\/doctor\/? ?physician/gi, "Ask a health care practitioner")
+      .replace(/health care provider\/health care professional\/doctor\/? ?physician/gi, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function noteList(items) {
+    const seen = new Set();
+    const out = [];
+    for (const item of items) {
+      for (const piece of cleanNote(item && (item.label || item.text)).split(/(?<=[.!?])\s+/)) {
+        const text = piece.trim();
+        if (text.length < 12) continue;
+        const key = text.toLowerCase().replace(/\W+/g, " ").trim();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({ text, chunk: item.chunk_id || "" });
+      }
+    }
+    return out;
+  }
+
+  function noteMarkup(items) {
+    const clean = noteList(items);
+    if (!clean.length) return "";
+    return `<ul class="note-bullets">${clean.map(n => `<li>${esc(n.text)}${n.chunk ? ` <code>${esc(n.chunk)}</code>` : ""}</li>`).join("")}</ul>`;
   }
 
   function pill(text, variant = "") {
@@ -580,6 +649,45 @@
     }
   }
 
+  // The engine used to present a finished-looking review while silently having nothing
+  // to say about most of the panel. A practitioner must be able to tell "we checked and
+  // found nothing" from "we have no rule for this", so every out-of-range result is
+  // listed with exactly which of the three happened to it.
+  function renderCoverage(a) {
+    const target = $("#plan-coverage");
+    if (!target) return;
+    const cov = a.coverage;
+    if (!cov) { target.innerHTML = ""; return; }
+    const labelFor = (id) => {
+      const pattern = (a.patterns || []).find(p => p.id === id);
+      return pattern ? pattern.label : id;
+    };
+    const status = {
+      interpreted: { text: "interpreted", variant: "" },
+      no_match: { text: "rule checked, no match", variant: "muted" },
+      no_rule: { text: "no rule exists", variant: "clay" }
+    };
+    const rows = (cov.items || []).map(item => {
+      const shown = item.value == null ? "—" : `${item.limit ? esc(item.limit) : ""}${Number(item.value)}`;
+      const state = status[item.status] || { text: item.status, variant: "muted" };
+      const detail = item.status === "interpreted"
+        ? (item.patterns || []).map(labelFor).join(", ")
+        : item.status === "no_match"
+          ? `Rule ${(item.rules || []).map(labelFor).join(", ")} was checked and did not match.`
+          : "No rule covers this analyte yet, so nothing is inferred from it.";
+      return `<div class="coverage-row">
+        <span class="coverage-name">${esc(item.analyte)} <b>${shown}</b> <small>${esc(item.unit || "")}</small></span>
+        <span class="coverage-flag">${item.flag ? esc(item.flag) : esc(item.direction)}</span>
+        ${pill(state.text, state.variant)}
+        <span class="coverage-detail">${esc(detail)}</span>
+      </div>`;
+    }).join("");
+    const summary = `<div class="coverage-summary"><b>${cov.abnormal}</b> of ${cov.results} results are outside their lab range · ` +
+      `<b>${cov.interpreted}</b> interpreted · <b>${cov.no_match}</b> checked against a rule · ` +
+      `<b>${cov.no_rule}</b> with no rule${cov.no_rule ? ` <span class="conflict-badge">coverage gap</span>` : ""}.</div>`;
+    target.innerHTML = summary + (rows || `<div class="empty-card">No result is outside its lab range on this panel.</div>`);
+  }
+
   function renderPlan() {
     const a = state.assessment;
     const result = $("#plan-result");
@@ -625,7 +733,7 @@
     const options = a.recommendations || [];
     $("#plan-options").innerHTML = options.length ? `<div class="plan-grid">${options.map((o, i) => {
       const flags = (o.safety && o.safety.flags || []).map(f => pill(f, "clay")).join("");
-      const notes = [...(o.notes || []), ...(((o.safety || {}).notes) || [])].map(n => `<li>${esc(n.text.slice(0, 240))} <code>${esc(n.chunk_id)}</code></li>`).join("");
+      const notes = noteMarkup([...(o.notes || []), ...(((o.safety || {}).notes) || [])]);
       return `<article class="option-card">
         <div class="pill-row">${pill(`Option ${i + 1}`, "gold")}${pill(`grade ${o.grade}`)}${pill(`score ${Number(o.score).toFixed(2)}`, "muted")}</div>
         <h4>${esc(o.intervention)}</h4>
@@ -633,7 +741,7 @@
         ${o.dose ? `<div class="dose-line"><b>${esc(o.dose.text)}</b><br><span class="meta-line">${esc(o.dose.note || "")}</span></div>` : `<div class="dose-line"><b>No dose</b><br><span class="meta-line">A lifestyle or referral step, not a supplement.</span></div>`}
         ${flags ? `<p class="safety-line">Safety flags: ${flags}</p>` : ""}
         <p class="meta-line"><b>Monitor:</b> ${esc(o.monitoring.text || "")}</p>
-        ${notes ? `<ul>${notes}</ul>` : ""}
+        ${notes || ""}
         <p class="source-line">${o.dose ? `Dose source: <code>${esc(o.dose.chunk_id)}</code> · ` : ""}${(o.evidence || []).length} evidence source${(o.evidence || []).length === 1 ? "" : "s"}</p>
         ${(() => {
           const tiers = [...new Set((o.evidence || []).map(e => e.tier).filter(Boolean))];
@@ -662,7 +770,9 @@
         : `<div class="empty-card">Nothing was withheld. No veto or citation failure applied to this panel.</div>`;
 
     const gaps = a.gaps || [];
-    $("#plan-gaps").innerHTML = gaps.length ? gaps.map(g => `<div class="empty-card"><b>${esc(g.label)}</b><br>${esc(g.reason)}</div>`).join("") : `<div class="empty-card">No pattern is currently without an option rule for this panel.</div>`;
+    $("#plan-gaps").innerHTML = gaps.length ? gaps.map(g => `<div class="empty-card"><b>${esc(g.label)}</b><br>${esc(g.reason)}</div>`).join("") : `<div class="empty-card">Every pattern that matched has an option rule.</div>`;
+
+    renderCoverage(a);
 
     const seen = new Set();
     const sources = [];
@@ -921,6 +1031,7 @@
     $("#plan-result").hidden = true;
     $("#plan-status").textContent = "";
     state.rows = (report.rows || []).map(row => ({ ...row }));
+    prefillIntake(report);
     const confirmed = savedConfirmations();
     for (const row of state.rows) {
       if (confirmed.has(row.analyte)) {
@@ -933,6 +1044,22 @@
     state.selected = reviewIndex >= 0 ? reviewIndex : flagIndex >= 0 ? flagIndex : 0;
     state.filter = "all";
     renderAll();
+  }
+
+  function prefillIntake(report) {
+    const patient = (report && report.doc && report.doc.patient) || {};
+    const age = $("#intake-age");
+    const sex = $("#intake-sex");
+    const note = $("#intake-source");
+    if (age && patient.age != null) age.value = String(patient.age);
+    if (sex && patient.sex) sex.value = patient.sex;
+    if (note) {
+      const filled = patient.age != null || patient.sex;
+      note.hidden = !filled;
+      note.textContent = filled
+        ? `Filled from the report header${patient.age_source ? ` (${patient.age_source})` : ""}. Change it if the page says otherwise.`
+        : "";
+    }
   }
 
   async function loadSample(panel = "nutrient") {
@@ -1086,6 +1213,7 @@
       $(".review-card").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
+    if (event.target.closest("#confirm-ready")) { confirmReady(); return; }
     if (event.target.closest("#open-interpret")) { setView("interpret"); return; }
     if (event.target.closest("#open-plan")) { setView("plan"); return; }
     if (event.target.closest("#back-interpret")) { setView("interpret"); return; }

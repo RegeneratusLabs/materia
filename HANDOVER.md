@@ -8,6 +8,16 @@
 
 ## TL;DR
 
+> **2026-11-28 — real-report pass.** A 16-page Sonic Dx report (67 results, 35yo male) was run
+> through the actual web UI. It read 66/67 and explained none of the six lab flags; before this
+> pass it also turned `Active B12 >128` into "B12 deficiency" and prescribed 2 mg/day against a
+> report that said "B12 deficiency is unlikely". Now: 67/67 extracted, 6/6 flags covered by cited
+> patterns (low copper, thyroid autoimmunity, non-HDL/total cholesterol), plus a coverage panel
+> that separates *interpreted* / *rule checked, no match* / *no rule exists*, age+sex read from
+> the header, one-click confirm for clean values, and analyte-aware chat. Corpus 404 docs /
+> 5,222 chunks; 28 patterns / 35 options; 186 tests; 73/73 contract checks. See CHANGELOG
+> "Unreleased — 2026-11-28" for the defect list.
+>
 > **2026-11-06 — 1.0.0 local product.** 24 patterns / 31 options; 73/73 contract checks;
 > 164 tests; CPU-only chat (MiniCPM5-2B Q4/Q8, no GPU); default synthetic nutrient/lipid sample;
 > self-contained `release/materia-1.0.0-local.tar.gz`. Clinician labels remain **0/50**;

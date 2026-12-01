@@ -21,7 +21,7 @@ import shutil
 import tempfile
 import threading
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -117,10 +117,66 @@ def _iso_date(raw: str) -> str | None:
     return None
 
 
+_DOB_RE = re.compile(r"\bDOB\b\s*:?\s*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})", re.I)
+_AGE_SEX_RE = re.compile(r"(\d{1,3})\s*Yrs?\s+(male|female)\b", re.I)
+_SEX_RE = re.compile(r"\b(male|female)\b", re.I)
+
+
+def _patient_header(text: str) -> dict:
+    """Age, sex and date of birth as the report prints them in its header.
+
+    A practitioner should never retype what the document already states, and an unset sex
+    silently falls back to female reference intervals — so this is read once, shown, and
+    still editable. Day/month order comes from the value itself (13/08 cannot be a month),
+    and an ambiguous DOB (03/04/1990) is left unread rather than guessed.
+    """
+    out: dict = {}
+    m = _DOB_RE.search(text)
+    if m:
+        first, second, year = (int(part) for part in m.groups())
+        if year < 100:
+            year += 2000
+        if first > 12 and second <= 12:
+            day, month = first, second
+        elif second > 12 and first <= 12:
+            day, month = second, first
+        else:
+            day = month = 0
+        if day:
+            try:
+                out["dob"] = datetime(year, month, day).date().isoformat()
+            except ValueError:
+                pass
+
+    m = _AGE_SEX_RE.search(text)
+    if m:
+        age = int(m.group(1))
+        if 0 < age < 130:
+            out["age_printed"] = age
+        out["sex"] = "male" if m.group(2).lower().startswith("m") else "female"
+    if "sex" not in out:
+        m = _SEX_RE.search(text)
+        if m:
+            out["sex"] = "male" if m.group(1).lower().startswith("m") else "female"
+    return out
+
+
+def _age_at(dob: str | None, on: str | None) -> int | None:
+    """Whole years between a date of birth and the collection date."""
+    if not dob or not on:
+        return None
+    try:
+        born = date.fromisoformat(dob)
+        seen = date.fromisoformat(on)
+    except ValueError:
+        return None
+    if seen < born:
+        return None
+    return seen.year - born.year - ((seen.month, seen.day) < (born.month, born.day))
+
+
 def _row_id(analyte: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (analyte or "").lower()).strip("-")
-
-
 def _table_score(text: str) -> int:
     """Rank unparsed pages by how much they look like a lab table."""
     low = (text or "").lower()
@@ -362,6 +418,20 @@ def _extract_upload(filename: str, data: bytes, content_type: str) -> dict:
         raise ValueError("The table was read, but no analyte rows could be extracted.")
 
     pages = sorted({row["page"] for row in clean_rows if row.get("page") is not None})
+    header = _patient_header("\n".join(page_texts))
+    patient: dict = {}
+    if header.get("sex"):
+        patient["sex"] = header["sex"]
+    age = _age_at(header.get("dob"), collected)
+    if age is None:
+        age = header.get("age_printed")
+    if age is not None:
+        patient["age"] = age
+        patient["age_source"] = "date of birth and collection date" if header.get("dob") else "printed age"
+    if header.get("dob"):
+        patient["dob"] = header["dob"]
+    if patient:
+        patient["source"] = "read from the report header"
     doc = {
         "title": Path(filename).stem.replace("_", " ").replace("-", " ").strip() or "Uploaded report",
         "lab": "Uploaded report",
@@ -375,6 +445,7 @@ def _extract_upload(filename: str, data: bytes, content_type: str) -> dict:
         "image": f"/api/lab/session/{session}/page",
         "source_url": None,
         "provenance": _two_read_label(reads),
+        "patient": patient,
         "sample": False,
     }
     SESSIONS[session] = {
@@ -580,18 +651,34 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/lab/confirm":
                 data = json.loads(body or b"{}")
                 session_id = data.get("session")
-                analyte = data.get("analyte")
                 session = SESSIONS.get(session_id)
                 if not session:
                     self.send_error_json("Session not found.", HTTPStatus.NOT_FOUND)
                     return
+                # One value or many: a 67-row panel is not confirmed one click at a time.
+                # "plausible" confirms exactly the rows the gate already cleared, so the
+                # flagged and reviewing rows are still the ones a human must look at.
+                if data.get("plausible"):
+                    wanted = {r["analyte"] for r in session["rows"] if r.get("status") == "ready"}
+                else:
+                    names = data.get("analytes")
+                    if names is None:
+                        names = [data.get("analyte")]
+                    wanted = {str(n) for n in names if n}
+                if not wanted:
+                    self.send_error_json("No values to confirm.", HTTPStatus.BAD_REQUEST)
+                    return
+                confirmed = []
                 for row in session["rows"]:
-                    if row["analyte"] == analyte:
+                    if row["analyte"] in wanted:
                         row["status"] = "confirmed"
                         row["review_reason"] = None
-                        self.send_json({"ok": True, "status": "confirmed"})
-                        return
-                self.send_error_json("Value not found.", HTTPStatus.NOT_FOUND)
+                        confirmed.append(row["analyte"])
+                if not confirmed:
+                    self.send_error_json("Value not found.", HTTPStatus.NOT_FOUND)
+                    return
+                self.send_json({"ok": True, "status": "confirmed", "confirmed": confirmed,
+                                "count": len(confirmed)})
                 return
             if path == "/api/lab/discard":
                 data = json.loads(body or b"{}")

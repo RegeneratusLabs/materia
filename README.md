@@ -16,18 +16,28 @@ no GPU, vLLM or cloud endpoint is required.
 ## What works now
 
 - Read a digital lab PDF from its text layer (OCR only for pages with no text), extract rows,
-  apply a plausibility gate and require human confirmation.
+  apply a plausibility gate and require human confirmation. Single values printed without a
+  column header are recovered too, and the header's date of birth and sex are read rather than
+  retyped.
+- Confirm the values that read cleanly in one action; the flagged and implausible ones stay for a
+  human.
 - Match findings against cited patterns: iron deficiency, B12 deficiency (including high MMA), folate deficiency,
   vitamin D insufficiency, low serum magnesium, liver enzyme elevation, elevated triglycerides,
   underactive thyroid, overactive thyroid, dysglycaemia, elevated LDL, low HDL, high homocysteine, amino-acid panel review, reduced eGFR, high uric acid, raised bilirubin, low albumin, low platelets, high platelets,
-iron overload, high calcium, raised inflammation.
+iron overload, high calcium, raised inflammation, low serum copper, thyroid autoimmunity
+(peroxidase/thyroglobulin antibodies), low iodine intake (creatinine-corrected where printed) and a
+lipid panel outside the reference range (total and non-HDL, not only LDL).
+- Report interpretation coverage: every out-of-range result is listed as *interpreted*,
+  *checked against a rule that did not match*, or *no rule exists yet*. Coverage gaps are never
+  presented as a clean result.
 - Return ranked options with a dose range, a source chunk, monitoring and safety flags:
   oral iron, oral B12, folic acid, vitamin D3 + safe sun/diet advice, oral magnesium, milk thistle (grade C; evidence
   shown as conflicting), omega-3 for triglycerides, curcumin for LDL, berberine for dysglycaemia
   and zinc for low serum zinc (grade C; adjunct only). Lifestyle and referral steps (iron absorption,
   liver-cause investigation, diet/exercise, thyroid review, metabolic risk review, cardiovascular
   risk review, iron-overload review, high-calcium review, inflammation review, urgent triglyceride
-  review) are dose-less and ranked explicitly.
+  review, low-copper review, thyroid-antibody follow-up, dietary iodine and lipid risk review) are
+  dose-less and ranked explicitly.
 - Withhold an option when a context veto or a citation/dose check fails, and show it as withheld.
 - Flag medication context: PPIs with iron/B12/magnesium, thiazides with vitamin D, antiplatelets and
   anticoagulants with fish oil — each flag carries its source.
@@ -38,8 +48,9 @@ iron overload, high calcium, raised inflammation.
   agree/unsafe/missing/skip counts and downloads the labels as JSONL. Each label carries the
   reviewer, engine version and a hash of the rule files, so it is tied to the rules that produced it.
 - Ask grounded questions about the assessment. With no model configured, a deterministic
-  responder answers from the assessment; “tell me more” returns the goal, dose, flags, monitoring
-  and evidence. With a local open-weight model configured, it explains
+  responder answers from the assessment, including a question about a named analyte (what it
+  means, whether a rule was checked, or that none exists); “tell me more” returns the goal, dose,
+  flags, monitoring and evidence. With a local open-weight model configured, it explains
   the same object and receives a bounded conversation history for follow-ups; an answer that
   introduces a dose or citation outside the assessment is rejected.
 - Web app: `Lab review` → `What this means` → `Plan` (intake, patterns, options, withheld, gaps,
@@ -125,7 +136,7 @@ CPU baseline. CPU runbook and measured results: [model-runbook.md](docs/model-ru
 .venv/bin/python scripts/audit_rules.py   # citations, doses, freshness, gaps
 ```
 
-- 164 tests.
+- 186 tests.
 - CPU chat, single-turn, **29/29 = 100% [88.3, 100.0]**:
   - Q8: 27 model answers, 2 rejected.
   - Q4: 23 model answers, 1 deterministic answer, 5 rejected.

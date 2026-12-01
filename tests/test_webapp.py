@@ -328,3 +328,75 @@ def test_table_score_prefers_a_lab_table_over_a_cover_page():
     assert server._table_score("Ferritin 18 µg/L 15–150 L") > server._table_score(
         "Sample Report\nOrdering Physician\nDate of Report"
     )
+
+
+def test_patient_header_is_read_not_retyped():
+    """The report prints DOB and sex; the practitioner should not have to type them."""
+    payload = server._patient_header(
+        "JOSHUA THOMSON\nLab ID 519370997\nDOB 13/08/1990 (35 Yrs MALE)\n"
+        "Collected 19/12/2025 08:02\n"
+    )
+    assert payload["dob"] == "1990-08-13"
+    assert payload["sex"] == "male"
+    assert payload["age_printed"] == 35
+    assert server._age_at(payload["dob"], "2025-12-19") == 35
+
+
+def test_patient_header_leaves_an_ambiguous_dob_unread():
+    assert "dob" not in server._patient_header("DOB 03/04/1990 (36 Yrs FEMALE)")
+    assert server._patient_header("DOB 03/04/1990 (36 Yrs FEMALE)")["sex"] == "female"
+
+
+def test_headerless_single_result_is_read_but_prose_is_not():
+    """A value printed under the page footer, with no column header above it."""
+    page = (
+        "Test Name\nResult\nReference\nInterval\nUnits\n"
+        "Thyroid Peroxidase Ab\n32.2 H\n<5.6\nIU/mL\n"
+        "Comments\n"
+        "Raised levels may occur in prodromal hypothyroidism before TSH elevations occur.\n"
+        "EA\n"
+        "25-OH Vitamin D\n108\nnmol/L\n50 - 150\n"
+        "Comments\nAdequate Vitamin D.\n"
+    )
+    rows = {row["analyte"]: row for row in server.labtext.extract_rows(page)}
+    assert rows["25-OH Vitamin D"]["value"] == 108.0
+    assert rows["25-OH Vitamin D"]["unit"] == "nmol/L"
+    assert rows["25-OH Vitamin D"]["ref_high"] == 150.0
+    # the comment paragraph did not become a result
+    assert set(rows) == {"Thyroid Peroxidase Ab", "25-OH Vitamin D"}
+
+
+def test_bulk_confirm_only_confirms_the_clean_rows(live_server):
+    server.SESSIONS["bulk"] = {
+        "doc": {"patient": {}},
+        "rows": [
+            {"analyte": "Sodium", "status": "ready", "review_reason": None},
+            {"analyte": "Copper", "status": "review", "review_reason": "outside range"},
+        ],
+        "dir": None,
+    }
+    body = json.dumps({"session": "bulk", "plausible": True}).encode()
+    req = urllib.request.Request(
+        live_server + "/api/lab/confirm", data=body, headers={"Content-Type": "application/json"}
+    )
+    data = json.loads(urllib.request.urlopen(req, timeout=10).read())
+    assert data["confirmed"] == ["Sodium"]
+    assert data["count"] == 1
+    assert server.SESSIONS["bulk"]["rows"][1]["status"] == "review"
+
+
+def test_unitless_results_do_not_go_to_review_for_a_missing_unit():
+    """eGFR, haematocrit and a ratio are legitimately printed with no unit."""
+    for analyte in ("eGFR", "Haematocrit", "Tot Chol/HDL", "Haemolysis Index"):
+        row = server._public_row(
+            {"analyte": analyte, "value": 1.0, "unit": "", "ref_low": None, "ref_high": 5.0},
+            "2026-01-01",
+        )
+        assert "no unit" not in row["issues"], analyte
+        assert not any("unrecognised unit" in issue for issue in row["issues"]), analyte
+    # An analyte that should have a unit still asks for one.
+    row = server._public_row(
+        {"analyte": "Ferritin", "value": 50, "unit": "", "ref_low": 15, "ref_high": 150},
+        "2026-01-01",
+    )
+    assert "no unit" in row["issues"]

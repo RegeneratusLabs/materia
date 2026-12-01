@@ -77,6 +77,7 @@
         <p class="progress-kicker">Your review</p>
         <h2 id="progress-title">Loading…</h2>
         <p id="progress-sub">Getting the report ready.</p>
+        <button class="soft-button" type="button" id="confirm-ready" hidden>Confirm the values that read cleanly</button>
         <button class="soft-button" type="button" id="finish-btn" hidden>Finish the last values</button>
       </div>
     </aside>
@@ -205,6 +206,7 @@
           <h3>Five fields change the answer.</h3>
         </div>
         <p>Age, sex, medicines, conditions and pregnancy status are safety inputs, not decoration. Leave a field blank rather than guessing.</p>
+        <p class="soft-note" id="intake-source" hidden></p>
       </div>
       <div class="intake-grid">
         <label class="field-label">Age
@@ -250,8 +252,12 @@
         <div class="plan-block-head"><h3>Withheld</h3><span class="soft-note">a veto is information</span></div>
         <div id="plan-withheld"></div>
       </section>
+      <section class="plan-block" id="plan-coverage-block">
+        <div class="plan-block-head"><h3>What this engine could read</h3><span class="soft-note" id="plan-coverage-note">every out-of-range result, and whether a rule covers it</span></div>
+        <div id="plan-coverage"></div>
+      </section>
       <section class="plan-block" id="plan-gaps-block">
-        <div class="plan-block-head"><h3>Evidence gaps</h3><span class="soft-note">no source, no option</span></div>
+        <div class="plan-block-head"><h3>Rule gaps</h3><span class="soft-note">a matched pattern with no option</span></div>
         <div id="plan-gaps"></div>
       </section>
       <section class="plan-block" id="plan-evidence-block">
