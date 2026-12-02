@@ -571,14 +571,14 @@
   name: FSH
   aliases: [fsh, follicle stimulating hormone, follicle-stimulating hormone]
   unit: IU/L
-  units: {IU/L: 1}
+  units: {IU/L: 1, mIU/mL: 1, "U/L": 1}
   ref_source: ""
 
 - id: lh
   name: LH
   aliases: [lh, luteinizing hormone, luteinising hormone]
   unit: IU/L
-  units: {IU/L: 1}
+  units: {IU/L: 1, mIU/mL: 1, "U/L": 1}
   ref_source: ""
 
 - id: oestradiol

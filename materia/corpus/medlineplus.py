@@ -238,6 +238,19 @@ def parse_lab(html: str, slug: str, *, retrieved_at: str) -> dict | None:
     main = soup.find("main") or soup.find("article") or soup.body or soup
     for tag in main.find_all(["script", "style", "nav", "aside", "footer", "form", "button"]):
         tag.decompose()
+    # A health-topic page ends its sections with "Learn more about <link>" pointers. Those are
+    # navigation, not content: the link text alone becomes a junk chunk ("laboratory tests,
+    # reference ranges, and understanding results") if it survives the paragraph split.
+    for para in main.find_all("p"):
+        text = para.get_text(" ", strip=True)
+        if not text:
+            continue
+        if text.lower().startswith(("learn more about", "read more about", "find out more")):
+            para.decompose()
+            continue
+        links = para.find_all("a")
+        if len(links) == 1 and links[0].get_text(" ", strip=True) == text:
+            para.decompose()
     for h in main.find_all("h2"):
         h.insert_before(NavigableString(f"\n@@HEAD@@ {h.get_text(' ', strip=True)}\n"))
         h.decompose()

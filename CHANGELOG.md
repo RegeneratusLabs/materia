@@ -47,7 +47,7 @@ testosterone — could be named by nothing and interpreted by nothing.
 - **Deliberately not interpreted:** progesterone (cannot be read without the cycle day) and
   absolute neutrophil/lymphocyte counts (MedlinePlus publishes percentages and no absolute
   interval; the two concepts are not interchangeable, so the gap is left visible).
-- 194 tests.
+- 196 tests.
 
 ## Unreleased — 2026-12-01
 

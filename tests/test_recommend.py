@@ -647,3 +647,26 @@ def test_hormone_panel_gets_cited_referrals_not_supplements(conn):
     cited = " ".join(str(getattr(e, "chunk_id", e)) for e in insulin.evidence)
     assert "lab-insulin-in-blood-test" in cited
     assert a.coverage["no_rule"] == 0
+
+
+def test_gonadal_pattern_cites_the_hormone_it_actually_interprets():
+    """A referral that fires on testosterone must cite the testosterone interpretation.
+
+    The pattern triggered on testosterone and free testosterone but cited only the FSH, LH,
+    oestradiol and sampling-time chunks, so a panel whose only abnormality was testosterone
+    got a referral with nothing behind it for that analyte.
+    """
+    from materia.clinical import load_patterns
+
+    pattern = next(p for p in load_patterns() if p["id"] == "gonadal_hormone_abnormality")
+    cited = " ".join(pattern["citations"])
+    assert "medlineplus-003707#006" in cited          # testosterone: what abnormal means
+    assert "medlineplus-003707#001" in cited          # the 07:00-10:00 sampling window
+
+    import yaml
+    from materia.clinical import RULES_DIR
+
+    rules = yaml.safe_load((RULES_DIR / "recommendations.yaml").read_text())
+    options = rules.get("recommendations") or rules.get("options") or next(iter(rules.values()))
+    option = next(o for o in options if o["id"] == "gonadal-hormone-review")
+    assert any("003707" in str(chunk) for chunk in option["evidence"])

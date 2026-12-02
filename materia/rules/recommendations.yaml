@@ -1095,7 +1095,8 @@ recommendations:
     goal: Establish whether an abnormal sex hormone comes from the gland or from the signal above it.
     grade: B
     rank_hint: 1.10
-    evidence: [medlineplus-003710#006, medlineplus-003708#006, medlineplus-003711#006]
+    evidence: [medlineplus-003710#006, medlineplus-003708#006, medlineplus-003711#006,
+               medlineplus-003707#006]
     monitoring:
       text: "Repeat the gonadotrophins and the sex hormone on a morning sample, with the cycle day recorded where relevant."
       chunk: medlineplus-003710#006
@@ -1105,7 +1106,7 @@ recommendations:
       notes:
         - text: "High FSH levels in women may be present: During or after menopause, including premature menopause When receiving hormone therapy"
           chunk: medlineplus-003710#006
-        - text: "Low FSH levels in men may mean parts of the brain (the pituitary gland or hypothalamus) do not produce normal amounts of some"
+        - text: "Low FSH levels in men may mean parts of the brain (the pituitary gland or hypothalamus) do not produce normal amounts of some or all of its hormones."
           chunk: medlineplus-003710#006
 
   - id: adrenal-hormone-review

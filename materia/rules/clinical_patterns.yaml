@@ -993,7 +993,8 @@ patterns:
     confirm:
       - "Repeat on a morning sample where the analyte allows it, and read the gonadotrophins together with the sex hormone."
       - "The pair says whether the signal comes from the gland or from above it; a single value does not."
-    citations: [medlineplus-003710#006, medlineplus-003708#006, medlineplus-003711#006, medlineplus-003707#001]
+    citations: [medlineplus-003710#006, medlineplus-003708#006, medlineplus-003711#006,
+                medlineplus-003707#006, medlineplus-003707#001]
 
   - id: adrenal_hormone_abnormality
     label: Adrenal hormone outside the reference range

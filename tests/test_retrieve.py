@@ -110,3 +110,25 @@ def test_entity_matching_is_whole_word():
     assert find_entities("hepatotoxicity and hepatic injury", lex) == []
     assert find_entities("high-dose fish oil", lex) == ["fish oil"]
     assert find_entities("ginkgo biloba", lex) == ["Ginkgo"]
+
+
+def test_lab_tests_parser_drops_learn_more_link_paragraphs():
+    """"Learn more about <link>" is navigation. Its text alone became a junk chunk that was
+    tagged as a reference interval — the sort of thing retrieval happily returns."""
+    from materia.corpus import medlineplus
+
+    html = """<html><body><main>
+      <h1>Insulin in blood test</h1>
+      <h2>What do the results mean?</h2>
+      <p>If your insulin level is high and your blood glucose is normal or a little above normal
+         for you, your body may be making extra insulin because your cells are not responding to
+         it normally.</p>
+      <p>Learn more about <a href="#">laboratory tests, reference ranges, and understanding
+         results</a>.</p>
+    </main></body></html>"""
+
+    doc = medlineplus.parse_lab(html, "insulin-in-blood-test", retrieved_at="2026-12-02")
+    text = " ".join(chunk["text"] for chunk in doc["chunks"])
+    assert "insulin level is high" in text
+    assert "understanding\n         results" not in text
+    assert "understanding results" not in text

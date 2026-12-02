@@ -54,7 +54,7 @@
 | total-protein-review | total_protein_out_of_range | referral | C | — | — | 1 | 2025 |
 | lipase-review | lipase_elevated | referral | B | — | — | 1 | 2025 |
 | ldh-review | ldh_elevated | referral | C | — | — | 1 | 2026 |
-| gonadal-hormone-review | gonadal_hormone_abnormality | referral | B | — | — | 3 | 2025 |
+| gonadal-hormone-review | gonadal_hormone_abnormality | referral | B | — | — | 4 | 2025 |
 | adrenal-hormone-review | adrenal_hormone_abnormality | referral | B | — | — | 2 | 2025 |
 | insulin-resistance-review | insulin_elevated | referral | B | — | — | 2 | 2026 |
 | shbg-review | shbg_out_of_range | referral | C | — | — | 1 | 2026 |

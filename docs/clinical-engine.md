@@ -232,13 +232,20 @@ public-domain intervals, and neither is averaged into a number no source states:
 The catalogue uses the dedicated page for each fallback interval, and a report's own printed
 interval always wins, so a report that prints its range never sees the catalogue value at all.
 
-**What is gated, and what is not (2026-12-02).** Option safety notes and monitoring text are
-checked against their chunk by `claim_support`. Pattern `confirm:` lines are not: they are
-written as next steps ("repeat the panel with GGT"), which make no claim about the patient and
-cannot be supported by evidence. A physiological assertion in a confirm line is a defect — it
-belongs in a safety note where the gate can see it. Three legacy confirm lines still read as
-claims rather than steps (`hypoalbuminaemia`, `hyperbilirubinaemia`, `b12_deficiency` masking) and
-are candidates for promotion to safety notes.
+**What is gated, and what is not (2026-12-02).** Option `safety.notes` are checked against their
+chunk by `claim_support` (floor 0.2) — that is the gate that catches a confident sentence with no
+lexical connection to its source. Two things are not gated, and the distinction is deliberate:
+
+- **`monitoring.text`** is only checked for a *resolvable chunk*, not for support. It is written
+  as a next step ("repeat at a known collection time"), which asks nothing of the evidence.
+- **Pattern `confirm:` lines** are likewise next steps. A physiological assertion there is a
+  defect: it belongs in a safety note where the gate can see it. Three legacy confirm lines still
+  read as claims rather than steps (`hypoalbuminaemia`, `hyperbilirubinaemia`, `b12_deficiency`
+  masking) and are candidates for promotion.
+
+The cost of that boundary is measurable: several monitoring lines score 0.0 against their chunk,
+because they name actions the chunk does not contain. An option that states a fact in
+`monitoring.text` instead of in a safety note would slip past the gate.
 
 ## Next
 
