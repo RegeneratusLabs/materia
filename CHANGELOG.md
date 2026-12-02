@@ -17,10 +17,10 @@ Vocabulary push: a result the catalogue cannot name is a result the engine canno
   cells, lipase and LDH. Each triggers on the interval the report itself printed, so no threshold
   was invented; where the source states an interval, it is recorded as the fallback for a report
   that prints no range.
-- **The sources disagree on chloride** — 98–107 mEq/L on the dedicated page versus 96–106 on the
-  metabolic panel. The catalogue keeps the dedicated page's interval, the lab's printed interval
-  still wins, and the divergence is recorded rather than averaged into a number neither source
-  states.
+- **The sources disagree on two analytes** — chloride 98–107 mEq/L on the dedicated page versus
+  96–106 on the metabolic panel, and sodium 135–145 versus 136–144 on the same pair. The catalogue
+  keeps the dedicated page's interval for each, the lab's printed interval still wins, and both
+  divergences are recorded rather than averaged into a number neither source states.
 - **Seven contract vignettes were updated, not weakened.** The critical-limit cases for potassium
   and bicarbonate used to expect no pattern, because those analytes had no rule at all. They now
   expect their cited referral, and the critical-value gate still withholds every supplement and

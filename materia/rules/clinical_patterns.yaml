@@ -785,7 +785,7 @@ patterns:
     supporting: []
     against: []
     confirm:
-      - "Exclude a haemolysed sample before acting: red cell breakdown releases potassium and falsely raises it."
+      - "Repeat the potassium on a sample without red cell breakdown before acting on a high or low result."
       - "Review diuretics, ACE inhibitors, ARBs, potassium-sparing diuretics and potassium supplements."
     citations: [medlineplus-003484#006]
 
@@ -821,11 +821,15 @@ patterns:
     supporting: []
     against: []
     confirm:
-      - "Check hydration first: dehydration concentrates the sample and raises red cell count and haematocrit together."
-      - "Persistent elevation needs iron studies and a review for hypoxaemia or a myeloproliferative cause."
+      - "Check hydration first: a lack of enough water and fluids raises red cell count and hematocrit together."
+      - "Repeat the full blood count after normal hydration; if it stays raised, look for the cause."
     citations: [medlineplus-003642#006]
 
   # ---- added 2026-12-02: electrolytes, renal, liver and protein analytes -------------------
+  # `confirm:` lines are NEXT STEPS, not claims: "repeat X with Y" asks nothing of the
+  # evidence. A physiological assertion belongs in an option's safety note, which is gated
+  # against its chunk by claim_support. That distinction is why a confirm line can score 0
+  # against its citations without being an uncited claim.
   # Chloride is the one analyte where the sources disagree: the standalone page says 98–107
   # mEq/L and the metabolic panel says 96–106. The catalogue uses the standalone page for its
   # fallback interval and the lab's printed interval still wins; the divergence is recorded in
@@ -845,8 +849,8 @@ patterns:
     supporting: []
     against: []
     confirm:
-      - "Read chloride with sodium and bicarbonate: on its own it rarely changes management."
-      - "High chloride is called hyperchloraemia and low chloride hypochloraemia; both track fluid and acid-base status."
+      - "Read chloride with sodium, bicarbonate and the anion gap before acting on it."
+      - "A greater-than-normal level of chloride is called hyperchloremia, and a lower-than-normal level hypochloremia."
     citations: [medlineplus-003485#005]
 
   - id: bicarbonate_out_of_range
@@ -863,7 +867,7 @@ patterns:
     supporting: []
     against: []
     confirm:
-      - "Bicarbonate is the bicarbonate in the electrolyte panel, not a treatment: read it with pH, chloride and the anion gap."
+      - "Repeat the bicarbonate with pH, chloride and the anion gap before acting on it."
       - "A low value suggests a metabolic acidosis and a high value a metabolic alkalosis; both need the cause, not bicarbonate itself."
     citations: [medlineplus-003469#006]
 
@@ -917,8 +921,8 @@ patterns:
     supporting: []
     against: []
     confirm:
-      - "Total protein is albumin plus globulin: read it alongside both, because the two move in opposite directions."
-      - "A high total protein with a normal albumin points to the globulin fraction and needs a protein electrophoresis."
+      - "Repeat total protein with albumin so both fractions are visible."
+      - "If the globulin fraction is high, add a protein electrophoresis."
     citations: [medlineplus-003483#005]
 
   - id: lipase_elevated
@@ -933,8 +937,7 @@ patterns:
     supporting: []
     against: []
     confirm:
-      - "A raised lipase is a pancreatic signal: interpret it with abdominal pain and repeat it before concluding anything."
-      - "This page describes raised values only, so a low value is not interpreted here."
+      - "Repeat the lipase and read it with the abdominal pain history before concluding anything."
     citations: [medlineplus-003465#005, medlineplus-003465#006]
 
   - id: ldh_elevated
@@ -949,6 +952,5 @@ patterns:
     supporting: []
     against: []
     confirm:
-      - "LDH is a non-specific marker of cell turnover: it supports a pattern and never makes a diagnosis on its own."
-      - "This page describes raised values only, so a low value is not interpreted here."
+      - "Use LDH as supporting evidence only: read it with the full blood count and liver enzymes."
     citations: [medlineplus-003471#005, medlineplus-003471#006]

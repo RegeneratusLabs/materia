@@ -70,7 +70,7 @@ ARTICLES: dict[str, tuple[str, list[str]]] = {
     "002419": ("Copper in diet", ["copper"]),
     "002421": ("Iodine in diet", ["iodine", "thyroid"]),
     "000371": ("Chronic thyroiditis (Hashimoto disease)", ["thyroid", "autoimmune"]),
-    # Added 2026-11-28: the lab branch could cite sodium, potassium and creatinine but not the
+    # Added 2026-12-02: the lab branch could cite sodium, potassium and creatinine but not the
     # rest of a basic/metabolic workup, and had no white-cell differential at all. These are the
     # encyclopedia pages carrying "Normal Results" plus "What Abnormal Results Mean".
     "003470": ("ALP - blood test", ["alp", "alkaline phosphatase", "liver", "bone"]),

@@ -215,16 +215,30 @@ that contains no dose at all.
   behaviour, chat citation rejection, review API.
 - 39 patterns / 46 options (10 supplement-herb, 6 lifestyle, 30 referral).
 
-**Source conflict, recorded not resolved (2026-12-02).** Chloride has two public-domain
-intervals: 98–107 mEq/L on the standalone chloride page (`medlineplus-003485#004`) and 96–106
-mmol/L on the basic metabolic panel (`medlineplus-003462#005`). The catalogue uses the dedicated
-page for its fallback interval, the report's own printed interval always wins, and neither number
-is averaged: a report that prints its interval never sees the catalogue value at all.
 - Chat contract set: 29 questions, deterministic 29/29, MiniCPM5-2B Q8 29/29 (27 model answers, 2 rejected) and Q4 29/29 (23 model answers, 1 deterministic answer, 5 rejected). CPU only;
   a larger CPU model is optional.
 - Synthetic contract set: `data/clinical_vignettes.json` + `scripts/eval_recommend.py`,
   **73/73 = 100% [95.0, 100.0]** on pattern/top-option/withheld/flags/gap/severity/citation. This is a
   self-authored contract set, not clinical validation.
+
+**Source conflicts, recorded not resolved (2026-12-02).** Two analytes have diverging
+public-domain intervals, and neither is averaged into a number no source states:
+
+- **Chloride:** 98–107 mEq/L on the standalone chloride page (`medlineplus-003485#004`) and
+  96–106 mmol/L on the basic metabolic panel (`medlineplus-003462#005`).
+- **Sodium:** 135–145 mEq/L on the sodium page (`medlineplus-003481#005`) and 136–144 mEq/L on
+  the same metabolic panel (`medlineplus-003462#005`).
+
+The catalogue uses the dedicated page for each fallback interval, and a report's own printed
+interval always wins, so a report that prints its range never sees the catalogue value at all.
+
+**What is gated, and what is not (2026-12-02).** Option safety notes and monitoring text are
+checked against their chunk by `claim_support`. Pattern `confirm:` lines are not: they are
+written as next steps ("repeat the panel with GGT"), which make no claim about the patient and
+cannot be supported by evidence. A physiological assertion in a confirm line is a defect — it
+belongs in a safety note where the gate can see it. Three legacy confirm lines still read as
+claims rather than steps (`hypoalbuminaemia`, `hyperbilirubinaemia`, `b12_deficiency` masking) and
+are candidates for promotion to safety notes.
 
 ## Next
 
