@@ -1,7 +1,7 @@
 # materia — rule audit
 
-**Patterns:** 28 · **Options:** 35 · **Critical values:** 9
-**Grades:** {'B': 27, 'A': 1, 'C': 7} · **Kinds:** {'nutrient': 7, 'herb': 3, 'lifestyle': 6, 'referral': 19}
+**Patterns:** 39 · **Options:** 46 · **Critical values:** 9
+**Grades:** {'B': 32, 'A': 1, 'C': 13} · **Kinds:** {'nutrient': 7, 'herb': 3, 'lifestyle': 6, 'referral': 30}
 **Stale evidence (> 5 years):** 0
 
 ## Options
@@ -43,6 +43,17 @@
 | thyroid-autoantibody-review | thyroid_autoimmunity | referral | B | — | — | 3 | 2026 |
 | iodine-diet | iodine_low | lifestyle | B | — | — | 2 | 2025 |
 | lipid-review | dyslipidaemia | referral | B | — | — | 3 | 2026 |
+| sodium-review | sodium_out_of_range | referral | B | — | — | 2 | 2025 |
+| potassium-review | potassium_out_of_range | referral | B | — | — | 1 | 2025 |
+| wbc-review | white_cell_abnormality | referral | B | — | — | 2 | 2024 |
+| erythrocytosis-review | erythrocytosis | referral | B | — | — | 1 | 2024 |
+| chloride-review | chloride_out_of_range | referral | C | — | — | 1 | 2025 |
+| bicarbonate-review | bicarbonate_out_of_range | referral | C | — | — | 1 | 2025 |
+| urea-review | urea_out_of_range | referral | C | — | — | 1 | 2025 |
+| alp-review | alp_out_of_range | referral | C | — | — | 1 | 2025 |
+| total-protein-review | total_protein_out_of_range | referral | C | — | — | 1 | 2025 |
+| lipase-review | lipase_elevated | referral | B | — | — | 1 | 2025 |
+| ldh-review | ldh_elevated | referral | C | — | — | 1 | 2026 |
 
 ## Stale evidence
 

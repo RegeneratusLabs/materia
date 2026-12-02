@@ -1,0 +1,113 @@
+{
+ "doc_id": "medlineplus-003485",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Chloride test - blood",
+ "title_extra": null,
+ "date": "2025-05-19",
+ "revised": "2025-05-19",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003485.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003485.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:1b464fd1f1be2f22a25ebf1b2404789ba5dec209e69634de5a26affbe1146db7",
+ "entities": [
+  "Chloride test - blood"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003485#001",
+   "text": "How the Test is Performed: A blood sample is needed. Most of the time blood is\ndrawn from a vein\nlocated on the inside of the elbow or the back of the hand.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "chloride",
+    "electrolytes"
+   ],
+   "entities": [
+    "Chloride test - blood"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 33
+  },
+  {
+   "chunk_id": "medlineplus-003485#002",
+   "text": "How to Prepare for the Test: Many medicines can interfere with blood test results.\nYour health care provider will tell you if you need to stop taking any medicines before you have this test.\nDO NOT stop or change your medicines without talking to your provider first.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "chloride",
+    "electrolytes"
+   ],
+   "entities": [
+    "Chloride test - blood"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 47
+  },
+  {
+   "chunk_id": "medlineplus-003485#003",
+   "text": "Why the Test is Performed: You may have this test if you have signs that your body's fluid level or acid-base balance is disturbed.\nThis test is most often ordered with other blood tests, such as a basic or comprehensive metabolic panel.",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "chloride",
+    "electrolytes"
+   ],
+   "entities": [
+    "Chloride test - blood"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 42
+  },
+  {
+   "chunk_id": "medlineplus-003485#004",
+   "text": "Normal Results: A typical normal range is 98 to 107 milliequivalents per liter (mEq/L) or 98 to 107 millimoles per liter (millimol/L).\nNormal value ranges may vary slightly among different laboratories. Talk to your provider about the meaning of your specific test results.\nThe example above shows the common measurement range for results for these tests. Some laboratories use different measurements or may test different specimens.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "chloride",
+    "electrolytes"
+   ],
+   "entities": [
+    "Chloride test - blood"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 66
+  },
+  {
+   "chunk_id": "medlineplus-003485#005",
+   "text": "What Abnormal Results Mean: A greater-than-normal level of chloride is called hyperchloremia. It may be due to:\nAddison disease\nCarbonic anhydrase inhibitors (used to treat glaucoma)\nDiarrhea\nEthylene glycol poisoning\nKetoacidosis\nKidney disease\nLactic acidosis\nMetabolic acidosis\nMethanol poisoning\nRenal tubular acidosis - distal\nRenal tubular acidosis - proximal\nRespiratory alkalosis\n(compensated)\nSalicylate toxicity (such as aspirin overdose)\nUreteral diversion\nA lower-than-normal level of chloride is called hypochloremia. It may be due to:\nBartter syndrome\nBurns\nCongestive heart failure\nCushing syndrome\nDehydration\nExcessive sweating\nHyperaldosteronism\nMetabolic alkalosis\nRespiratory acidosis\n(compensated)\nSyndrome of inappropriate diuretic hormone secretion (\nSIADH\n)\nVomiting\nThis test may also be done to help rule out or diagnose:\nMultiple endocrine neoplasia (MEN) II\nPrimary hyperparathyroidism\nDelirium may also alter chloride levels.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "chloride",
+    "electrolytes",
+    "thyroid",
+    "hypertension",
+    "renal"
+   ],
+   "entities": [
+    "Chloride test - blood"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 125
+  }
+ ]
+}

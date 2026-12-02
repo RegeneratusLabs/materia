@@ -1,0 +1,144 @@
+{
+ "doc_id": "medlineplus-003470",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "ALP - blood test",
+ "title_extra": null,
+ "date": "2025-05-19",
+ "revised": "2025-05-19",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003470.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003470.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:f3201f95f9363f039e0564e5d0d00c71088eb70fcb5dccbbcbe81b6b24de57ef",
+ "entities": [
+  "ALP - blood test"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003470#001",
+   "text": "How the Test is Performed: A blood sample is needed. Most of the time, blood is\ndrawn from a vein\nlocated on the inside of the elbow or the back of the hand.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "alp",
+    "alkaline phosphatase",
+    "liver",
+    "bone"
+   ],
+   "entities": [
+    "ALP - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 33
+  },
+  {
+   "chunk_id": "medlineplus-003470#002",
+   "text": "How to Prepare for the Test: Many medicines can interfere with blood test results.\nYour health care provider will tell you if you need to stop taking any medicines before you have this test.\nDO NOT stop or change your medicines without talking to your provider first.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "alp",
+    "alkaline phosphatase",
+    "liver",
+    "bone"
+   ],
+   "entities": [
+    "ALP - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 47
+  },
+  {
+   "chunk_id": "medlineplus-003470#003",
+   "text": "How the Test will Feel: You may feel slight pain or a sting when the needle is inserted. You may also feel some throbbing at the site after the blood is drawn.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "alp",
+    "alkaline phosphatase",
+    "liver",
+    "bone"
+   ],
+   "entities": [
+    "ALP - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 32
+  },
+  {
+   "chunk_id": "medlineplus-003470#004",
+   "text": "Why the Test is Performed: This test may be done:\nTo diagnose liver or bone disease\nTo check if treatments for those diseases are working\nTo check for side effects from medicines",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "alp",
+    "alkaline phosphatase",
+    "liver",
+    "bone"
+   ],
+   "entities": [
+    "ALP - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 32
+  },
+  {
+   "chunk_id": "medlineplus-003470#005",
+   "text": "Normal Results: The normal range is 40 to 129 international units per liter (IU/L) or 0.68 to 2.19 microkatal per liter (µkat/L).\nNormal values may vary slightly from laboratory to laboratory. They also can vary with age and sex. High levels of ALP are normally seen in children undergoing growth spurts and in pregnant women.\nThe examples above show the common measurements for results for these tests. Some laboratories use different measurements or may test different specimens.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "alp",
+    "alkaline phosphatase",
+    "liver",
+    "bone",
+    "pregnancy",
+    "children"
+   ],
+   "entities": [
+    "ALP - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 77
+  },
+  {
+   "chunk_id": "medlineplus-003470#006",
+   "text": "What Abnormal Results Mean: Abnormal results may be due to the following conditions:\nHigher-than-normal ALP levels\nBiliary obstruction\nBone disease\nEating a fatty meal if you have blood type O or B\nHealing fracture\nHepatitis\nHyperparathyroidism\nHyperthyroidism\nLeukemia\nLiver disease\nLymphoma\nOsteoblastic bone tumors\nOsteomalacia\nPaget disease\nof bone\nSarcoidosis\nLower-than-normal ALP levels\nHypophosphatasia\nHypothyroidism\nMalnutrition\nPernicious anemia\nProtein\ndeficiency\nWilson disease\nZinc deficiency\nOther conditions for which the test may be done:\nAlcoholic liver disease (hepatitis/cirrhosis)\nAlcohol use disorder\nBiliary stricture\nGallstones\nGiant cell (temporal, cranial) arteritis\nMultiple endocrine neoplasia (MEN) II\nPancreatitis\nRenal cell carcinoma",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "alp",
+    "alkaline phosphatase",
+    "liver",
+    "bone",
+    "thyroid",
+    "sedation",
+    "cancer",
+    "renal"
+   ],
+   "entities": [
+    "ALP - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 97
+  }
+ ]
+}

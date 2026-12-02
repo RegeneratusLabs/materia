@@ -405,3 +405,158 @@
   unit: g/L
   units: {g/L: 1, "mg/dL": 0.01}
   ref_source: ""
+
+# ---- added 2026-12-02: names a real NPAAC report prints that the catalogue lacked ----------
+# Every one of these reached the engine as a raw string, so no rule could ever speak about them
+# and the coverage report could only say "no rule exists". The lab's own printed interval is
+# still the interval that decides direction; `ref` here is only the fallback for a report that
+# prints a number without a range, which is why `ref_source` is empty wherever the public-domain
+# page states a range only in units that would need a conversion guess.
+
+- id: sodium
+  name: Sodium
+  aliases: [sodium, serum sodium, sodium blood]
+  unit: mmol/L
+  units: {mmol/L: 1, mEq/L: 1}
+  ref: {female: [135, 145], male: [135, 145]}
+  ref_source: medlineplus-003481#005
+
+- id: potassium
+  name: Potassium
+  aliases: [potassium, serum potassium]
+  unit: mmol/L
+  units: {mmol/L: 1, mEq/L: 1}
+  ref: {female: [3.7, 5.2], male: [3.7, 5.2]}
+  ref_source: medlineplus-003484#005
+
+- id: chloride
+  name: Chloride
+  aliases: [chloride, serum chloride, cl]
+  unit: mmol/L
+  units: {mmol/L: 1, mEq/L: 1}
+  ref: {female: [98, 107], male: [98, 107]}
+  ref_source: medlineplus-003485#004
+
+- id: bicarbonate
+  name: Bicarbonate
+  aliases: [bicarbonate, co2, total co2, hco3, bicarbonate blood]
+  unit: mmol/L
+  units: {mmol/L: 1, mEq/L: 1}
+  ref: {female: [23, 29], male: [23, 29]}
+  ref_source: medlineplus-003469#005
+
+- id: anion_gap
+  name: Anion gap
+  aliases: [anion gap, anion gap blood]
+  unit: mmol/L
+  units: {mmol/L: 1, mEq/L: 1}
+  ref_source: ""
+
+- id: urea
+  name: Urea
+  # A US report prints BUN in mg/dL; 1 mg/dL of urea nitrogen is 0.357 mmol/L of urea.
+  aliases: [urea, bun, blood urea, blood urea nitrogen, urea blood]
+  unit: mmol/L
+  units: {mmol/L: 1, "mg/dL": 0.357}
+  ref: {female: [2.14, 7.14], male: [2.14, 7.14]}
+  ref_source: medlineplus-003462#005
+
+- id: total_protein
+  name: Total protein
+  aliases: [total protein, protein total, serum total protein]
+  unit: g/L
+  units: {g/L: 1, "g/dL": 10}
+  ref: {female: [65, 81], male: [65, 81]}
+  ref_source: medlineplus-003483#004
+
+- id: globulin
+  name: Globulin
+  aliases: [globulin, serum globulin]
+  unit: g/L
+  units: {g/L: 1, "g/dL": 10}
+  ref_source: ""
+
+- id: alp
+  name: Alkaline phosphatase
+  aliases: [alp, alkaline phosphatase, alk phos, alp blood test]
+  unit: U/L
+  units: {U/L: 1}
+  ref: {female: [40, 129], male: [40, 129]}
+  ref_source: medlineplus-003470#005
+
+- id: haematocrit
+  name: Haematocrit
+  aliases: [haematocrit, hematocrit, hct, packed cell volume]
+  unit: L/L
+  units: {L/L: 1, "%": 0.01}
+  # MedlinePlus prints this as a percentage (male 40–55, female 36–48).
+  ref: {female: [0.36, 0.48], male: [0.40, 0.55]}
+  ref_source: medlineplus-003642#005
+
+- id: rbc
+  name: Red cell count
+  aliases: [red cell count, rbc, red blood cell count, erythrocyte count]
+  unit: 10^12/L
+  units: {"10^12/L": 1, "x10^12/L": 1, "10*12/L": 1, "million/mcL": 1}
+  ref: {female: [4.2, 5.4], male: [4.6, 6.2]}
+  ref_source: medlineplus-003642#005
+
+- id: wbc
+  name: White cell count
+  aliases: [white cell count, wbc, white blood cell count, leucocytes, leukocytes]
+  unit: 10^9/L
+  units: {"10^9/L": 1, "x10^9/L": 1, "10*9/L": 1, "K/uL": 1, "cells/mcL": 0.001}
+  ref: {female: [4.5, 11.0], male: [4.5, 11.0]}
+  ref_source: medlineplus-003642#005
+
+- id: neutrophils
+  name: Neutrophils
+  aliases: [neutrophils, neutrophil, neutrophil count, anc]
+  unit: 10^9/L
+  units: {"10^9/L": 1, "x10^9/L": 1, "10*9/L": 1}
+  ref_source: ""
+
+- id: lymphocytes
+  name: Lymphocytes
+  aliases: [lymphocytes, lymphocyte, lymphocyte count]
+  unit: 10^9/L
+  units: {"10^9/L": 1, "x10^9/L": 1, "10*9/L": 1}
+  ref_source: ""
+
+- id: monocytes
+  name: Monocytes
+  aliases: [monocytes, monocyte, monocyte count]
+  unit: 10^9/L
+  units: {"10^9/L": 1, "x10^9/L": 1, "10*9/L": 1}
+  ref_source: ""
+
+- id: eosinophils
+  name: Eosinophils
+  aliases: [eosinophils, eosinophil, eosinophil count]
+  unit: 10^9/L
+  units: {"10^9/L": 1, "x10^9/L": 1, "10*9/L": 1}
+  ref_source: ""
+
+- id: basophils
+  name: Basophils
+  aliases: [basophils, basophil, basophil count]
+  unit: 10^9/L
+  units: {"10^9/L": 1, "x10^9/L": 1, "10*9/L": 1}
+  ref_source: ""
+
+- id: lipase
+  name: Lipase
+  aliases: [lipase, serum lipase]
+  unit: U/L
+  units: {U/L: 1}
+  # "In general, normal results are 0 to 160 U/L" — the lab's own interval wins when printed.
+  ref: {female: [0, 160], male: [0, 160]}
+  ref_source: medlineplus-003465#005
+
+- id: ldh
+  name: Lactate dehydrogenase
+  aliases: [ldh, lactate dehydrogenase, ld]
+  unit: U/L
+  units: {U/L: 1}
+  ref: {female: [125, 220], male: [125, 220]}
+  ref_source: medlineplus-003471#005

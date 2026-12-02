@@ -1,0 +1,163 @@
+{
+ "doc_id": "medlineplus-003462",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Basic metabolic panel",
+ "title_extra": null,
+ "date": "2025-05-19",
+ "revised": "2025-05-19",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003462.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003462.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:d27cb51f62cd54e5c04316426337505b8bfe909440b9815cbebc27cfdcdd9232",
+ "entities": [
+  "Basic metabolic panel"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003462#001",
+   "text": "How the Test is Performed: A blood sample is needed. Most of the time, blood is\ndrawn from a vein\nlocated on the inside of the elbow or the back of the hand.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "bmp",
+    "electrolytes",
+    "renal",
+    "glucose",
+    "sodium",
+    "potassium",
+    "chloride",
+    "co2"
+   ],
+   "entities": [
+    "Basic metabolic panel"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 33
+  },
+  {
+   "chunk_id": "medlineplus-003462#002",
+   "text": "How to Prepare for the Test: Your health care provider may ask you to not eat or drink for 8 hours before the test.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "bmp",
+    "electrolytes",
+    "renal",
+    "glucose",
+    "sodium",
+    "potassium",
+    "chloride",
+    "co2"
+   ],
+   "entities": [
+    "Basic metabolic panel"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 24
+  },
+  {
+   "chunk_id": "medlineplus-003462#003",
+   "text": "How the Test will Feel: You may feel slight pain or a sting when the needle is inserted. You may also feel some throbbing at the site after the blood is drawn.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "bmp",
+    "electrolytes",
+    "renal",
+    "glucose",
+    "sodium",
+    "potassium",
+    "chloride",
+    "co2"
+   ],
+   "entities": [
+    "Basic metabolic panel"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 32
+  },
+  {
+   "chunk_id": "medlineplus-003462#004",
+   "text": "Why the Test is Performed: This test is done to evaluate:\nKidney function\nBlood acid/base balance\nBlood sodium and potassium levels\nBlood sugar levels\nBlood calcium level",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "bmp",
+    "electrolytes",
+    "renal",
+    "glucose",
+    "sodium",
+    "potassium",
+    "chloride",
+    "co2"
+   ],
+   "entities": [
+    "Basic metabolic panel"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 27
+  },
+  {
+   "chunk_id": "medlineplus-003462#005",
+   "text": "Normal Results: The basic metabolic panel typically measures these blood chemicals. The following are normal ranges for the substances tested:\nBUN\n: 6 to 20 mg/dL (2.14 to 7.14 mmol/L)\nCO2 (carbon dioxide)\n: 23 to 29 mmol/L\nCreatinine\n: 0.8 to 1.2 mg/dL (70.72 to 106.08 micromol/L)\nGlucose\n: 64 to 100 mg/dL (3.55 to 5.55 mmol/L)\nSerum chloride\n: 96 to 106 mmol/L\nSerum potassium\n: 3.7 to 5.2 mEq/L (3.7 to 5.2 mmol/L)\nSerum sodium\n: 136 to 144 mEq/L (136 to 144 mmol/L)\nSerum calcium: 8.5 to 10.2 mg/dL (2.13 to 2.55 millimol/L)\nKey to abbreviations:\nL = liter\ndL = deciliter = 0.1 liter\nmg = milligram\nmmol = millimole\nmEq = milliequivalents\nNormal value ranges may vary slightly among different laboratories. Talk to your provider about the meaning of your specific test results.\nThe examples above show the common measurements for results for these tests. Some laboratories use different measurements or may test different specimens.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "bmp",
+    "electrolytes",
+    "renal",
+    "glucose",
+    "sodium",
+    "potassium",
+    "chloride",
+    "co2"
+   ],
+   "entities": [
+    "Basic metabolic panel"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 161
+  },
+  {
+   "chunk_id": "medlineplus-003462#006",
+   "text": "What Abnormal Results Mean: Abnormal results can be due to a variety of different medical conditions, including kidney disease, breathing problems, diabetes or diabetes-related complications, and medicine side effects. Talk to your provider about the meaning of your results from each test.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "bmp",
+    "electrolytes",
+    "renal",
+    "glucose",
+    "sodium",
+    "potassium",
+    "chloride",
+    "co2",
+    "diabetes"
+   ],
+   "entities": [
+    "Basic metabolic panel"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 42
+  }
+ ]
+}

@@ -269,4 +269,25 @@ def test_a_present_analyte_is_described_by_presence_not_by_a_range():
     findings = findings_from_rows(rows, intake)
     entry = explain_rule({"when": {"all": [{"analyte": "sodium", "present": False}]}}, findings)[0]
     assert entry["ok"] is False
-    assert entry["sentence"] == "sodium is present"
+    assert entry["sentence"].lower() == "sodium is present"
+
+
+def test_every_name_the_real_report_prints_canonicalises():
+    """A printed name the catalogue cannot resolve is a name no rule can ever reach.
+
+    These are the exact strings a 16-page NPAAC report printed; before 2026-12-02 the
+    engine received them as raw text, so the coverage report could only say "no rule
+    exists" for a sodium, an ALP or a white cell count.
+    """
+    printed = {
+        "Sodium": "sodium", "Potassium": "potassium", "Chloride": "chloride",
+        "Bicarbonate": "bicarbonate", "Anion Gap": "anion_gap", "Urea": "urea",
+        "Total Protein": "total_protein", "Globulin": "globulin", "ALP": "alp",
+        "Haematocrit": "haematocrit", "Red cell count": "rbc", "White cell count": "wbc",
+        "Neutrophils": "neutrophils", "Lymphocytes": "lymphocytes",
+        "Monocytes": "monocytes", "Eosinophils": "eosinophils", "Basophils": "basophils",
+        "Lipase": "lipase", "LDH": "ldh",
+    }
+    unresolved = {name: expected for name, expected in printed.items()
+                  if canonicalize(name) is None or canonicalize(name).id != expected}
+    assert not unresolved

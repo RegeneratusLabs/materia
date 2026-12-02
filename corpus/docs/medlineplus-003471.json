@@ -1,0 +1,136 @@
+{
+ "doc_id": "medlineplus-003471",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Lactate dehydrogenase test",
+ "title_extra": null,
+ "date": "2026-01-10",
+ "revised": "2026-01-10",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003471.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003471.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:61d5cc1961c78d5f427578b117bfe435979dfdb3f035988c5c70b3b3032352ff",
+ "entities": [
+  "Lactate dehydrogenase test"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003471#001",
+   "text": "How the Test is Performed: A\nblood sample\nis needed.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "ldh",
+    "lactate dehydrogenase",
+    "liver"
+   ],
+   "entities": [
+    "Lactate dehydrogenase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 10
+  },
+  {
+   "chunk_id": "medlineplus-003471#002",
+   "text": "How to Prepare for the Test: No specific preparation is necessary.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "ldh",
+    "lactate dehydrogenase",
+    "liver"
+   ],
+   "entities": [
+    "Lactate dehydrogenase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 11
+  },
+  {
+   "chunk_id": "medlineplus-003471#003",
+   "text": "How the Test will Feel: When the needle is inserted to draw blood, some people feel moderate pain. Others feel only a prick or stinging. Afterward, there may be some throbbing or a slight bruise. This soon goes away.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "ldh",
+    "lactate dehydrogenase",
+    "liver"
+   ],
+   "entities": [
+    "Lactate dehydrogenase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 39
+  },
+  {
+   "chunk_id": "medlineplus-003471#004",
+   "text": "Why the Test is Performed: LDH is most often measured to check for tissue damage. LDH is in many body tissues, especially the heart, liver, kidney, muscles, brain, blood cells, and lungs.\nOther conditions for which the test may be done include:\nLow red blood cell count (\nanemia\n)\nCancer, including blood cancer (\nleukemia\n) or lymph cancer (lymphoma)",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "ldh",
+    "lactate dehydrogenase",
+    "liver",
+    "cancer",
+    "renal"
+   ],
+   "entities": [
+    "Lactate dehydrogenase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 61
+  },
+  {
+   "chunk_id": "medlineplus-003471#005",
+   "text": "Normal Results: The normal value range is 125 to 220 international units per liter (IU/L).\nNormal value ranges may vary slightly among different laboratories. Some labs use different measurements or test different samples. Talk to your health care provider about the meaning of your specific results.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "ldh",
+    "lactate dehydrogenase",
+    "liver"
+   ],
+   "entities": [
+    "Lactate dehydrogenase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 46
+  },
+  {
+   "chunk_id": "medlineplus-003471#006",
+   "text": "What Abnormal Results Mean: A higher-than-normal level may indicate:\nBlood flow deficiency (ischemia)\nHeart attack\nHemolytic anemia\nInfectious mononucleosis\nLeukemia or lymphoma\nLiver disease\n(for example,\nhepatitis\n)\nLow blood pressure\nMuscle injury\nMuscle weakness and loss of muscle tissue (\nmuscular dystrophy\n)\nNew abnormal tissue formation (usually cancer)\nPancreatitis\nStroke\nTissue death\nIf your LDH level is high, your provider may recommend an\nLDH isoenzymes test\nto determine the location of any tissue damage.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "ldh",
+    "lactate dehydrogenase",
+    "liver",
+    "hypertension",
+    "cancer"
+   ],
+   "entities": [
+    "Lactate dehydrogenase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 76
+  }
+ ]
+}

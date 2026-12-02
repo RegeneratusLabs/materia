@@ -182,12 +182,14 @@ def test_critical_value_withholds_supplement_options(conn):
     assert any(w.id == "fish-oil-triglycerides" and "critical value" in w.reason for w in a.withheld)
 
 
-def test_potassium_critical_value_is_the_output_with_no_option(conn):
+def test_potassium_critical_value_withholds_supplements_but_keeps_the_referral(conn):
+    """A critical value withholds supplement/herb options; a referral step is still allowed."""
     rows = [{"analyte": "Potassium", "value": 6.5, "unit": "mmol/L",
              "ref_low": 3.7, "ref_high": 5.2}]
     a = recommend(rows, intake={"age": 60, "sex": "male"}, conn=conn)
     assert a.critical_alerts[0]["analyte"] == "Potassium"
-    assert a.options == []
+    assert [o.id for o in a.options] == ["potassium-review"]
+    assert all(o.kind == "referral" and o.dose_text is None for o in a.options)
     assert "critical value" not in render_text(a).lower() or "URGENT" in render_text(a)
 
 
@@ -214,7 +216,8 @@ def test_bicarbonate_critical_value(conn):
              "ref_low": 22, "ref_high": 29}]
     a = recommend(rows, intake={"age": 60, "sex": "male"}, conn=conn)
     assert a.critical_alerts[0]["canonical"] == "bicarbonate"
-    assert a.options == []
+    assert [o.id for o in a.options] == ["bicarbonate-review"]
+    assert all(o.kind == "referral" for o in a.options)
 
 
 def test_low_hdl_is_lifestyle_first(conn):
@@ -459,8 +462,8 @@ def test_coverage_tells_interpreted_from_no_rule_from_no_match(conn):
          "ref_low": 100, "ref_high": None},                    # rule exists, no match
         {"analyte": "Creat Corr. Iodine", "value": 155, "unit": "µg/L",
          "ref_low": 100, "ref_high": None},
-        {"analyte": "Sodium", "value": 158, "unit": "mmol/L",
-         "ref_low": 135, "ref_high": 145},                     # no rule at all
+        {"analyte": "Oestradiol", "value": 400, "unit": "pmol/L",
+         "ref_low": None, "ref_high": 165},                    # no rule at all
         {"analyte": "LDL", "value": 3.0, "unit": "mmol/L",
          "ref_low": None, "ref_high": 4.1},                    # in range
     ]
@@ -472,10 +475,10 @@ def test_coverage_tells_interpreted_from_no_rule_from_no_match(conn):
     assert "copper_low" in by_name["Copper-serum"]["patterns"]
     assert by_name["Urine iodine"]["status"] == "no_match"
     assert by_name["Urine iodine"]["has_rule"] is True
-    assert by_name["Sodium"]["status"] == "no_rule"
-    assert by_name["Sodium"]["has_rule"] is False
+    assert by_name["Oestradiol"]["status"] == "no_rule"
+    assert by_name["Oestradiol"]["has_rule"] is False
     assert "LDL" not in by_name                     # in range, not covered here
-    assert cov["uncovered_analytes"] == ["Sodium"]
+    assert cov["uncovered_analytes"] == ["Oestradiol"]
 
 
 def test_every_note_carries_the_curated_sentence_and_its_chunk(conn):
@@ -582,3 +585,35 @@ def test_coverage_no_match_says_what_was_compared(conn):
     assert len(entry["criteria"]) == 1
     # An item with no checked rule explains nothing rather than pretending to.
     assert all(i["why"] == [] for i in a.coverage["items"] if i["status"] != "no_match")
+
+
+def test_electrolyte_and_haematology_analytes_get_cited_referrals(conn):
+    """The new vocabulary must produce a cited, dose-less next step from the lab's interval.
+
+    Each rule triggers on `ref: low` / `ref: high`, i.e. the interval the report printed —
+    no threshold was invented for any of them.
+    """
+    rows = [
+        {"analyte": "Sodium", "value": 132, "unit": "mmol/L", "ref_low": 135, "ref_high": 145},
+        {"analyte": "Potassium", "value": 5.9, "unit": "mmol/L", "ref_low": 3.5, "ref_high": 5.5},
+        {"analyte": "Urea", "value": 11.0, "unit": "mmol/L", "ref_low": 3.0, "ref_high": 8.0},
+        {"analyte": "ALP", "value": 160, "unit": "U/L", "ref_low": 35, "ref_high": 110},
+        {"analyte": "Total Protein", "value": 61, "unit": "g/L", "ref_low": 66, "ref_high": 83},
+        {"analyte": "White cell count", "value": 2.9, "unit": "10^9/L", "ref_low": 3.5, "ref_high": 10.0},
+        {"analyte": "Haematocrit", "value": 0.58, "unit": "", "ref_low": 0.40, "ref_high": 0.54},
+        {"analyte": "Lipase", "value": 300, "unit": "U/L", "ref_low": 0, "ref_high": 160},
+    ]
+    a = recommend(rows, intake={"age": 55, "sex": "male"}, conn=conn)
+    fired = {p.id for p in a.patterns}
+    assert {"sodium_out_of_range", "potassium_out_of_range", "urea_out_of_range",
+            "alp_out_of_range", "total_protein_out_of_range", "white_cell_abnormality",
+            "erythrocytosis", "lipase_elevated"} <= fired
+    options = {o.pattern: o for o in a.options}
+    for pattern_id in fired:
+        option = options.get(pattern_id)
+        assert option is not None, f"{pattern_id} fired with no option"
+        assert option.kind == "referral"          # nothing here is a supplement
+        assert option.dose_text is None
+        assert option.evidence, f"{pattern_id} option cites nothing"
+    # Every abnormal result is now interpreted, so the coverage panel stops reporting a gap.
+    assert a.coverage["no_rule"] == 0

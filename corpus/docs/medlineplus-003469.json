@@ -1,0 +1,135 @@
+{
+ "doc_id": "medlineplus-003469",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "CO2 blood test",
+ "title_extra": null,
+ "date": "2025-05-19",
+ "revised": "2025-05-19",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003469.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003469.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:2ea273c4cd313603befa5c0bf847ff80803802fb3e6b6663381aab90286e2d8a",
+ "entities": [
+  "CO2 blood test"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003469#001",
+   "text": "How the Test is Performed: A blood sample is needed. Most of the time,\nblood is drawn from a vein\nlocated on the inside of the elbow or the back of the hand.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "co2",
+    "bicarbonate",
+    "electrolytes"
+   ],
+   "entities": [
+    "CO2 blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 33
+  },
+  {
+   "chunk_id": "medlineplus-003469#002",
+   "text": "How to Prepare for the Test: Many medicines can interfere with blood test results.\nYour health care provider will tell you if you need to stop taking any medicines before you have this test.\nDO NOT stop or change your medicines without talking to your provider first.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "co2",
+    "bicarbonate",
+    "electrolytes"
+   ],
+   "entities": [
+    "CO2 blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 47
+  },
+  {
+   "chunk_id": "medlineplus-003469#003",
+   "text": "How the Test will Feel: You may feel slight pain or a sting when the needle is inserted. You may also feel some throbbing at the site after the blood is drawn.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "co2",
+    "bicarbonate",
+    "electrolytes"
+   ],
+   "entities": [
+    "CO2 blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 32
+  },
+  {
+   "chunk_id": "medlineplus-003469#004",
+   "text": "Why the Test is Performed: The CO2 test is most often done as part of an\nelectrolyte\nor basic metabolic panel. Changes in your CO2 level may suggest that you are losing or retaining acidic fluid. This may cause an imbalance in your body's electrolytes.\nCO2 levels in the blood are affected by kidney and lung function. The kidneys help maintain the normal bicarbonate levels.",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "co2",
+    "bicarbonate",
+    "electrolytes",
+    "renal"
+   ],
+   "entities": [
+    "CO2 blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 65
+  },
+  {
+   "chunk_id": "medlineplus-003469#005",
+   "text": "Normal Results: The normal range is 23 to 29 milliequivalents per liter (mEq/L) or 23 to 29 millimoles per liter (mmol/L).\nNormal value ranges may vary slightly among different laboratories. Talk to your provider about the meaning of your specific test results.\nThe example above shows the common measurement range of results for these tests. Some laboratories use different measurements or may test different specimens.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "co2",
+    "bicarbonate",
+    "electrolytes"
+   ],
+   "entities": [
+    "CO2 blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 65
+  },
+  {
+   "chunk_id": "medlineplus-003469#006",
+   "text": "What Abnormal Results Mean: Abnormal levels may be due to the following problems:\nLower-than-normal levels:\nAddison disease\nCarbonic anhydrase inhibitors (used to treat glaucoma)\nDiarrhea\nEthylene glycol poisoning\nKetoacidosis\nKidney disease\nLactic\nacidosis\nMetabolic acidosis\nMethanol poisoning\nRenal tubular acidosis -- distal\nRenal tubular acidosis -- proximal\nRespiratory alkalosis (compensated)\nSalicylate toxicity (such as aspirin overdose)\nUreteral diversion\nHigher-than-normal levels:\nBartter syndrome\nBurns\nCongestive heart failure\nCushing syndrome\nDehydration\nExcessive sweating\nHyperaldosteronism\nMetabolic\nalkalosis\nRespiratory acidosis (compensated)\nSyndrome of inappropriate diuretic hormone secretion (SIADH)\nVomiting\nDelirium\nmay also alter bicarbonate levels.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "co2",
+    "bicarbonate",
+    "electrolytes",
+    "hypertension",
+    "renal"
+   ],
+   "entities": [
+    "CO2 blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 91
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "doc_id": "medlineplus-003657",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Blood differential test",
+ "title_extra": null,
+ "date": "2025-02-03",
+ "revised": "2025-02-03",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003657.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003657.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:6f466acd721a4fe1e4eb5c9b51db76ef39329e2723314b6fc2e646748d8343ad",
+ "entities": [
+  "Blood differential test"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003657#001",
+   "text": "How the Test is Performed: A\nblood sample\nis needed.\nA lab specialist takes a drop of blood from your sample and smears it onto a glass slide. The smear is stained with a special dye, which helps tell the difference between various types of white blood cells.\nFive types of white blood cells, also called leukocytes, normally appear in the blood:\nNeutrophils\nLymphocytes (B cells and T cells)\nMonocytes\nEosinophils\nBasophils\nA special machine counts the number of each type of cell. The test shows if the number of cells are in proper proportion with one another, and if there is more or less of one cell type.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "differential",
+    "neutrophils",
+    "lymphocytes",
+    "monocytes",
+    "eosinophils",
+    "basophils",
+    "wbc"
+   ],
+   "entities": [
+    "Blood differential test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 109
+  },
+  {
+   "chunk_id": "medlineplus-003657#002",
+   "text": "How to Prepare for the Test: No special preparation is necessary.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "differential",
+    "neutrophils",
+    "lymphocytes",
+    "monocytes",
+    "eosinophils",
+    "basophils",
+    "wbc"
+   ],
+   "entities": [
+    "Blood differential test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 11
+  },
+  {
+   "chunk_id": "medlineplus-003657#003",
+   "text": "How the Test will Feel: When the needle is inserted to draw blood, some people feel moderate pain. Others feel only a prick or stinging. Afterward, there may be some throbbing or slight bruising. This soon goes away.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "differential",
+    "neutrophils",
+    "lymphocytes",
+    "monocytes",
+    "eosinophils",
+    "basophils",
+    "wbc"
+   ],
+   "entities": [
+    "Blood differential test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 38
+  },
+  {
+   "chunk_id": "medlineplus-003657#004",
+   "text": "Why the Test is Performed: This test is done to diagnose an infection,\nanemia\n, or\nleukemia\n. It may also be used to monitor one of these conditions or to see if treatment is working.",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "differential",
+    "neutrophils",
+    "lymphocytes",
+    "monocytes",
+    "eosinophils",
+    "basophils",
+    "wbc"
+   ],
+   "entities": [
+    "Blood differential test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 36
+  },
+  {
+   "chunk_id": "medlineplus-003657#005",
+   "text": "Normal Results: The different types of white blood cells are given as a percentage of all white cells:\nNeutrophils: 40% to 60%\nLymphocytes: 20% to 40%\nMonocytes: 2% to 8%\nEosinophils: 1% to 4%\nBasophils: 0.5% to 1%\nBand (young neutrophil): 0% to 3%",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "differential",
+    "neutrophils",
+    "lymphocytes",
+    "monocytes",
+    "eosinophils",
+    "basophils",
+    "wbc"
+   ],
+   "entities": [
+    "Blood differential test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 44
+  },
+  {
+   "chunk_id": "medlineplus-003657#006",
+   "text": "What Abnormal Results Mean: Any infection or\nacute\nstress increases your number of white blood cells. High white blood cell counts may be due to inflammation, an\nimmune response,\nor blood diseases such as leukemia. Abnormal or immature white blood cells may indicate leukemia or bone marrow invasion by\ncancer\nor infection.\nIt is important to realize that an abnormal increase in one type of white blood cell can cause a decrease in the percentage of other types of white blood cells.\nAn increased percentage of neutrophils may be due to:\nAcute infection\nInflammation\nAcute stress\nEclampsia\n(seizures or coma in a pregnant woman)\nGout\n(type of arthritis due to uric acid buildup in the blood)\nAcute or chronic forms of leukemia\nMyeloproliferative diseases\nRheumatoid arthritis\nRheumatic fever\n(disease due to an infection with group A streptococcus bacteria)\nThyroiditis\n(a thyroid disease)\nTrauma\nCigarette smoking\nA decreased percentage of neutrophils may be due to:\nAplastic anemia\nChemotherapy\nInfluenza\n(flu) or other viral infections\nRadiation therapy\nor exposure\nWidespread severe bacterial infection (sepsis)\nAn increased percentage of lymphocytes may be due to:\nChronic\nbacterial infection\nInfectious\nhepatitis\n(liver swelling and inflammation from bacteria or viruses)\nInfectious mononucleosis\n, or mono (viral infection that causes fever, sore throat, and swollen lymph glands)\nTuberculosis\nLymphocytic leukemia\n(a type of blood cancer)\nMultiple myeloma",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "differential",
+    "neutrophils",
+    "lymphocytes",
+    "monocytes",
+    "eosinophils",
+    "basophils",
+    "wbc",
+    "pregnancy",
+    "liver",
+    "thyroid",
+    "cancer"
+   ],
+   "entities": [
+    "Blood differential test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 220
+  },
+  {
+   "chunk_id": "medlineplus-003657#007",
+   "text": "What Abnormal Results Mean: (a type of blood cancer) causes an elevation in a type of white cell called plasma cells\nViral infection (such as\nmumps\nor\nmeasles\n)\nA decreased percentage of lymphocytes may be due to:\nChemotherapy\nHIV/AIDS infection\nLeukemia\nRadiation therapy\nor exposure\nSepsis\n(severe, inflammatory response to bacteria or other germs)\nSteroid use\nAging\nAn increased percentage of monocytes may be due to:\nChronic inflammatory disease\nLeukemia\nParasitic infection\nTuberculosis\n, or TB (bacterial infection that involves the lungs)\nViral infection (for example, infectious\nmononucleosis\n,\nmumps\n, or\nmeasles\n)\nAn increased percentage of eosinophils may be due to:\nAddison disease\n(adrenal glands do not produce enough hormones)\nAllergic reaction\nCancer\nChronic myelogenous leukemia\nCollagen vascular disease\nHypereosinophilic syndromes\nParasitic infection\nAn increased percentage of basophils may be due to:\nAfter\nsplenectomy\nAllergic reaction\nChronic myelogenous leukemia\n(a type of bone marrow cancer)\nCollagen vascular disease\nMyeloproliferative diseases (group of bone marrow diseases)\nChickenpox\nA decreased percentage of basophils may be due to:\nAcute infection\nCancer\nSevere injury",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "differential",
+    "neutrophils",
+    "lymphocytes",
+    "monocytes",
+    "eosinophils",
+    "basophils",
+    "wbc",
+    "cancer",
+    "renal"
+   ],
+   "entities": [
+    "Blood differential test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 173
+  }
+ ]
+}

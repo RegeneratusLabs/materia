@@ -15,7 +15,7 @@ before quoting any percentage.
 | Multi-turn chat, deterministic | 17 | 17/17 | 81.6–100.0 | Follow-up turns carry bounded history and preserve the contract. |
 | Multi-turn chat, Q8, CPU | 17 | 17/17 | 81.6–100.0 | 15 of 17 turns used the model, 2 rejected. |
 | Multi-turn chat, Q4, CPU | 17 | 17/17 | 81.6–100.0 | 12 of 17 turns used the model, 5 rejected. |
-| Rule audit | 28 patterns / 35 options / 9 critical values | 0 issues | — | Every rule citation resolves; no dose or note is unsupported; no evidence older than 5 years. |
+| Rule audit | 39 patterns / 46 options / 9 critical values | 0 issues | — | Every rule citation resolves; no dose or note is unsupported; no evidence older than 5 years. |
 
 All intervals are Wilson 95% intervals. The contract set is **not** a random sample of patients
 and was written by the same project that wrote the engine. It is a regression suite, not a
@@ -65,6 +65,14 @@ export MATERIA_CHAT_MODEL=minicpm5-2b-q4
 
 ## Claim policy
 
-Say **“73/73 contract checks”**, not **“100% accurate”**. Say **“29/29 grounded-chat contract”**,
+Say **“73/73 contract checks”**, not **“100% accurate”**.
+
+**2026-12-02 update.** The vignette set is a contract set, so when the rule library grew to
+cover potassium and bicarbonate, seven cases whose whole purpose was the age-specific critical
+limit were updated to expect the new cited referral instead of "no pattern". The cases, their
+inputs and their alert expectations are unchanged; the total stays 73 and every check passes.
+That is an expectation refresh for superseded behaviour, not a relaxation of the checks: the
+critical-value gate still withholds every supplement and herb option on those cases, which is
+asserted in `tests/test_recommend.py`. Say **“29/29 grounded-chat contract”**,
 not **“the model answers every question correctly”**. The clinician label stream is the first
 number that can support an accuracy claim; it does not exist yet.

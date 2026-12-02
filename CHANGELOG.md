@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased — 2026-12-02
+
+Vocabulary push: a result the catalogue cannot name is a result the engine cannot interpret.
+
+- **Catalogue +19 analytes** (71 total): sodium, potassium, chloride, bicarbonate, anion gap,
+  urea (BUN), total protein, globulin, alkaline phosphatase, haematocrit, red cell count, white
+  cell count, the five white-cell differentials, lipase and LDH. The real NPAAC panel printed 30
+  names the catalogue did not know; 13 remain (urinalysis indices, the hormone panel, the
+  haemolysis index) and the coverage panel still says so instead of staying quiet.
+- **Corpus +9 public-domain articles** (MedlinePlus): ALP, BUN, CO2, chloride, total protein,
+  basic metabolic panel, blood differential, lipase and LDH. 413 documents / 5,275 chunks; every
+  new rule cites a chunk that resolves.
+- **11 new cited patterns and 11 referral options** (39 patterns / 46 options): sodium,
+  potassium (severity high), chloride, bicarbonate, urea, ALP, total protein, white cells, red
+  cells, lipase and LDH. Each triggers on the interval the report itself printed, so no threshold
+  was invented; where the source states an interval, it is recorded as the fallback for a report
+  that prints no range.
+- **The sources disagree on chloride** — 98–107 mEq/L on the dedicated page versus 96–106 on the
+  metabolic panel. The catalogue keeps the dedicated page's interval, the lab's printed interval
+  still wins, and the divergence is recorded rather than averaged into a number neither source
+  states.
+- **Seven contract vignettes were updated, not weakened.** The critical-limit cases for potassium
+  and bicarbonate used to expect no pattern, because those analytes had no rule at all. They now
+  expect their cited referral, and the critical-value gate still withholds every supplement and
+  herb option (asserted separately). 73/73 contract checks.
+- 193 tests.
+
 ## Unreleased — 2026-12-01
 
 Follow-up to the 2026-11-28 round, closing the two gaps it named as unfinished.

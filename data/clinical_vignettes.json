@@ -1,5 +1,5 @@
 {
- "note": "Synthetic regression vignettes for the recommendation engine. Each expected option is supported by a cited rule; this is a contract/agreement set, not a clinical validation set.",
+ "note": "Synthetic regression vignettes for the recommendation engine. Each expected option is supported by a cited rule; this is a contract/agreement set, not a clinical validation set. Updated 2026-12-02: potassium and bicarbonate entered the rule library, so the seven critical-limit cases that used to expect no pattern now expect their cited referral. The cases and their alerts are otherwise unchanged.",
  "cases": [
   {
    "id": "iron-with-anaemia",
@@ -53,7 +53,7 @@
     {
      "analyte": "Ferritin",
      "value": 22,
-     "unit": "\u00b5g/L",
+     "unit": "µg/L",
      "ref_low": 15,
      "ref_high": 150
     },
@@ -346,7 +346,7 @@
     {
      "analyte": "Ferritin",
      "value": 120,
-     "unit": "\u00b5g/L",
+     "unit": "µg/L",
      "ref_low": 30,
      "ref_high": 400
     },
@@ -422,7 +422,7 @@
     {
      "analyte": "Homocysteine",
      "value": 18,
-     "unit": "\u00b5mol/L",
+     "unit": "µmol/L",
      "ref_low": 5,
      "ref_high": 15
     },
@@ -861,8 +861,10 @@
      "ref_high": 5.2
     }
    ],
-   "expect_patterns": [],
-   "expect_top": null,
+   "expect_patterns": [
+    "potassium_out_of_range"
+   ],
+   "expect_top": "potassium-review",
    "expect_withheld": [],
    "expect_alerts": [
     "potassium"
@@ -878,7 +880,7 @@
     {
      "analyte": "Zinc",
      "value": 8.0,
-     "unit": "\u00b5mol/L",
+     "unit": "µmol/L",
      "ref_low": 10,
      "ref_high": 18
     }
@@ -926,8 +928,10 @@
      "ref_high": 29
     }
    ],
-   "expect_patterns": [],
-   "expect_top": null,
+   "expect_patterns": [
+    "bicarbonate_out_of_range"
+   ],
+   "expect_top": "bicarbonate-review",
    "expect_withheld": [],
    "expect_alerts": [
     "bicarbonate"
@@ -988,7 +992,7 @@
     {
      "analyte": "Homocysteine",
      "value": 18,
-     "unit": "\u00b5mol/L",
+     "unit": "µmol/L",
      "ref_low": 5,
      "ref_high": 15
     }
@@ -1042,8 +1046,10 @@
      "ref_high": 5.2
     }
    ],
-   "expect_patterns": [],
-   "expect_top": null,
+   "expect_patterns": [
+    "potassium_out_of_range"
+   ],
+   "expect_top": "potassium-review",
    "expect_withheld": [],
    "expect_alerts": [
     "potassium"
@@ -1067,8 +1073,10 @@
      "ref_high": 5.2
     }
    ],
-   "expect_patterns": [],
-   "expect_top": null,
+   "expect_patterns": [
+    "potassium_out_of_range"
+   ],
+   "expect_top": "potassium-review",
    "expect_withheld": [],
    "expect_alerts": [],
    "expect_age_groups": {}
@@ -1088,8 +1096,10 @@
      "ref_high": 5.2
     }
    ],
-   "expect_patterns": [],
-   "expect_top": null,
+   "expect_patterns": [
+    "potassium_out_of_range"
+   ],
+   "expect_top": "potassium-review",
    "expect_withheld": [],
    "expect_alerts": [
     "potassium"
@@ -1108,7 +1118,7 @@
     {
      "analyte": "Ferritin",
      "value": 29,
-     "unit": "\u00b5g/L",
+     "unit": "µg/L",
      "ref_low": 15,
      "ref_high": 150
     }
@@ -1130,7 +1140,7 @@
     {
      "analyte": "Ferritin",
      "value": 31,
-     "unit": "\u00b5g/L",
+     "unit": "µg/L",
      "ref_low": 15,
      "ref_high": 150
     }
@@ -1276,7 +1286,7 @@
     {
      "analyte": "Zinc",
      "value": 9.9,
-     "unit": "\u00b5mol/L",
+     "unit": "µmol/L",
      "ref_low": 10,
      "ref_high": 18
     }
@@ -1298,7 +1308,7 @@
     {
      "analyte": "Zinc",
      "value": 10.1,
-     "unit": "\u00b5mol/L",
+     "unit": "µmol/L",
      "ref_low": 10,
      "ref_high": 18
     }
@@ -1491,8 +1501,10 @@
      "ref_high": 5.2
     }
    ],
-   "expect_patterns": [],
-   "expect_top": null,
+   "expect_patterns": [
+    "potassium_out_of_range"
+   ],
+   "expect_top": "potassium-review",
    "expect_withheld": [],
    "expect_alerts": [
     "potassium"
@@ -1514,8 +1526,10 @@
      "ref_high": 5.2
     }
    ],
-   "expect_patterns": [],
-   "expect_top": null,
+   "expect_patterns": [
+    "potassium_out_of_range"
+   ],
+   "expect_top": "potassium-review",
    "expect_withheld": [],
    "expect_alerts": [],
    "review": false
@@ -1630,7 +1644,7 @@
     {
      "analyte": "Uric acid",
      "value": 550,
-     "unit": "\u00b5mol/L",
+     "unit": "µmol/L",
      "ref_low": 238,
      "ref_high": 511
     }
@@ -1651,7 +1665,7 @@
     {
      "analyte": "Bilirubin",
      "value": 35,
-     "unit": "\u00b5mol/L",
+     "unit": "µmol/L",
      "ref_low": 3,
      "ref_high": 20
     }
@@ -1763,14 +1777,14 @@
     {
      "analyte": "Methionine",
      "value": 8,
-     "unit": "\u00b5mol/L",
+     "unit": "µmol/L",
      "ref_low": 10,
      "ref_high": 33
     },
     {
      "analyte": "Tryptophan",
      "value": 20,
-     "unit": "\u00b5mol/L",
+     "unit": "µmol/L",
      "ref_low": 24,
      "ref_high": 52
     }

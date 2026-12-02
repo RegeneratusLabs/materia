@@ -865,3 +865,221 @@ recommendations:
           chunk: medlineplus-007813#004
         - text: "If your lipid profile testing is abnormal, your provider may recommend lifestyle changes, cholesterol-lowering medicine, or continued monitoring."
           chunk: medlineplus-007812#006
+
+  # ---- added 2026-12-02: referral options for the electrolyte / haematology patterns above --
+  # Every one is dose-less on purpose: an abnormal sodium, potassium or white cell count is a
+  # reason to find the cause, and no supplement in this graph treats it.
+
+  - id: sodium-review
+    pattern: sodium_out_of_range
+    intervention: Sodium and fluid balance review
+    kind: referral
+    goal: Find the cause of the abnormal sodium before advising fluids, salt or any supplement.
+    grade: B
+    rank_hint: 1.15
+    evidence:
+      - medlineplus-003481#006
+      - medlineplus-003481#007
+    monitoring:
+      text: "Repeat electrolytes with a medication review and an assessment of fluid status; a corrected number does not mean the cause resolved."
+      chunk: medlineplus-003481#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "Higher than normal blood sodium level is called hypernatremia."
+          chunk: medlineplus-003481#006
+        - text: "Lower than normal blood sodium level is called hyponatremia."
+          chunk: medlineplus-003481#006
+
+  - id: potassium-review
+    pattern: potassium_out_of_range
+    intervention: Potassium review
+    kind: referral
+    goal: Identify the cause of the abnormal potassium and check the sample was not haemolysed.
+    grade: B
+    rank_hint: 1.20
+    evidence:
+      - medlineplus-003484#006
+    monitoring:
+      text: "Repeat the electrolyte panel; review diuretics, ACE inhibitors, ARBs, potassium-sparing diuretics and potassium supplements."
+      chunk: medlineplus-003484#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "High levels of potassium ( hyperkalemia ) may be due to: Addison disease (rare) Blood transfusion Certain medicines, including angiotensin converting enzyme (ACE) inhibitors"
+          chunk: medlineplus-003484#006
+
+  - id: wbc-review
+    pattern: white_cell_abnormality
+    intervention: White cell count review
+    kind: referral
+    goal: Repeat the full blood count with a differential and find what is moving the white cell count.
+    grade: B
+    rank_hint: 1.10
+    evidence:
+      - medlineplus-003642#006
+      - medlineplus-003642#007
+    monitoring:
+      text: "Repeat the full blood count with a differential; review recent infection, medicines, alcohol and symptoms."
+      chunk: medlineplus-003642#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "A lower than normal white blood cell count is called leukopenia."
+          chunk: medlineplus-003642#006
+        - text: "A high WBC count is called leukocytosis."
+          chunk: medlineplus-003642#007
+
+  - id: erythrocytosis-review
+    pattern: erythrocytosis
+    intervention: Raised red cell count review
+    kind: referral
+    goal: Separate dehydration from a true rise in red cell mass before treating anything.
+    grade: B
+    rank_hint: 1.10
+    evidence:
+      - medlineplus-003642#006
+    monitoring:
+      text: "Repeat the full blood count after normal hydration; review smoking, altitude, testosterone use and oxygen status."
+      chunk: medlineplus-003642#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "High RBC, hemoglobin, or hematocrit may be due to: A lack of enough water and fluids, such as from severe diarrhea, excessive sweating, or water pills used to treat high blood pressure"
+          chunk: medlineplus-003642#006
+
+  # ---- added 2026-12-02: referral options for the electrolyte/renal/liver/protein patterns --
+  # Dose-less by design. Nothing in this graph treats an abnormal chloride, bicarbonate, urea,
+  # ALP, total protein, lipase or LDH; the option exists to name the next clinical step.
+
+  - id: chloride-review
+    pattern: chloride_out_of_range
+    intervention: Chloride and acid-base review
+    kind: referral
+    goal: Read chloride with sodium, bicarbonate and the anion gap before acting on it.
+    grade: C
+    rank_hint: 1.05
+    evidence: [medlineplus-003485#005]
+    monitoring:
+      text: "Repeat the electrolyte panel with sodium, bicarbonate and the anion gap."
+      chunk: medlineplus-003485#005
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "A greater-than-normal level of chloride is called hyperchloremia."
+          chunk: medlineplus-003485#005
+        - text: "A lower-than-normal level of chloride is called hypochloremia."
+          chunk: medlineplus-003485#005
+
+  - id: bicarbonate-review
+    pattern: bicarbonate_out_of_range
+    intervention: Acid-base review
+    kind: referral
+    goal: Work out whether the bicarbonate reflects an acidosis or an alkalosis before treating anything.
+    grade: C
+    rank_hint: 1.05
+    evidence: [medlineplus-003469#006]
+    monitoring:
+      text: "Repeat the electrolyte panel with pH, chloride and the anion gap."
+      chunk: medlineplus-003469#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "Lower-than-normal levels: Addison disease Carbonic anhydrase inhibitors (used to treat glaucoma) Diarrhea Ethylene glycol poisoning Ketoacidosis"
+          chunk: medlineplus-003469#006
+
+  - id: urea-review
+    pattern: urea_out_of_range
+    intervention: Urea and kidney function review
+    kind: referral
+    goal: Separate a hydration or protein-load effect from a true fall in kidney filtration.
+    grade: C
+    rank_hint: 1.10
+    evidence: [medlineplus-003474#006]
+    monitoring:
+      text: "Repeat urea with creatinine, eGFR and a hydration assessment; review protein intake and any gastrointestinal bleeding."
+      chunk: medlineplus-003474#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "Higher-than-normal level may be due to: Congestive heart failure Excessive amount of dietary protein in the gastrointestinal tract Gastrointestinal bleeding Hypovolemia (dehydration)"
+          chunk: medlineplus-003474#006
+
+  - id: alp-review
+    pattern: alp_out_of_range
+    intervention: Alkaline phosphatase review
+    kind: referral
+    goal: Decide whether a raised ALP comes from the biliary tree or from bone before investigating further.
+    grade: C
+    rank_hint: 1.10
+    evidence: [medlineplus-003470#006]
+    monitoring:
+      text: "Repeat ALP with GGT and calcium; review age, pregnancy status and any recent fracture."
+      chunk: medlineplus-003470#006
+    safety:
+      veto_contexts: []
+      flag_contexts: [pregnancy]
+      notes:
+        - text: "Higher-than-normal ALP levels Biliary obstruction Bone disease"
+          chunk: medlineplus-003470#006
+
+  - id: total-protein-review
+    pattern: total_protein_out_of_range
+    intervention: Total protein and globulin review
+    kind: referral
+    goal: Split total protein into albumin and globulin and explain the fraction that moved.
+    grade: C
+    rank_hint: 1.10
+    evidence: [medlineplus-003483#005]
+    monitoring:
+      text: "Repeat total protein with albumin, and add a protein electrophoresis if the globulin fraction is high."
+      chunk: medlineplus-003483#005
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "Higher-than-normal levels may be due to: Chronic inflammation or infection, including HIV and hepatitis B or C Multiple myeloma"
+          chunk: medlineplus-003483#005
+
+  - id: lipase-review
+    pattern: lipase_elevated
+    intervention: Lipase and pancreas review
+    kind: referral
+    goal: Confirm a pancreatic source before any dietary or supplement advice.
+    grade: B
+    rank_hint: 1.25
+    evidence: [medlineplus-003465#006]
+    monitoring:
+      text: "Repeat lipase and review abdominal pain, alcohol intake and gallstone risk."
+      chunk: medlineplus-003465#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "Higher-than-normal levels may be due to: Blockage of the bowel (bowel obstruction) Celiac disease Cancer of the pancreas Pancreatitis"
+          chunk: medlineplus-003465#006
+
+  - id: ldh-review
+    pattern: ldh_elevated
+    intervention: LDH and cell-turnover review
+    kind: referral
+    goal: Use LDH as supporting evidence in a pattern, not as a diagnosis.
+    grade: C
+    rank_hint: 1.00
+    evidence: [medlineplus-003471#006]
+    monitoring:
+      text: "Repeat LDH with a full blood count and liver enzymes; review for haemolysis and recent muscle injury."
+      chunk: medlineplus-003471#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "A higher-than-normal level may indicate: Blood flow deficiency (ischemia) Heart attack Hemolytic anemia Infectious mononucleosis Leukemia or lymphoma Liver disease (for example, hepatitis )"
+          chunk: medlineplus-003471#006

@@ -1,0 +1,124 @@
+{
+ "doc_id": "medlineplus-003483",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Total protein",
+ "title_extra": null,
+ "date": "2025-05-19",
+ "revised": "2025-05-19",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003483.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003483.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:b339aadbb8bd2c81cfcd0368d1bb636acbbd95068c1808d799d476c24e8f2507",
+ "entities": [
+  "Total protein"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003483#001",
+   "text": "How the Test is Performed: A blood sample is needed. Most of the time blood is\ndrawn from a vein\nlocated on the inside of the elbow or the back of the hand.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "total protein",
+    "protein",
+    "albumin",
+    "globulin"
+   ],
+   "entities": [
+    "Total protein"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 33
+  },
+  {
+   "chunk_id": "medlineplus-003483#002",
+   "text": "How to Prepare for the Test: Many medicines can interfere with blood test results.\nYour health care provider will tell you if you need to stop taking any medicines before you have this test.\nDO NOT stop or change your medicines without talking to your provider first.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "total protein",
+    "protein",
+    "albumin",
+    "globulin"
+   ],
+   "entities": [
+    "Total protein"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 47
+  },
+  {
+   "chunk_id": "medlineplus-003483#003",
+   "text": "Why the Test is Performed: This test is often done to diagnose nutritional problems, kidney disease or\nliver disease\n.\nIf total protein is abnormal, you may need more tests to look for the exact cause of the problem.",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "total protein",
+    "protein",
+    "albumin",
+    "globulin",
+    "liver",
+    "renal"
+   ],
+   "entities": [
+    "Total protein"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 39
+  },
+  {
+   "chunk_id": "medlineplus-003483#004",
+   "text": "Normal Results: The normal range is 6.5 to 8.1 grams per deciliter (g/dL) or 65 to 81 g/L.\nNormal value ranges may vary slightly among different laboratories. Talk to your provider about the meaning of your specific test results.\nThe examples above show the common measurements for results for these tests. Some laboratories use different measurements or may test different specimens.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "total protein",
+    "protein",
+    "albumin",
+    "globulin"
+   ],
+   "entities": [
+    "Total protein"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 61
+  },
+  {
+   "chunk_id": "medlineplus-003483#005",
+   "text": "What Abnormal Results Mean: Higher-than-normal levels may be due to:\nChronic\ninflammation or infection, including HIV and hepatitis B or C\nMultiple myeloma\nWaldenström disease\nLower-than-normal levels may be due to:\nAgammaglobulinemia\nBleeding (hemorrhage)\nBurns\n(extensive)\nGlomerulonephritis\nLiver disease\nMalabsorption\nMalnutrition\nNephrotic syndrome\nProtein-losing enteropathy",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "total protein",
+    "protein",
+    "albumin",
+    "globulin",
+    "liver",
+    "anticoagulant"
+   ],
+   "entities": [
+    "Total protein"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 45
+  }
+ ]
+}

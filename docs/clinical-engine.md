@@ -213,7 +213,13 @@ that contains no dose at all.
   keeps referral/lifestyle steps, and raises a critical banner in the Plan and chat.
 - Tests: 164 passing; citation integrity, dose support, note support, pattern matching, veto
   behaviour, chat citation rejection, review API.
-- 28 patterns / 35 options (10 supplement-herb, 6 lifestyle, 19 referral).
+- 39 patterns / 46 options (10 supplement-herb, 6 lifestyle, 30 referral).
+
+**Source conflict, recorded not resolved (2026-12-02).** Chloride has two public-domain
+intervals: 98–107 mEq/L on the standalone chloride page (`medlineplus-003485#004`) and 96–106
+mmol/L on the basic metabolic panel (`medlineplus-003462#005`). The catalogue uses the dedicated
+page for its fallback interval, the report's own printed interval always wins, and neither number
+is averaged: a report that prints its interval never sees the catalogue value at all.
 - Chat contract set: 29 questions, deterministic 29/29, MiniCPM5-2B Q8 29/29 (27 model answers, 2 rejected) and Q4 29/29 (23 model answers, 1 deterministic answer, 5 rejected). CPU only;
   a larger CPU model is optional.
 - Synthetic contract set: `data/clinical_vignettes.json` + `scripts/eval_recommend.py`,

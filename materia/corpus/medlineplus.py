@@ -70,6 +70,18 @@ ARTICLES: dict[str, tuple[str, list[str]]] = {
     "002419": ("Copper in diet", ["copper"]),
     "002421": ("Iodine in diet", ["iodine", "thyroid"]),
     "000371": ("Chronic thyroiditis (Hashimoto disease)", ["thyroid", "autoimmune"]),
+    # Added 2026-11-28: the lab branch could cite sodium, potassium and creatinine but not the
+    # rest of a basic/metabolic workup, and had no white-cell differential at all. These are the
+    # encyclopedia pages carrying "Normal Results" plus "What Abnormal Results Mean".
+    "003470": ("ALP - blood test", ["alp", "alkaline phosphatase", "liver", "bone"]),
+    "003474": ("BUN - blood test", ["bun", "urea", "renal", "creatinine"]),
+    "003469": ("CO2 blood test", ["co2", "bicarbonate", "electrolytes"]),
+    "003462": ("Basic metabolic panel", ["bmp", "electrolytes", "renal", "glucose", "sodium", "potassium", "chloride", "co2"]),
+    "003465": ("Lipase test", ["lipase", "pancreas"]),
+    "003471": ("Lactate dehydrogenase test", ["ldh", "lactate dehydrogenase", "liver"]),
+    "003483": ("Total protein", ["total protein", "protein", "albumin", "globulin"]),
+    "003485": ("Chloride test - blood", ["chloride", "electrolytes"]),
+    "003657": ("Blood differential test", ["differential", "neutrophils", "lymphocytes", "monocytes", "eosinophils", "basophils", "wbc"]),
 }
 
 SECTION_MAP: list[tuple[str, str, str]] = [

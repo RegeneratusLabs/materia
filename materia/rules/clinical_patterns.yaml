@@ -746,3 +746,209 @@ patterns:
       - "Repeat the lipid panel fasting and read the whole pattern, not one number."
       - "Non-HDL cholesterol is total cholesterol minus HDL; it is derived, so check both inputs."
     citations: [medlineplus-007813#004, medlineplus-007812#005]
+
+  # ---- added 2026-12-02: a real NPAAC panel printed these analytes, and the catalogue ------
+  # could not even name them. Each rule triggers on the LAB'S OWN interval (`ref:`), so no
+  # threshold is invented; the citation carries what an abnormal value means, which is the
+  # claim the plan actually renders.
+
+  - id: sodium_out_of_range
+    label: Sodium outside the reference range
+    category: mineral
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: sodium
+          ref: low
+        - analyte: sodium
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Sodium reflects water balance, not salt intake: read it with fluid status, medicines and glucose."
+      - "Low sodium is called hyponatraemia and high sodium hypernatraemia; both need the cause identified, not just the number corrected."
+    citations: [medlineplus-003481#006, medlineplus-003481#007]
+
+  - id: potassium_out_of_range
+    label: Potassium outside the reference range
+    category: mineral
+    # Abnormal potassium can disturb cardiac rhythm, so it outranks the other electrolytes.
+    severity: high
+    base_confidence: 0.55
+    when:
+      any:
+        - analyte: potassium
+          ref: low
+        - analyte: potassium
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Exclude a haemolysed sample before acting: red cell breakdown releases potassium and falsely raises it."
+      - "Review diuretics, ACE inhibitors, ARBs, potassium-sparing diuretics and potassium supplements."
+    citations: [medlineplus-003484#006]
+
+  - id: white_cell_abnormality
+    label: White cell count outside the reference range
+    category: haematology
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: wbc
+          ref: low
+        - analyte: wbc
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Repeat the full blood count with a differential before interpreting a single white cell count."
+      - "A low count is called leukopenia and a high count leukocytosis; the differential usually explains which."
+    citations: [medlineplus-003642#006, medlineplus-003642#007]
+
+  - id: erythrocytosis
+    label: Raised red cell count or haematocrit
+    category: haematology
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: rbc
+          ref: high
+        - analyte: haematocrit
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Check hydration first: dehydration concentrates the sample and raises red cell count and haematocrit together."
+      - "Persistent elevation needs iron studies and a review for hypoxaemia or a myeloproliferative cause."
+    citations: [medlineplus-003642#006]
+
+  # ---- added 2026-12-02: electrolytes, renal, liver and protein analytes -------------------
+  # Chloride is the one analyte where the sources disagree: the standalone page says 98–107
+  # mEq/L and the metabolic panel says 96–106. The catalogue uses the standalone page for its
+  # fallback interval and the lab's printed interval still wins; the divergence is recorded in
+  # docs/clinical-engine.md rather than averaged into a number neither source states.
+
+  - id: chloride_out_of_range
+    label: Chloride outside the reference range
+    category: mineral
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: chloride
+          ref: low
+        - analyte: chloride
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Read chloride with sodium and bicarbonate: on its own it rarely changes management."
+      - "High chloride is called hyperchloraemia and low chloride hypochloraemia; both track fluid and acid-base status."
+    citations: [medlineplus-003485#005]
+
+  - id: bicarbonate_out_of_range
+    label: Bicarbonate outside the reference range
+    category: metabolic
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: bicarbonate
+          ref: low
+        - analyte: bicarbonate
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Bicarbonate is the bicarbonate in the electrolyte panel, not a treatment: read it with pH, chloride and the anion gap."
+      - "A low value suggests a metabolic acidosis and a high value a metabolic alkalosis; both need the cause, not bicarbonate itself."
+    citations: [medlineplus-003469#006]
+
+  - id: urea_out_of_range
+    label: Urea (BUN) outside the reference range
+    category: renal
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: urea
+          ref: low
+        - analyte: urea
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Read urea with creatinine and eGFR: urea alone moves with hydration, dietary protein and gastrointestinal bleeding."
+      - "A high urea with a normal creatinine points away from the kidney and towards dehydration or a protein load."
+    citations: [medlineplus-003474#006]
+
+  - id: alp_out_of_range
+    label: Alkaline phosphatase outside the reference range
+    category: liver
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: alp
+          ref: low
+        - analyte: alp
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Split a raised ALP into liver and bone with GGT: a raised GGT points to the biliary tree, a normal one to bone."
+      - "ALP is normally higher in children and in pregnancy, so check age and pregnancy status before calling it abnormal."
+    citations: [medlineplus-003470#005, medlineplus-003470#006]
+
+  - id: total_protein_out_of_range
+    label: Total protein outside the reference range
+    category: metabolic
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: total_protein
+          ref: low
+        - analyte: total_protein
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Total protein is albumin plus globulin: read it alongside both, because the two move in opposite directions."
+      - "A high total protein with a normal albumin points to the globulin fraction and needs a protein electrophoresis."
+    citations: [medlineplus-003483#005]
+
+  - id: lipase_elevated
+    label: Raised lipase
+    category: liver
+    severity: high
+    base_confidence: 0.55
+    when:
+      any:
+        - analyte: lipase
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "A raised lipase is a pancreatic signal: interpret it with abdominal pain and repeat it before concluding anything."
+      - "This page describes raised values only, so a low value is not interpreted here."
+    citations: [medlineplus-003465#005, medlineplus-003465#006]
+
+  - id: ldh_elevated
+    label: Raised lactate dehydrogenase
+    category: haematology
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: ldh
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "LDH is a non-specific marker of cell turnover: it supports a pattern and never makes a diagnosis on its own."
+      - "This page describes raised values only, so a low value is not interpreted here."
+    citations: [medlineplus-003471#005, medlineplus-003471#006]

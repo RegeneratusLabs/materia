@@ -1,0 +1,140 @@
+{
+ "doc_id": "medlineplus-003474",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "BUN - blood test",
+ "title_extra": null,
+ "date": "2025-05-19",
+ "revised": "2025-05-19",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003474.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003474.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:be9deff39f9a62dbe12b9b495a1064658a7e9c295dc98f518c2b9abf4d1025b2",
+ "entities": [
+  "BUN - blood test"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003474#001",
+   "text": "How the Test is Performed: A blood sample is needed. Most of the time blood is\ndrawn from a vein\nlocated on the inside of the elbow or the back of the hand.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "bun",
+    "urea",
+    "renal",
+    "creatinine"
+   ],
+   "entities": [
+    "BUN - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 33
+  },
+  {
+   "chunk_id": "medlineplus-003474#002",
+   "text": "How to Prepare for the Test: Many medicines can interfere with blood test results.\nYour health care provider will tell you if you need to stop taking any medicines before you have this test.\nDO NOT stop or change your medicines without talking to your provider first.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "bun",
+    "urea",
+    "renal",
+    "creatinine"
+   ],
+   "entities": [
+    "BUN - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 47
+  },
+  {
+   "chunk_id": "medlineplus-003474#003",
+   "text": "How the Test will Feel: You may feel slight pain or a sting when the needle is inserted. You may also feel some throbbing at the site after the blood is drawn.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "bun",
+    "urea",
+    "renal",
+    "creatinine"
+   ],
+   "entities": [
+    "BUN - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 32
+  },
+  {
+   "chunk_id": "medlineplus-003474#004",
+   "text": "Why the Test is Performed: The BUN test is often done to check kidney function.",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "bun",
+    "urea",
+    "renal",
+    "creatinine"
+   ],
+   "entities": [
+    "BUN - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 15
+  },
+  {
+   "chunk_id": "medlineplus-003474#005",
+   "text": "Normal Results: The normal result is generally 6 to 20 mg/dL.\nNote: Normal values may vary among different labs. Talk to your provider about your specific test results.\nThe examples above show the common measurements for results for these tests. Some laboratories use different measurements or may test different specimens.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "bun",
+    "urea",
+    "renal",
+    "creatinine"
+   ],
+   "entities": [
+    "BUN - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 50
+  },
+  {
+   "chunk_id": "medlineplus-003474#006",
+   "text": "What Abnormal Results Mean: Higher-than-normal level may be due to:\nCongestive heart failure\nExcessive amount of dietary protein in the gastrointestinal tract\nGastrointestinal bleeding\nHypovolemia\n(dehydration)\nHeart attack\nKidney disease, including\nglomerulonephritis\n,\npyelonephritis\n, and\nacute tubular necrosis\nKidney failure\nShock\nUrinary tract obstruction\nLower-than-normal level may be due to:\nLiver failure\nLow protein diet\nMalnutrition\nOver-hydration",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "bun",
+    "urea",
+    "renal",
+    "creatinine",
+    "liver",
+    "anticoagulant"
+   ],
+   "entities": [
+    "BUN - blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 58
+  }
+ ]
+}

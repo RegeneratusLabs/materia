@@ -1,0 +1,129 @@
+{
+ "doc_id": "medlineplus-003465",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Lipase test",
+ "title_extra": null,
+ "date": "2025-01-01",
+ "revised": "2025-01-01",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003465.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003465.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:9604f1bc969b721740b3686dbac962ca5475a77de04f5d1ab247ebbec071878b",
+ "entities": [
+  "Lipase test"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003465#001",
+   "text": "How the Test is Performed: A sample of\nblood will be taken from a vein\n.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "lipase",
+    "pancreas"
+   ],
+   "entities": [
+    "Lipase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 16
+  },
+  {
+   "chunk_id": "medlineplus-003465#002",
+   "text": "How to Prepare for the Test: Do not eat for 8 hours before the test.\nYour health care provider may ask you to stop taking medicines that may affect the test, such as:\nBirth control pills\nCholinergic medicines\nIndomethacin\nOpiates (codeine, meperidine, and morphine)\nThiazide diuretics",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "lipase",
+    "pancreas",
+    "hypertension"
+   ],
+   "entities": [
+    "Lipase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 46
+  },
+  {
+   "chunk_id": "medlineplus-003465#003",
+   "text": "How the Test will Feel: You may feel slight pain or a sting when the needle is inserted to draw blood. There may be some throbbing at the site after the blood is drawn. Veins and arteries vary in size, so it may be harder to take a blood sample from one person than another.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "lipase",
+    "pancreas"
+   ],
+   "entities": [
+    "Lipase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 55
+  },
+  {
+   "chunk_id": "medlineplus-003465#004",
+   "text": "Why the Test is Performed: This test is done to check for disease of the pancreas, most often\nacute pancreatitis\n.\nLipase appears in excessive amounts in the blood when the pancreas is damaged.",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "lipase",
+    "pancreas"
+   ],
+   "entities": [
+    "Lipase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 34
+  },
+  {
+   "chunk_id": "medlineplus-003465#005",
+   "text": "Normal Results: In general, normal results are 0 to 160 units per liter (U/L) or 0 to 2.67 microkat/L (µkat/L).\nNormal value ranges may vary slightly among different labs. Some labs use different measurement methods. Talk to your provider about the meaning of your test results.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "lipase",
+    "pancreas"
+   ],
+   "entities": [
+    "Lipase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 46
+  },
+  {
+   "chunk_id": "medlineplus-003465#006",
+   "text": "What Abnormal Results Mean: Higher-than-normal levels may be due to:\nBlockage of the bowel\n(bowel obstruction)\nCeliac disease\nCancer of the pancreas\nPancreatitis\nPancreatic or bile duct blockage\nPancreatic pseudocyst\nPerforated ulcer\nRenal failure\nSalivary gland inflammation\nThis test may also be done for\nfamilial lipoprotein lipase deficiency\n.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "lipase",
+    "pancreas",
+    "cancer",
+    "renal"
+   ],
+   "entities": [
+    "Lipase test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 49
+  }
+ ]
+}
