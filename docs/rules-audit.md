@@ -1,7 +1,7 @@
 # materia — rule audit
 
-**Patterns:** 39 · **Options:** 46 · **Critical values:** 9
-**Grades:** {'B': 32, 'A': 1, 'C': 13} · **Kinds:** {'nutrient': 7, 'herb': 3, 'lifestyle': 6, 'referral': 30}
+**Patterns:** 44 · **Options:** 51 · **Critical values:** 9
+**Grades:** {'B': 36, 'A': 1, 'C': 14} · **Kinds:** {'nutrient': 7, 'herb': 3, 'lifestyle': 6, 'referral': 35}
 **Stale evidence (> 5 years):** 0
 
 ## Options
@@ -54,6 +54,11 @@
 | total-protein-review | total_protein_out_of_range | referral | C | — | — | 1 | 2025 |
 | lipase-review | lipase_elevated | referral | B | — | — | 1 | 2025 |
 | ldh-review | ldh_elevated | referral | C | — | — | 1 | 2026 |
+| gonadal-hormone-review | gonadal_hormone_abnormality | referral | B | — | — | 3 | 2025 |
+| adrenal-hormone-review | adrenal_hormone_abnormality | referral | B | — | — | 2 | 2025 |
+| insulin-resistance-review | insulin_elevated | referral | B | — | — | 2 | 2026 |
+| shbg-review | shbg_out_of_range | referral | C | — | — | 1 | 2026 |
+| eosinophilia-review | eosinophilia | referral | B | — | — | 1 | 2025 |
 
 ## Stale evidence
 

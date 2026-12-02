@@ -1,0 +1,136 @@
+{
+ "doc_id": "medlineplus-003707",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Testosterone test",
+ "title_extra": null,
+ "date": "2026-01-25",
+ "revised": "2026-01-25",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003707.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003707.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:6c0baea6fedb43cda233c513ba53c401209b06d71aa63a5dd63dc15678ca2eab",
+ "entities": [
+  "Testosterone test"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003707#001",
+   "text": "How the Test is Performed: A\nblood sample\nis taken from a vein. The best time for the blood sample to be taken is between 7 a.m. and 10 a.m. A second sample is often needed to confirm a result that is lower than expected.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "testosterone",
+    "androgen",
+    "fertility"
+   ],
+   "entities": [
+    "Testosterone test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 45
+  },
+  {
+   "chunk_id": "medlineplus-003707#002",
+   "text": "How to Prepare for the Test: Your health care provider may advise you to stop taking medicines that may affect the test.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "testosterone",
+    "androgen",
+    "fertility"
+   ],
+   "entities": [
+    "Testosterone test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 22
+  },
+  {
+   "chunk_id": "medlineplus-003707#003",
+   "text": "How the Test will Feel: You may feel a slight prick or sting when the needle is inserted. There may be some throbbing afterward.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "testosterone",
+    "androgen",
+    "fertility"
+   ],
+   "entities": [
+    "Testosterone test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 24
+  },
+  {
+   "chunk_id": "medlineplus-003707#004",
+   "text": "Why the Test is Performed: This test may be done if you have symptoms of abnormal male hormone (androgen) production.\nIn males, the\ntesticles\nproduce most of the testosterone in the body. Levels are most often checked to evaluate signs of abnormal testosterone levels such as:\nEarly or late puberty (in boys)\nInfertility,\nerectile dysfunction\n, low level of sexual interest, or\nthinning of the bones\n(in men)\nIn females, the ovaries produce most of the testosterone. The adrenal glands can also produce too much of other androgens that are converted to testosterone. Levels are most often checked to evaluate signs of higher testosterone levels in women, such as:\nAcne, oily skin\nChange in voice\nDecreased breast size\nExcess hair growth (dark, coarse hairs in the area of the moustache, beard, sideburns, chest, buttocks, inner thighs)\nIncreased size of the clitoris\nIrregular or absent menstrual periods\nMale-pattern baldness or hair thinning",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "testosterone",
+    "androgen",
+    "fertility",
+    "renal"
+   ],
+   "entities": [
+    "Testosterone test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 151
+  },
+  {
+   "chunk_id": "medlineplus-003707#005",
+   "text": "Normal Results: Normal measurements for these tests:\nMale age 17 to 50 years: 249 to 836 nanograms per deciliter (ng/dL), 8.6 to 29.0 nanomoles per liter (nmol/L)\nMale age over 50 years: 193 to 740 ng/dL, 6.7 to 25.7 nmol/L\nFemale age 17 to 50 years: 8.4 to 48.1 ng/dL, 0.3 to 1.7 nmol/L\nFemale age over 50 years: 2.9 to 40.1 ng/dL, 0.1 to 1.4 nmol/L\nThe examples above are common measurements for results for these tests. Normal value ranges may vary slightly among different labs. Some labs use different measurements or test different specimens. Talk to your provider about the meaning of your specific test results.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "testosterone",
+    "androgen",
+    "fertility"
+   ],
+   "entities": [
+    "Testosterone test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 108
+  },
+  {
+   "chunk_id": "medlineplus-003707#006",
+   "text": "What Abnormal Results Mean: Certain health conditions, medicines, or injury can lead to\nlow testosterone\n. The testosterone level also naturally drops with age. Low testosterone can affect sex drive, mood, and muscle mass in men.\nDecreased total testosterone may be due to:\nChronic illness\nThe pituitary gland does not produce\nnormal amounts of some or all of its hormones\nProblem with areas of the brain that control hormones (hypothalamus)\nLow thyroid function\nDelayed puberty\nDiseases of the testicles (trauma,\ncancer\n, infection, immune, iron overload)\nBenign\ntumor of the pituitary gland cells\nthat produce too much of the hormone prolactin\nToo much body fat (\nobesity\n)\nSleep problems (\nobstructive sleep apnea\n)\nChronic stress from too much exercise (overtraining syndrome)\nIncreased total testosterone level may be due to:\nResistance to the action of male hormones (androgen resistance)\nTumor of the ovaries\nCancer of the testes\nCongenital adrenal hyperplasia\nTaking medicines or drugs that increase testosterone level (including some supplements)",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "testosterone",
+    "androgen",
+    "fertility",
+    "thyroid",
+    "cancer",
+    "renal"
+   ],
+   "entities": [
+    "Testosterone test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 162
+  }
+ ]
+}

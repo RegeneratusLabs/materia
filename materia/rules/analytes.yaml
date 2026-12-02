@@ -535,7 +535,8 @@
   aliases: [eosinophils, eosinophil, eosinophil count]
   unit: 10^9/L
   units: {"10^9/L": 1, "x10^9/L": 1, "10*9/L": 1}
-  ref_source: ""
+  ref: {female: [0, 0.5], male: [0, 0.5]}
+  ref_source: medlineplus-003649#005
 
 - id: basophils
   name: Basophils
@@ -560,3 +561,82 @@
   units: {U/L: 1}
   ref: {female: [125, 220], male: [125, 220]}
   ref_source: medlineplus-003471#005
+
+# ---- added 2026-12-02: the hormone panel a real NPAAC report prints ------------------------
+# Sex- and age-specific reference intervals are the reason these are catalogue-only until a
+# cited page arrives: a single population range for oestradiol or testosterone would be wrong
+# for half the patients. The report's own printed interval carries the sex context.
+
+- id: fsh
+  name: FSH
+  aliases: [fsh, follicle stimulating hormone, follicle-stimulating hormone]
+  unit: IU/L
+  units: {IU/L: 1}
+  ref_source: ""
+
+- id: lh
+  name: LH
+  aliases: [lh, luteinizing hormone, luteinising hormone]
+  unit: IU/L
+  units: {IU/L: 1}
+  ref_source: ""
+
+- id: oestradiol
+  name: Oestradiol
+  aliases: [oestradiol, estradiol, e2]
+  unit: pmol/L
+  units: {pmol/L: 1, "pg/mL": 3.671}
+  ref_source: ""
+
+- id: progesterone
+  name: Progesterone
+  aliases: [progesterone]
+  unit: nmol/L
+  units: {nmol/L: 1, "ng/mL": 3.18}
+  ref_source: ""
+
+- id: insulin
+  name: Insulin
+  aliases: [insulin, s-insulin, fasting insulin]
+  unit: mU/L
+  units: {mU/L: 1, "µU/mL": 1, "uU/mL": 1}
+  ref_source: ""
+
+- id: dheas
+  name: DHEAS
+  aliases: [dheas, dhea-s, dhea sulfate, dehydroepiandrosterone sulfate]
+  unit: µmol/L
+  units: {µmol/L: 1, umol/L: 1, "µg/dL": 0.0271, "ug/dL": 0.0271}
+  ref_source: ""
+
+- id: testosterone
+  name: Testosterone
+  aliases: [testosterone, total testosterone]
+  unit: nmol/L
+  units: {nmol/L: 1, "ng/dL": 0.0347}
+  ref_source: ""
+
+- id: shbg
+  name: SHBG
+  aliases: [shbg, sex hormone binding globulin, sex hormone-binding globulin]
+  unit: nmol/L
+  units: {nmol/L: 1}
+  ref_source: ""
+
+- id: free_testosterone
+  name: Calculated free testosterone
+  aliases: [calculated free testosterone, free testosterone]
+  unit: pmol/L
+  units: {pmol/L: 1, "pg/mL": 3.467}
+  ref_source: ""
+
+- id: cortisol
+  name: Cortisol
+  aliases: [cortisol, cortisol am, cortisol morning, serum cortisol]
+  unit: nmol/L
+  units: {nmol/L: 1, "µg/dL": 27.59, "ug/dL": 27.59}
+  ref_source: ""
+
+# The absolute eosinophil reference interval is stated by MedlinePlus as "< 500 cells/mcL",
+# which is 0.5 x10^9/L — the only one of the differential counts with a published absolute
+# range, so it is the only one that gets a catalogue fallback.

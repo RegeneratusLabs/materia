@@ -1,0 +1,148 @@
+{
+ "doc_id": "medlineplus-003711",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Estradiol blood test",
+ "title_extra": null,
+ "date": "2025-08-18",
+ "revised": "2025-08-18",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003711.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003711.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:b02ef73ab541ee0149f49da0d81fe53527a7b7716b6361505fe4521440dcd949",
+ "entities": [
+  "Estradiol blood test"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003711#001",
+   "text": "How the Test is Performed: A\nblood sample is needed\n.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "estradiol",
+    "oestradiol",
+    "estrogen",
+    "oestrogen",
+    "fertility"
+   ],
+   "entities": [
+    "Estradiol blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 11
+  },
+  {
+   "chunk_id": "medlineplus-003711#002",
+   "text": "How to Prepare for the Test: Your health care provider may tell you to temporarily stop taking certain medicines that may affect test results. Be sure to tell your provider about all the medicines you take. These include:\nBirth control pills\nAntibiotics such as ampicillin or tetracycline\nCorticosteroids\nDHEA (a supplement)\nEstrogen\nMedicine to manage mental disorders (such as phenothiazine)\nTestosterone\nDo not stop taking any medicine before talking to your provider.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "estradiol",
+    "oestradiol",
+    "estrogen",
+    "oestrogen",
+    "fertility"
+   ],
+   "entities": [
+    "Estradiol blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 72
+  },
+  {
+   "chunk_id": "medlineplus-003711#003",
+   "text": "How the Test will Feel: When the needle is inserted to draw blood, some people feel moderate pain. Others feel only a prick or stinging. Afterward, there may be some throbbing or a slight bruise. This soon goes away.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "estradiol",
+    "oestradiol",
+    "estrogen",
+    "oestrogen",
+    "fertility"
+   ],
+   "entities": [
+    "Estradiol blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 39
+  },
+  {
+   "chunk_id": "medlineplus-003711#004",
+   "text": "Why the Test is Performed: In women, most estradiol is released from the ovaries and adrenal glands. It is also released by the placenta during pregnancy. Estradiol is also produced in other body tissues, such as skin, fat, and cells of the bone, brain, and liver. Estradiol plays a role in:\nGrowth of the womb (uterus), fallopian tubes, and vagina\nBreast development\nChanges of the outer genitals\nDistribution of body fat\nMenopause\nIn men, a small amount of estradiol is mainly released by the testes. Estradiol helps prevent sperm from dying too early.\nThis test may be ordered to check:\nHow well your ovaries, placenta, or adrenal glands work\nIf you have signs of an ovarian tumor\nIf male or female body characteristics are not developing normally\nIf your periods have stopped (levels of estradiol vary, depending on the time of month)\nThe test may also be ordered to check if:\nHormone therapy is working for women in menopause\nA woman is responding to fertility treatment\nThe test may also be used to monitor people with\nhypopituitarism\nand women on certain fertility treatments.",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "estradiol",
+    "oestradiol",
+    "estrogen",
+    "oestrogen",
+    "fertility",
+    "pregnancy",
+    "liver",
+    "cancer",
+    "renal"
+   ],
+   "entities": [
+    "Estradiol blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 183
+  },
+  {
+   "chunk_id": "medlineplus-003711#005",
+   "text": "Normal Results: The results may vary, depending on the person's sex and age.\nMale: 10 to 50 pg/mL (36.7 to 183.6 pmol/L)\nFemale (premenopausal): 30 to 400 pg/mL (110 to 1468.4 pmol/L)\nFemale (postmenopausal): 0 to 30 pg/mL (0 to 110 pmol/L)\nNormal value ranges may vary slightly among different labs. Some labs use different measurements or test different samples. Talk to your provider about the meaning of your specific test result.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "estradiol",
+    "oestradiol",
+    "estrogen",
+    "oestrogen",
+    "fertility"
+   ],
+   "entities": [
+    "Estradiol blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 72
+  },
+  {
+   "chunk_id": "medlineplus-003711#006",
+   "text": "What Abnormal Results Mean: Disorders that are associated with abnormal estradiol results include:\nEarly puberty (\nprecocious puberty\n) in girls\nGrowth of abnormally large breasts in men (\ngynecomastia\n)\nLack of periods in women (\namenorrhea\n)\nReduced function of the ovaries (\novarian hypofunction\n)\nProblem with genes, such as\nKlinefelter syndrome\nor\nTurner syndrome\nRapid weight loss or low body fat",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "estradiol",
+    "oestradiol",
+    "estrogen",
+    "oestrogen",
+    "fertility"
+   ],
+   "entities": [
+    "Estradiol blood test"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 65
+  }
+ ]
+}

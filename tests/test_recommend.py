@@ -462,8 +462,9 @@ def test_coverage_tells_interpreted_from_no_rule_from_no_match(conn):
          "ref_low": 100, "ref_high": None},                    # rule exists, no match
         {"analyte": "Creat Corr. Iodine", "value": 155, "unit": "µg/L",
          "ref_low": 100, "ref_high": None},
-        {"analyte": "Oestradiol", "value": 400, "unit": "pmol/L",
-         "ref_low": None, "ref_high": 165},                    # no rule at all
+        # a specimen-quality index, never a finding a rule should interpret: stays rule-less
+        {"analyte": "Haemolysis Index", "value": 60, "unit": "", "flag": "H",
+         "ref_low": None, "ref_high": 40},                     # no rule at all
         {"analyte": "LDL", "value": 3.0, "unit": "mmol/L",
          "ref_low": None, "ref_high": 4.1},                    # in range
     ]
@@ -475,10 +476,10 @@ def test_coverage_tells_interpreted_from_no_rule_from_no_match(conn):
     assert "copper_low" in by_name["Copper-serum"]["patterns"]
     assert by_name["Urine iodine"]["status"] == "no_match"
     assert by_name["Urine iodine"]["has_rule"] is True
-    assert by_name["Oestradiol"]["status"] == "no_rule"
-    assert by_name["Oestradiol"]["has_rule"] is False
+    assert by_name["Haemolysis Index"]["status"] == "no_rule"
+    assert by_name["Haemolysis Index"]["has_rule"] is False
     assert "LDL" not in by_name                     # in range, not covered here
-    assert cov["uncovered_analytes"] == ["Oestradiol"]
+    assert cov["uncovered_analytes"] == ["Haemolysis Index"]
 
 
 def test_every_note_carries_the_curated_sentence_and_its_chunk(conn):
@@ -616,4 +617,33 @@ def test_electrolyte_and_haematology_analytes_get_cited_referrals(conn):
         assert option.dose_text is None
         assert option.evidence, f"{pattern_id} option cites nothing"
     # Every abnormal result is now interpreted, so the coverage panel stops reporting a gap.
+    assert a.coverage["no_rule"] == 0
+
+
+def test_hormone_panel_gets_cited_referrals_not_supplements(conn):
+    """The hormone panel is interpreted only where the source explains it.
+
+    Reference intervals for these analytes are sex-, age- and cycle-specific, so every rule
+    reads the interval the report printed; the citation carries what the abnormality means.
+    """
+    rows = [
+        {"analyte": "FSH", "value": 30.0, "unit": "IU/L", "ref_low": None, "ref_high": 10.0},
+        {"analyte": "Cortisol am", "value": 900, "unit": "nmol/L", "ref_low": 100, "ref_high": 535},
+        {"analyte": "S-Insulin", "value": 28.0, "unit": "mU/L", "ref_low": 3.0, "ref_high": 15.0},
+        {"analyte": "SHBG", "value": 8.0, "unit": "nmol/L", "ref_low": 10.0, "ref_high": 70.0},
+        {"analyte": "Eosinophils", "value": 0.9, "unit": "10^9/L", "ref_low": 0.0, "ref_high": 0.6},
+    ]
+    a = recommend(rows, intake={"age": 45, "sex": "male"}, conn=conn)
+    fired = {p.id for p in a.patterns}
+    assert {"gonadal_hormone_abnormality", "adrenal_hormone_abnormality", "insulin_elevated",
+            "shbg_out_of_range", "eosinophilia"} <= fired
+    by_pattern = {o.pattern: o for o in a.options}
+    for pattern_id in fired:
+        option = by_pattern.get(pattern_id)
+        assert option and option.dose_text is None and option.kind == "referral"
+        assert option.evidence
+    # The insulin citation is the /lab-tests/ page, a different URL scheme from the encyclopedia.
+    insulin = by_pattern["insulin_elevated"]
+    cited = " ".join(str(getattr(e, "chunk_id", e)) for e in insulin.evidence)
+    assert "lab-insulin-in-blood-test" in cited
     assert a.coverage["no_rule"] == 0

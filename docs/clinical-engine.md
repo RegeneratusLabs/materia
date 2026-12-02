@@ -213,7 +213,7 @@ that contains no dose at all.
   keeps referral/lifestyle steps, and raises a critical banner in the Plan and chat.
 - Tests: 164 passing; citation integrity, dose support, note support, pattern matching, veto
   behaviour, chat citation rejection, review API.
-- 39 patterns / 46 options (10 supplement-herb, 6 lifestyle, 30 referral).
+- 44 patterns / 51 options (10 supplement-herb, 6 lifestyle, 35 referral).
 
 - Chat contract set: 29 questions, deterministic 29/29, MiniCPM5-2B Q8 29/29 (27 model answers, 2 rejected) and Q4 29/29 (23 model answers, 1 deterministic answer, 5 rejected). CPU only;
   a larger CPU model is optional.

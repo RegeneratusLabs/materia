@@ -1083,3 +1083,105 @@ recommendations:
       notes:
         - text: "A higher-than-normal level may indicate: Blood flow deficiency (ischemia) Heart attack Hemolytic anemia Infectious mononucleosis Leukemia or lymphoma Liver disease (for example, hepatitis )"
           chunk: medlineplus-003471#006
+
+  # ---- added 2026-12-02: hormone and metabolic-axis referral options ------------------------
+  # Dose-less, because none of these is a supplement decision: an abnormal gonadotrophin,
+  # cortisol, SHBG, insulin or eosinophil count is a reason to establish the cause first.
+
+  - id: gonadal-hormone-review
+    pattern: gonadal_hormone_abnormality
+    intervention: Gonadal hormone review
+    kind: referral
+    goal: Establish whether an abnormal sex hormone comes from the gland or from the signal above it.
+    grade: B
+    rank_hint: 1.10
+    evidence: [medlineplus-003710#006, medlineplus-003708#006, medlineplus-003711#006]
+    monitoring:
+      text: "Repeat the gonadotrophins and the sex hormone on a morning sample, with the cycle day recorded where relevant."
+      chunk: medlineplus-003710#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "High FSH levels in women may be present: During or after menopause, including premature menopause When receiving hormone therapy"
+          chunk: medlineplus-003710#006
+        - text: "Low FSH levels in men may mean parts of the brain (the pituitary gland or hypothalamus) do not produce normal amounts of some"
+          chunk: medlineplus-003710#006
+
+  - id: adrenal-hormone-review
+    pattern: adrenal_hormone_abnormality
+    intervention: Adrenal hormone review
+    kind: referral
+    goal: Read cortisol and DHEAS against collection time, medicines and the clinical picture.
+    grade: B
+    rank_hint: 1.10
+    evidence: [medlineplus-003693#007, medlineplus-003717#006]
+    monitoring:
+      text: "Repeat at a known collection time and review glucocorticoid medicines, including topical and inhaled forms."
+      chunk: medlineplus-003693#007
+    safety:
+      veto_contexts: []
+      flag_contexts: [pregnancy]
+      notes:
+        - text: "A higher than normal level may indicate: Cushing syndrome"
+          chunk: medlineplus-003693#007
+        - text: "A decrease in DHEA sulfate may be due to: Adrenal gland disorders that produce lower than normal amounts of adrenal hormones, including adrenal insufficiency and Addison disease"
+          chunk: medlineplus-003717#006
+
+  - id: insulin-resistance-review
+    pattern: insulin_elevated
+    intervention: Insulin resistance review
+    kind: referral
+    goal: Decide whether a raised insulin reflects resistance, exogenous insulin or a hypoglycaemia workup.
+    grade: B
+    rank_hint: 1.15
+    evidence: [medlineplus-lab-insulin-in-blood-test#009, medlineplus-lab-insulin-in-blood-test#010]
+    monitoring:
+      text: "Repeat fasting insulin with fasting glucose, HbA1c and a weight and activity review."
+      chunk: medlineplus-lab-insulin-in-blood-test#009
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "If your insulin level is high and your blood glucose is normal or a little above normal for you, your body may be making extra insulin because your cells aren't responding to it normally. This can happen with insulin resistance."
+          chunk: medlineplus-lab-insulin-in-blood-test#009
+        - text: "If your insulin level is high or normal and your blood glucose is low for you, it may mean that you have hypoglycemia from too much insulin."
+          chunk: medlineplus-lab-insulin-in-blood-test#009
+
+  - id: shbg-review
+    pattern: shbg_out_of_range
+    intervention: SHBG and androgen review
+    kind: referral
+    goal: Use SHBG to interpret the free fraction of testosterone rather than as a finding on its own.
+    grade: C
+    rank_hint: 1.05
+    evidence: [medlineplus-lab-shbg-blood-test#008]
+    monitoring:
+      text: "Repeat SHBG with total testosterone, and review thyroid status, weight and steroid use."
+      chunk: medlineplus-lab-shbg-blood-test#008
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "If your SHBG levels are too low, it means that more of your total testosterone is likely free and available for your body to use."
+          chunk: medlineplus-lab-shbg-blood-test#008
+
+  - id: eosinophilia-review
+    pattern: eosinophilia
+    intervention: Eosinophil count review
+    kind: referral
+    goal: Find what is raising the eosinophil count before attributing it to allergy alone.
+    grade: B
+    rank_hint: 1.10
+    evidence: [medlineplus-003649#006]
+    monitoring:
+      text: "Repeat the full blood count and review travel, medicines, rashes, asthma and allergy history."
+      chunk: medlineplus-003649#006
+    safety:
+      veto_contexts: []
+      flag_contexts: []
+      notes:
+        - text: "A high number of eosinophils (eosinophilia) is often linked to a variety of disorders."
+          chunk: medlineplus-003649#006
+        - text: "A high eosinophil count may be due to: Adrenal gland deficiency Allergic disease, including hay fever Asthma Autoimmune diseases Eczema Fungal infections"
+          chunk: medlineplus-003649#006

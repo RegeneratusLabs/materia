@@ -287,6 +287,9 @@ def test_every_name_the_real_report_prints_canonicalises():
         "Neutrophils": "neutrophils", "Lymphocytes": "lymphocytes",
         "Monocytes": "monocytes", "Eosinophils": "eosinophils", "Basophils": "basophils",
         "Lipase": "lipase", "LDH": "ldh",
+        "FSH": "fsh", "LH": "lh", "Oestradiol": "oestradiol", "Progesterone": "progesterone",
+        "S-Insulin": "insulin", "DHEAS": "dheas", "Testosterone": "testosterone", "SHBG": "shbg",
+        "Calculated Free Testosterone": "free_testosterone", "Cortisol am": "cortisol",
     }
     unresolved = {name: expected for name, expected in printed.items()
                   if canonicalize(name) is None or canonicalize(name).id != expected}

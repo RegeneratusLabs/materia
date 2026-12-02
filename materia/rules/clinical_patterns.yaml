@@ -954,3 +954,115 @@ patterns:
     confirm:
       - "Use LDH as supporting evidence only: read it with the full blood count and liver enzymes."
     citations: [medlineplus-003471#005, medlineplus-003471#006]
+
+  # ---- added 2026-12-02: the hormone panel -------------------------------------------------
+  # Reference intervals for these analytes are sex-, age- and cycle-specific, so the catalogue
+  # carries no fallback interval for them and every rule reads the interval the lab printed.
+  # Cytokines are not interpreted: progesterone cannot be read without the cycle day, and the
+  # fixed-T3/T4 axis is already covered by the thyroid patterns.
+
+  - id: gonadal_hormone_abnormality
+    label: Gonadal hormone outside the reference range
+    category: hormone
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: fsh
+          ref: low
+        - analyte: fsh
+          ref: high
+        - analyte: lh
+          ref: low
+        - analyte: lh
+          ref: high
+        - analyte: oestradiol
+          ref: low
+        - analyte: oestradiol
+          ref: high
+        - analyte: testosterone
+          ref: low
+        - analyte: testosterone
+          ref: high
+        - analyte: free_testosterone
+          ref: low
+        - analyte: free_testosterone
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Repeat on a morning sample where the analyte allows it, and read the gonadotrophins together with the sex hormone."
+      - "The pair says whether the signal comes from the gland or from above it; a single value does not."
+    citations: [medlineplus-003710#006, medlineplus-003708#006, medlineplus-003711#006, medlineplus-003707#001]
+
+  - id: adrenal_hormone_abnormality
+    label: Adrenal hormone outside the reference range
+    category: hormone
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: cortisol
+          ref: low
+        - analyte: cortisol
+          ref: high
+        - analyte: dheas
+          ref: low
+        - analyte: dheas
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Cortisol is read against the time of the draw; repeat it at a known collection time before drawing a conclusion."
+      - "Review glucocorticoid medicines, including skin creams, eye drops and inhalers, before interpreting a low value."
+    citations: [medlineplus-003693#007, medlineplus-003717#006]
+
+  - id: insulin_elevated
+    label: Raised insulin
+    category: metabolic
+    severity: moderate
+    base_confidence: 0.55
+    when:
+      any:
+        - analyte: insulin
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Repeat fasting insulin with fasting glucose and HbA1c; a single value is not a diagnosis."
+      - "Ask about exogenous insulin, C-peptide testing and hypoglycaemia before calling a high value resistance."
+    citations: [medlineplus-lab-insulin-in-blood-test#009, medlineplus-lab-insulin-in-blood-test#010]
+
+  - id: shbg_out_of_range
+    label: SHBG outside the reference range
+    category: hormone
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: shbg
+          ref: low
+        - analyte: shbg
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Read SHBG with total testosterone and, where printed, free testosterone; an SHBG value alone cannot diagnose the reason for an abnormal testosterone."
+      - "Repeat with the same assay and, where relevant, note thyroid status and body weight."
+    citations: [medlineplus-lab-shbg-blood-test#008]
+
+  - id: eosinophilia
+    label: Raised eosinophil count
+    category: haematology
+    severity: moderate
+    base_confidence: 0.50
+    when:
+      any:
+        - analyte: eosinophils
+          ref: high
+    supporting: []
+    against: []
+    confirm:
+      - "Repeat the full blood count and review recent travel, medicines, rashes and allergy history."
+      - "A raised eosinophil count is called eosinophilia; the cause is what matters, not the number."
+    citations: [medlineplus-003649#005, medlineplus-003649#006]

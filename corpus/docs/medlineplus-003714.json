@@ -1,0 +1,135 @@
+{
+ "doc_id": "medlineplus-003714",
+ "source": "MedlinePlus (NLM)",
+ "tier": "compendium",
+ "title": "Serum progesterone",
+ "title_extra": null,
+ "date": "2025-05-22",
+ "revised": "2025-05-22",
+ "retrieved_at": "2026-12-02",
+ "next_review_due": "2027-06-02",
+ "url": "https://medlineplus.gov/ency/article/003714.htm",
+ "identifier": {
+  "type": "web",
+  "value": "https://medlineplus.gov/ency/article/003714.htm"
+ },
+ "jurisdiction": "us",
+ "language": "en",
+ "licence": {
+  "name": "US federal work — public domain (NLM MedlinePlus)",
+  "redistributable": true,
+  "evidence_url": "https://medlineplus.gov/copyright.html",
+  "note": "Most MedlinePlus health topic and encyclopedia content is free of copyright restrictions."
+ },
+ "checksum": "sha256:3be0c2fcf9112b4cdd916d52aa7ff2bb2c1c6074a18e5183272bd91676a8c510",
+ "entities": [
+  "Serum progesterone"
+ ],
+ "chunks": [
+  {
+   "chunk_id": "medlineplus-003714#001",
+   "text": "How the Test is Performed: A blood sample is needed. Most of the time, blood is\ndrawn from a vein\nlocated on the inside of the elbow or the back of the hand.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "progesterone",
+    "fertility",
+    "pregnancy"
+   ],
+   "entities": [
+    "Serum progesterone"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 33
+  },
+  {
+   "chunk_id": "medlineplus-003714#002",
+   "text": "How to Prepare for the Test: Many medicines can interfere with blood test results.\nYour health care provider will tell you if you need to stop taking any medicines before you have this test.\nDo not stop or change your medicines without talking to your provider first.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "progesterone",
+    "fertility",
+    "pregnancy"
+   ],
+   "entities": [
+    "Serum progesterone"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 47
+  },
+  {
+   "chunk_id": "medlineplus-003714#003",
+   "text": "How the Test will Feel: You may feel slight pain or a sting when the needle is inserted. You may also feel some throbbing at the site after the blood is drawn.",
+   "section": "methodology",
+   "assertion_type": "other",
+   "topics": [
+    "progesterone",
+    "fertility",
+    "pregnancy"
+   ],
+   "entities": [
+    "Serum progesterone"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 32
+  },
+  {
+   "chunk_id": "medlineplus-003714#004",
+   "text": "Why the Test is Performed: This test is done to:\nDetermine if a woman is currently ovulating or has recently ovulated\nEvaluate a woman with repeated miscarriages (other tests are used more commonly)\nDetermine the risk for miscarriage or ectopic pregnancy early in pregnancy, (now largely superseded by other diagnostic tests)",
+   "section": "evidence",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "progesterone",
+    "fertility",
+    "pregnancy"
+   ],
+   "entities": [
+    "Serum progesterone"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 51
+  },
+  {
+   "chunk_id": "medlineplus-003714#005",
+   "text": "Normal Results: Progesterone levels vary, depending on the timing when the test is done. The blood progesterone level starts to rise midway through the menstrual cycle. It continues to rise for about 6 to 10 days, and then falls if the egg is not fertilized.\nLevels continue to rise in early pregnancy.\nThe following are normal ranges based upon certain phases of the menstrual cycle and pregnancy:\nFemale (pre-ovulation): less than 1 nanogram per milliliter (ng/mL) or 3.18 nanomoles per liter (nmol/L)\nFemale (mid-cycle): 5 to 20 ng/mL or 15.90 to 63.60 nmol/L\nMale: less than 1 ng/mL or 3.18 nmol/L\nPostmenopausal: less than 1 ng/mL or 3.18 nmol/L\nPregnancy 1st trimester: 11.2 to 90.0 ng/mL or 35.62 to 286.20 nmol/L\nPregnancy 2nd trimester: 25.6 to 89.4 ng/mL or 81.41 to 284.29 nmol/L\nPregnancy 3rd trimester: 48 to 150 to 300 or more ng/mL or 152.64 to 477 to 954 or more nmol/L\nNormal value ranges may vary slightly among different labs. Talk to your provider about the meaning of your specific test results.\nThe examples above show the common measurements for results for these tests. Some labs use different testing methods, and thus the measurements may vary some.",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "progesterone",
+    "fertility",
+    "pregnancy"
+   ],
+   "entities": [
+    "Serum progesterone"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 199
+  },
+  {
+   "chunk_id": "medlineplus-003714#006",
+   "text": "What Abnormal Results Mean: Higher-than-normal levels may be due to:\nPregnancy\nOvulation\nAdrenal cancer (rare)\nOvarian cancer\n(rare)\nCongenital adrenal hyperplasia\n(rare)\nLower-than-normal levels may be due to:\nAmenorrhea (no periods as result of anovulation [ovulation does not occur])\nEctopic pregnancy\nIrregular periods\nFetal death\nMiscarriage\nThyroid disorders\nElevated prolactin levels",
+   "section": "reference_interval",
+   "assertion_type": "diagnostic",
+   "topics": [
+    "progesterone",
+    "fertility",
+    "pregnancy",
+    "thyroid",
+    "cancer",
+    "renal"
+   ],
+   "entities": [
+    "Serum progesterone"
+   ],
+   "analytes": [],
+   "page": null,
+   "words": 51
+  }
+ ]
+}

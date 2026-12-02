@@ -27,6 +27,28 @@ Vocabulary push: a result the catalogue cannot name is a result the engine canno
   herb option (asserted separately). 73/73 contract checks.
 - 193 tests.
 
+**Hormone and metabolic axis (same day, second batch).** The panel a real report also prints —
+FSH, LH, oestradiol, progesterone, testosterone, SHBG, DHEAS, cortisol, insulin, calculated free
+testosterone — could be named by nothing and interpreted by nothing.
+
+- **Catalogue +10 analytes (81 total)** with the real unit conversions (pg/mL to pmol/L for
+  oestradiol, ng/dL to nmol/L for testosterone, µg/dL to nmol/L for cortisol, µg/dL to µmol/L for
+  DHEAS). Deliberately no fallback `ref:` for the sex-, age- or cycle-specific ones: the report's
+  own interval carries that context, and a single population range would be wrong for half of
+  anybody.
+- **Corpus +10 documents (423 documents / 5,343 chunks).** Eight encyclopedia articles (FSH, LH,
+  estradiol, progesterone, testosterone, DHEAS, cortisol, absolute eosinophils) and — a new URL
+  scheme in the adapter — two `/lab-tests/` health-topic pages for SHBG and fasting insulin, which
+  have no encyclopedia article at all but do carry a citable "What do the results mean?" section.
+- **5 new cited patterns / 5 referral options (44 patterns / 51 options):** gonadal hormone
+  outside range, adrenal hormone outside range, raised insulin, SHBG outside range, raised
+  eosinophils. All triggered by the printed interval; the eosinophil count is the one differential
+  with a published absolute range (`< 500 cells/mcL`), so it is the one that gets a fallback.
+- **Deliberately not interpreted:** progesterone (cannot be read without the cycle day) and
+  absolute neutrophil/lymphocyte counts (MedlinePlus publishes percentages and no absolute
+  interval; the two concepts are not interchangeable, so the gap is left visible).
+- 194 tests.
+
 ## Unreleased — 2026-12-01
 
 Follow-up to the 2026-11-28 round, closing the two gaps it named as unfinished.

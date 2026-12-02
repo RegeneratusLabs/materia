@@ -15,7 +15,7 @@
 > patterns (low copper, thyroid autoimmunity, non-HDL/total cholesterol), plus a coverage panel
 > that separates *interpreted* / *rule checked, no match* / *no rule exists*, age+sex read from
 > the header, one-click confirm for clean values, and analyte-aware chat. Corpus 404 docs /
-> 5,275 chunks; 39 patterns / 46 options; 193 tests; 73/73 contract checks. See CHANGELOG
+> 5,343 chunks; 44 patterns / 51 options; 194 tests; 73/73 contract checks. See CHANGELOG
 > "Unreleased — 2026-11-28" for the defect list.
 >
 > **2026-11-06 — 1.0.0 local product.** 24 patterns / 31 options; 73/73 contract checks;
