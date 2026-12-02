@@ -578,7 +578,10 @@ def _explain_leaf(criterion: dict, index: dict, names: dict[str, str], negated: 
     analyte_id = criterion.get("analyte")
     name = names.get(analyte_id) or str(analyte_id or "criterion").replace("_", " ")
     finding = index.get(analyte_id) if analyte_id else None
-    ok, _reason = _match_criterion({"not": criterion} if negated else criterion, index)
+    # The sentence describes the comparison itself, so under `not` it is the inner test
+    # that decides the wording while `ok` stays the rule's answer.
+    inner_ok, _reason = _match_criterion(criterion, index)
+    ok = (not inner_ok) if negated else inner_ok
     return {
         "analyte": analyte_id,
         "name": name,
@@ -587,32 +590,37 @@ def _explain_leaf(criterion: dict, index: dict, names: dict[str, str], negated: 
         "missing": bool(analyte_id) and finding is None,
         "value": None if finding is None else finding.value,
         "unit": None if finding is None else finding.unit,
-        "sentence": _criterion_sentence(criterion, finding, name),
+        "sentence": _criterion_sentence(criterion, finding, name, bool(inner_ok)),
     }
 
 
-def _criterion_sentence(criterion: dict, finding: "Finding | None", name: str) -> str:
-    """What the criterion asked for, and what the report actually printed."""
+def _criterion_sentence(criterion: dict, finding: "Finding | None", name: str, ok: bool) -> str:
+    """What the criterion asked for, and what the report actually printed.
+
+    Phrased for the outcome, not only for a miss: the coverage payload is readable by
+    anything, and a criterion that matched must not arrive as "is not below".
+    """
+    if criterion.get("present") is False:
+        return f"{name} is {'present' if finding is not None else 'not on this report'}"
     if finding is None:
         return f"{name} is not on this report"
     if finding.value is None:
         return f"{name} has no numeric value"
     value = f"{finding.value:g} {finding.unit}".strip()
+    verb = "is" if ok else "is not"
     if "ref" in criterion:
         ref = criterion["ref"]
         if ref == "low":
             if finding.ref_low is None:
                 return f"{name} has no low limit to compare with"
-            return f"{name} {value} is not below {finding.ref_low:g} {finding.unit}".strip()
+            return f"{name} {value} {verb} below {finding.ref_low:g} {finding.unit}".strip()
         if ref == "high":
             if finding.ref_high is None:
                 return f"{name} has no high limit to compare with"
-            return f"{name} {value} is not above {finding.ref_high:g} {finding.unit}".strip()
-        return f"{name} {value} is not inside the lab interval"
+            return f"{name} {value} {verb} above {finding.ref_high:g} {finding.unit}".strip()
+        return f"{name} {value} {verb} inside the lab interval"
     if "op" in criterion:
-        return f"{name} {value} is not {criterion.get('op')} {criterion.get('value')}"
-    if criterion.get("present") is False:
-        return f"{name} is present"
+        return f"{name} {value} {verb} {criterion.get('op')} {criterion.get('value')}"
     return f"{name} is on this report"
 
 

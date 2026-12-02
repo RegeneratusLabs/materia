@@ -18,7 +18,10 @@ Follow-up to the 2026-11-28 round, closing the two gaps it named as unfinished.
   uncorrected 399 µg/L is deliberately not used when a corrected 155 µg/L is printed. The
   sentences come from the same matcher that made the decision, and only the branch the
   report came closest to satisfying is shown.
-- 189 tests, 73/73 contract checks.
+- **Coverage sentences are true for matches too.** A criterion that matched no longer
+  carries failure phrasing ("is not below") in the assessment payload, and a `present:
+  false` criterion is described by presence rather than by a number.
+- 191 tests, 73/73 contract checks.
 
 ## Unreleased — 2026-11-28
 

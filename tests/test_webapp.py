@@ -459,6 +459,9 @@ def test_page_endpoint_serves_the_requested_page_and_ignores_one_outside_the_rep
     assert status == 200
     assert body != second                          # page 2 really is a different image
 
-    # A page that does not exist falls back to the report's own page rather than failing.
-    status, body, kind = get(f"{live_server}/api/lab/session/{sid}/page?page=99")
-    assert status == 200 and body.startswith(b"\x89PNG")
+    # A page that does not exist falls back to the report's own page rather than failing,
+    # and the fallback really is that page rather than whatever was cached first.
+    status, fallback, kind = get(f"{live_server}/api/lab/session/{sid}/page?page=99")
+    assert status == 200 and fallback.startswith(b"\x89PNG")
+    status, first, kind = get(f"{live_server}/api/lab/session/{sid}/page?page=1")
+    assert fallback == first

@@ -641,8 +641,10 @@ class Handler(BaseHTTPRequestHandler):
                         number = int(wanted) if wanted else doc.get("page_number", 1)
                     except (TypeError, ValueError):
                         number = doc.get("page_number", 1)
-                    # A page outside the report is a bad request, not a reason to show a
-                    # different page while the caption claims otherwise.
+                    # A page outside the report falls back to the report's own page instead
+                    # of erroring: the UI clamps and disables at the bounds, so this is only
+                    # reachable by hand, and a stale link is better served the first page
+                    # than a broken image.
                     total = doc.get("page_count") or 0
                     if total and not 1 <= number <= total:
                         number = doc.get("page_number") or 1

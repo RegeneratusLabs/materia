@@ -4,6 +4,7 @@ from __future__ import annotations
 from materia.clinical import (
     canonicalize,
     convert,
+    explain_rule,
     findings_from_rows,
     match_criterion,
     parse_intake,
@@ -240,3 +241,32 @@ def test_present_false_means_absent_not_present():
     assert ok
     ok, _ = match_criterion({"analyte": "sodium", "present": False}, findings)
     assert not ok
+
+
+def test_a_matched_criterion_is_not_described_as_a_miss():
+    """The coverage payload can be read by anything, so its sentences must be true.
+
+    A rule that matched carries `ok: True`; its sentence must not arrive phrased as the
+    unmet case ("is not below") just because the coverage panel only renders misses.
+    """
+    intake = parse_intake(data={"age": 35, "sex": "male"})
+    rows = [{"analyte": "Sodium", "value": 132, "unit": "mmol/L", "ref_low": 135, "ref_high": 145}]
+    findings = findings_from_rows(rows, intake)
+
+    matched = explain_rule({"when": {"any": [{"analyte": "sodium", "ref": "low"}]}}, findings)[0]
+    assert matched["ok"] is True
+    assert "is below" in matched["sentence"] and "is not below" not in matched["sentence"]
+
+    missed = explain_rule({"when": {"any": [{"analyte": "sodium", "ref": "high"}]}}, findings)[0]
+    assert missed["ok"] is False
+    assert "is not above" in missed["sentence"]
+
+
+def test_a_present_analyte_is_described_by_presence_not_by_a_range():
+    """`present: false` is decided on presence, so its sentence must say presence."""
+    intake = parse_intake(data={"age": 35, "sex": "male"})
+    rows = [{"analyte": "Sodium", "value": 140, "unit": "mmol/L", "ref_low": 135, "ref_high": 145}]
+    findings = findings_from_rows(rows, intake)
+    entry = explain_rule({"when": {"all": [{"analyte": "sodium", "present": False}]}}, findings)[0]
+    assert entry["ok"] is False
+    assert entry["sentence"] == "sodium is present"
