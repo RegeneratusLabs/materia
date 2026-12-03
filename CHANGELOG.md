@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — 2026-12-02
+## 1.1.0 — 2026-12-03
+
+Everything below shipped between 1.0.0 and this release. The practitioner-facing summary is
+`docs/release-notes-1.1.0.md`; this file is the detailed record, kept in the order the work
+landed.
+
+### 2026-12-02 — vocabulary: name every analyte, cite every abnormality
 
 Vocabulary push: a result the catalogue cannot name is a result the engine cannot interpret.
 
@@ -36,7 +42,7 @@ testosterone — could be named by nothing and interpreted by nothing.
   DHEAS). Deliberately no fallback `ref:` for the sex-, age- or cycle-specific ones: the report's
   own interval carries that context, and a single population range would be wrong for half of
   anybody.
-- **Corpus +10 documents (423 documents / 5,343 chunks).** Eight encyclopedia articles (FSH, LH,
+- **Corpus +10 documents (423 documents / 5,342 chunks).** Eight encyclopedia articles (FSH, LH,
   estradiol, progesterone, testosterone, DHEAS, cortisol, absolute eosinophils) and — a new URL
   scheme in the adapter — two `/lab-tests/` health-topic pages for SHBG and fasting insulin, which
   have no encyclopedia article at all but do carry a citable "What do the results mean?" section.
@@ -49,7 +55,7 @@ testosterone — could be named by nothing and interpreted by nothing.
   interval; the two concepts are not interchangeable, so the gap is left visible).
 - 196 tests.
 
-## Unreleased — 2026-12-01
+### 2026-12-01 — every report page, and coverage that explains itself
 
 Follow-up to the 2026-11-28 round, closing the two gaps it named as unfinished.
 
@@ -72,7 +78,7 @@ Follow-up to the 2026-11-28 round, closing the two gaps it named as unfinished.
   false` criterion is described by presence rather than by a number.
 - 191 tests, 73/73 contract checks.
 
-## Unreleased — 2026-11-28
+### 2026-11-28 — the real-report fixes
 
 Driven by a real 16-page NPAAC/Sonic Dx report (67 results) run through the web UI.
 

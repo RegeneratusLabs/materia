@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "materia"
-version = "1.0.0"
+version = "1.1.0"
 description = "Cited clinical decision-support and recommendation engine for naturopathic and integrative practitioners"
 requires-python = ">=3.12"
 dependencies = [

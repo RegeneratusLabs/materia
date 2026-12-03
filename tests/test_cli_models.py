@@ -22,7 +22,10 @@ def test_cli_version():
         [sys.executable, "-m", "materia.cli", "--version"],
         cwd=root, capture_output=True, text=True, check=True,
     )
-    assert result.stdout.strip().startswith("materia 1.0.0")
+    from materia import __version__
+
+    # Compare with the package's own version so a release bump does not break the test.
+    assert result.stdout.strip() == f"materia {__version__}"
 
 
 def test_doctor_reports_a_healthy_install(capsys):
