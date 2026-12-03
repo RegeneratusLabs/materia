@@ -148,8 +148,8 @@ committed. Nothing in the release depends on the specific patient data.
 
 ## What this release does not claim
 
-- **No clinical accuracy.** The vignette set is self-authored and synthetic; clinician labels
-  remain **0/50**. These are contract-level guarantees.
+- **No clinical accuracy.** The vignette set is self-authored and synthetic; **no clinician has
+  labelled a case yet**. These are contract-level guarantees.
 - **Not every analyte is covered.** 9 analytes on the test report have no rule and 3 printed names
   still do not canonicalise (haemolysis index, urine creatinine ratio, total-cholesterol/HDL ratio).
   The coverage panel reports both.
