@@ -22,9 +22,13 @@ def test_cli_version():
         [sys.executable, "-m", "materia.cli", "--version"],
         cwd=root, capture_output=True, text=True, check=True,
     )
+    import tomllib
     from materia import __version__
 
-    # Compare with the package's own version so a release bump does not break the test.
+    # The CLI prints materia.__version__; pin that to pyproject so the two cannot drift, and keep
+    # the CLI assertion so a regression to a hardcoded string still fails.
+    declared = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
+    assert __version__ == declared
     assert result.stdout.strip() == f"materia {__version__}"
 
 

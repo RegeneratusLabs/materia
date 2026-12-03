@@ -1,8 +1,8 @@
 {
- "generated": "2026-11-06",
- "documents": 401,
- "chunks": 5207,
- "redistributable": 401,
+ "generated": "2026-12-03",
+ "documents": 423,
+ "chunks": 5342,
+ "redistributable": 423,
  "review_due": 0,
  "entries": [
   {
@@ -5860,9 +5860,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-05-19",
-   "retrieved_at": "2026-10-31",
-   "next_review_due": "2027-04-30",
-   "checksum": "sha256:9e7418091b283921f7cb8aa4ef96812ae2140aef40b15b548ba51ad793f3a5c0",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:b08199808644928202f42540e84256915cb037c43a032b864511222bd453d16a",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -5883,15 +5883,38 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-07-09",
-   "retrieved_at": "2026-10-31",
-   "next_review_due": "2027-04-30",
-   "checksum": "sha256:dd932f03ddc63bb84b9d8dd168cd3a6bca91101f08952eff397274d38acfbb8b",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:a8f7e1f172838ee09e13d21be330ef31da256635bd72ae28c694b74edfb4d32e",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
     "evidence_url": "https://medlineplus.gov/copyright.html"
    },
    "chunks": 5
+  },
+  {
+   "doc_id": "medlineplus-000371",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Chronic thyroiditis (Hashimoto disease)",
+   "url": "https://medlineplus.gov/ency/article/000371.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/000371.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2026-01-25",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:8a3ad1f6f807a81648fbd80a3a2fa2b6523d1cc7bd564125356424df91f60b71",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 7
   },
   {
    "doc_id": "medlineplus-002405",
@@ -5906,15 +5929,61 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-01-21",
-   "retrieved_at": "2026-10-31",
-   "next_review_due": "2027-04-30",
-   "checksum": "sha256:eff85f65f4c727523358e9036a5b4082a3a859890e0b803d01053a1b440670fe",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:39974ba6a52932139145527e806eddb34add04192940b99b441a30ee528b9212",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
     "evidence_url": "https://medlineplus.gov/copyright.html"
    },
    "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-002419",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Copper in diet",
+   "url": "https://medlineplus.gov/ency/article/002419.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/002419.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-01-21",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:c137b0a9a0475f4ba354bd3de4561341d5dbff63abb5d80171de293343f23286",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 4
+  },
+  {
+   "doc_id": "medlineplus-002421",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Iodine in diet",
+   "url": "https://medlineplus.gov/ency/article/002421.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/002421.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-01-21",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:82d07b61cc278265320ed8d2d45aa8422ade5ecf5b148f4727aadc3a69bb3d5f",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 4
   },
   {
    "doc_id": "medlineplus-003356",
@@ -5929,9 +5998,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-01-28",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:a2d5116f188213323f3110f2022a02da8bc870778af986fde4ab324880e235ff",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:a956b1aa5b09a3f598f7e448a9a602945c59f4461591954afb7a9d36ba011f53",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -5952,9 +6021,124 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-01-01",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:e3c7a67e19faff88637d3df9e0844cd81ae210eacebad605c40f5c99addb0eef",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:5a63b7061fd05518fdc49aa94b577683c6ad4e08b7ac23f0802daf1c4e33feae",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003462",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Basic metabolic panel",
+   "url": "https://medlineplus.gov/ency/article/003462.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003462.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-05-19",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:d27cb51f62cd54e5c04316426337505b8bfe909440b9815cbebc27cfdcdd9232",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003465",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Lipase test",
+   "url": "https://medlineplus.gov/ency/article/003465.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003465.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-01-01",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:9604f1bc969b721740b3686dbac962ca5475a77de04f5d1ab247ebbec071878b",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003469",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "CO2 blood test",
+   "url": "https://medlineplus.gov/ency/article/003469.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003469.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-05-19",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:2ea273c4cd313603befa5c0bf847ff80803802fb3e6b6663381aab90286e2d8a",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003470",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "ALP - blood test",
+   "url": "https://medlineplus.gov/ency/article/003470.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003470.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-05-19",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:f3201f95f9363f039e0564e5d0d00c71088eb70fcb5dccbbcbe81b6b24de57ef",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003471",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Lactate dehydrogenase test",
+   "url": "https://medlineplus.gov/ency/article/003471.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003471.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2026-01-10",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:61d5cc1961c78d5f427578b117bfe435979dfdb3f035988c5c70b3b3032352ff",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -5975,9 +6159,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-01-01",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:eb2d6e9168f3534299aaddd277c45460e893f4ba641ea6f71461f889d2930f9b",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:9bd861ba3cce489ec4180b2bc8bef5ce5432be82c8b718b1e3fe833c99d0888e",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -5998,9 +6182,32 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-01-01",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:daae19c9f0445df41ca34c6cb5bab68aa49cf65f0fc1cda623852df6d8f0598f",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:dbb6717e723a0a1deb2b6afa8a454a8b175ed3c14344b1b4a78477a8c691b6cf",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003474",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "BUN - blood test",
+   "url": "https://medlineplus.gov/ency/article/003474.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003474.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-05-19",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:be9deff39f9a62dbe12b9b495a1064658a7e9c295dc98f518c2b9abf4d1025b2",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6021,9 +6228,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-07-13",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:9a42a9059d35826181ea6aa9190fc84f44ea20e5ad0540ba3921aa73cdbdb5c5",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:9e6ee110b06c6aa59a6c055b6a4f3b1ead7fbaf4ef2c6829ce244f45fc0f5a9d",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6044,9 +6251,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-04-01",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:88863de6862c48cb54d30d36ecb29bb68fea649f433c18a45414e35370db188a",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:0db1a107071cc2dd768b5be59e0cf9d1ab75e8facb07a11ab2073073d86d41a5",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6067,9 +6274,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-11-06",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:703c5b85a4133bfd7ae3e580d6fd3d7a7b178b1d039ec0c8971c7dfaae33f2f4",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:f364a69d0f1ba32ee8919316507b3552a0fd58a320a26e334ad7c1c5093bfb8b",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6090,9 +6297,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-02-13",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:1bd399cb76bf45a2eab9799678d064e81dd7022c3dc3c4fa1500186cf8e1bea8",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:c3eb284556f6000f66750f2e9a20af5a3d8c580425eeb675b599bd38835230c6",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6113,9 +6320,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-02-13",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:9926407ced675c52929c58e96bee439143b272ec4da8d6990097680115c8679d",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:63c70a4ec597c50668e6a4ea2e92c2d425f5f2a17406e6fabc6b1b7d78759794",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6136,15 +6343,38 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-11-06",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:19b51a3eaa05090d63226405a7605ca325c9400fa9fe594abbb95a6d00962041",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:9d6dc8e99e653ca79a4b63645a59578d2f7ff735c8f0eda54929b12a31292cb4",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
     "evidence_url": "https://medlineplus.gov/copyright.html"
    },
    "chunks": 7
+  },
+  {
+   "doc_id": "medlineplus-003483",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Total protein",
+   "url": "https://medlineplus.gov/ency/article/003483.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003483.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-05-19",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:b339aadbb8bd2c81cfcd0368d1bb636acbbd95068c1808d799d476c24e8f2507",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 5
   },
   {
    "doc_id": "medlineplus-003484",
@@ -6159,15 +6389,38 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-05-19",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:8d60761f4779127ff7e8578d1e19d05b0c9f7706d09a3c57f9c5343d7c3838ef",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:b9ce4f3047c75e035fd5f716d3f62ec687b588fb3719302d188acce8dae46086",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
     "evidence_url": "https://medlineplus.gov/copyright.html"
    },
    "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003485",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Chloride test - blood",
+   "url": "https://medlineplus.gov/ency/article/003485.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003485.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-05-19",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:1b464fd1f1be2f22a25ebf1b2404789ba5dec209e69634de5a26affbe1146db7",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 5
   },
   {
    "doc_id": "medlineplus-003487",
@@ -6182,9 +6435,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-02-13",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:eb1e464aad8d7d3f7dc57f029044e93810fbb4c803c9d61959b936e74c55621b",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:d9bae40d1b711b6d69fa90090f05cf0e3d35b785bad259e38aec149c9cf23d60",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6205,9 +6458,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-01-10",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:dba178a84f6af6725a175b22948baeae1a6eea17386186b174e390d2d26b144c",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:1af014ae37fd96f15c1f9b51c09c6aec2b152ba618d96b9f69277cb5c87d034b",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6228,9 +6481,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-01-10",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:a55ea3436e8ef848ade287cb13f55d8c121eeae1a41e441eb9b5d0bcd4dbdde3",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:23322e07c1dafcc2bbf0c556c5007cf106082d8b1080ecb14b24472b834279fc",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6251,9 +6504,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-01-10",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:662deb5df103f00f5284ed2f509d9c9295498fc36ba8bf46306d29f694325de0",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:b1916795a594fa0c0329f00dd084e9fbb25514e7b529bf5ad2944c5e272c4ad1",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6274,9 +6527,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2024-07-14",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:7889e126c1beb1ecc3e1bc66a10e983e35b9949b4cda035e5e35429bc6d3ef4e",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:3b38a4aa378cc27b119f72a5df0e51ec13b57e3f04d385a52aa1c2f8fa96be0d",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6297,9 +6550,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-01-25",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:d815bdc27094f5b265b446ea699329419aefc8573d4f58c9cacd0266db330069",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:18e64aac9121aef9f9ec9ed9ac7212ecf8a351b8299f88a34b7a5a7e5099f3ae",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6320,9 +6573,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-07-01",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:f5107d67110c38da88aa24d6371a62fa3458be1e86d75ddd9c2020af9e61c7f1",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:186aa991e98249d63ac03b256d9fa7a446be8ba86b187c7208ba418adf47bd20",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6343,9 +6596,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-05-18",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:c15743a0bfd027c12bc0266e8985245f76d67443705761d0bd829eeca1597da7",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:1d88efc1a41f5bc7e77bef463725a999e75f47ca6c9e8ecc06d36cc5ae18e861",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6366,9 +6619,55 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2024-10-14",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:639280c9ea2a318bafd2551c5330967515509b098a5e083ce78ffd594863d558",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:891694b00a44b697d2e63728b437114af5157783b77a14e029ff353a5bf8534b",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 7
+  },
+  {
+   "doc_id": "medlineplus-003649",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Eosinophil count - absolute",
+   "url": "https://medlineplus.gov/ency/article/003649.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003649.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-01-28",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:fd02f24c63a830b60294735dffe45c3ad4b381692d8706f3a3a945ca421ba852",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003657",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Blood differential test",
+   "url": "https://medlineplus.gov/ency/article/003657.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003657.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-02-03",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:6f466acd721a4fe1e4eb5c9b51db76ef39329e2723314b6fc2e646748d8343ad",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6389,9 +6688,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-01-25",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:4f196dc2488ce5ad6f35f845592ea2b582ae9639d1ef28807d750fff45ff07dd",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:bd67ee96ddf7f24fbf6a2c0791523cdc284580a317db09e675d259d1a6350492",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6412,9 +6711,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2025-02-03",
-   "retrieved_at": "2026-10-31",
-   "next_review_due": "2027-04-30",
-   "checksum": "sha256:d0d3f1c9cbee1a61f7e01924697aab9e15b4eee4658de95eb1d874a64f6577c0",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:bc492f3261f8073355b9563a093e8942f5b9e7fffa6f1a570b5aa1963e3a2289",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6435,15 +6734,38 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-01-25",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:f9bb4e42ad10ab884a613a4f17e801e8d4da4afd9bbebf8699b811f6f9dc9091",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:501db13eba6b3cd18c0c68b4ba075f0b811277d5f43b6e0e10b2c04174d2368d",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
     "evidence_url": "https://medlineplus.gov/copyright.html"
    },
    "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003693",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Cortisol blood test",
+   "url": "https://medlineplus.gov/ency/article/003693.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003693.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-04-24",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:f97c64e09b94f38d7d310de0d3440e12b83ed30c55b36dd5e0d7ab8242ac7a27",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 7
   },
   {
    "doc_id": "medlineplus-003705",
@@ -6458,9 +6780,147 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-01-10",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:ce2c1c3c492868b13c9fba6c577ef800ce21d5d44af5f8a7e297d49b06a8d9ae",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:8e029e8f839c027f8262dbbaeb59e3f05b23fe3aff8c2ab989b855706c84c3e5",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003707",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Testosterone test",
+   "url": "https://medlineplus.gov/ency/article/003707.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003707.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2026-01-25",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:6c0baea6fedb43cda233c513ba53c401209b06d71aa63a5dd63dc15678ca2eab",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003708",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Luteinizing hormone (LH) blood test",
+   "url": "https://medlineplus.gov/ency/article/003708.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003708.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-08-18",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:205128f391fc0aa208d67227def99b4706199fe58e7d7591b82a6821ba4e1aad",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003710",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Follicle-stimulating hormone (FSH) blood test",
+   "url": "https://medlineplus.gov/ency/article/003710.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003710.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-08-18",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:f838fb531e6173518f7d6c89e885917ce29c5295086ca33d12d76b5cbfefe956",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003711",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Estradiol blood test",
+   "url": "https://medlineplus.gov/ency/article/003711.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003711.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-08-18",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:b02ef73ab541ee0149f49da0d81fe53527a7b7716b6361505fe4521440dcd949",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003714",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Serum progesterone",
+   "url": "https://medlineplus.gov/ency/article/003714.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003714.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2025-05-22",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:3be0c2fcf9112b4cdd916d52aa7ff2bb2c1c6074a18e5183272bd91676a8c510",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-003717",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "DHEA-sulfate test",
+   "url": "https://medlineplus.gov/ency/article/003717.htm",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/ency/article/003717.htm"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2026-01-25",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:5c508c77c9516e9e9969784fd23c98c4115a32395e40162d7d8ae2450e6285ab",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6481,9 +6941,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-08-07",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:6df3f081547e3b0ad8b46a7e880f313f4c6a910653ab4bc1d80e7ffd0aae7104",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:6a5fd4b71008f2baa048d3fbafff2f0d5a0873c99b3a01a8ca2ec1357dc16385",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6504,9 +6964,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-08-07",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:396978363582916ea60c32da94299e5cc7a7acdef42957d6ccb2ee9012562d2e",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:dc5ac2ae0f13c5ec56b7a984b69172700aa2ab3410e57ecf5a3286e22677ead7",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6527,9 +6987,9 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-08-07",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:9a4707bfb629737061ff8344e3448053d6c8d114cb160644838715c31d2663e9",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:9cb2b5c8b4394862953a34f6aed4ba322387c147fe8a5473af901a80c2db3555",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
@@ -6550,15 +7010,61 @@
    "jurisdiction": "us",
    "language": "en",
    "revised": "2026-08-07",
-   "retrieved_at": "2026-10-29",
-   "next_review_due": "2027-04-29",
-   "checksum": "sha256:abd8a443e3c0f0300c9a8d6d4efc2311788ec6d695006737038dd1973ed52150",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:9dbe86747655da8e54da80ac84bc5b646fe05495814621123a68895b5144f79b",
    "licence": {
     "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
     "redistributable": true,
     "evidence_url": "https://medlineplus.gov/copyright.html"
    },
    "chunks": 6
+  },
+  {
+   "doc_id": "medlineplus-lab-insulin-in-blood-test",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "Insulin in Blood Test",
+   "url": "https://medlineplus.gov/lab-tests/insulin-in-blood-test/",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/lab-tests/insulin-in-blood-test/"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2026-12-02",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:a764db75d63de4b23a49c686cc285cefcf283901dcf4a28b0880320fd1aa83bd",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 10
+  },
+  {
+   "doc_id": "medlineplus-lab-shbg-blood-test",
+   "source": "MedlinePlus (NLM)",
+   "tier": "compendium",
+   "title": "SHBG Blood Test",
+   "url": "https://medlineplus.gov/lab-tests/shbg-blood-test/",
+   "identifier": {
+    "type": "web",
+    "value": "https://medlineplus.gov/lab-tests/shbg-blood-test/"
+   },
+   "jurisdiction": "us",
+   "language": "en",
+   "revised": "2026-12-02",
+   "retrieved_at": "2026-12-02",
+   "next_review_due": "2027-06-02",
+   "checksum": "sha256:f444ddcf246e2c5a0deac8474f0685aaf02013430b67777677cac0395e78c346",
+   "licence": {
+    "name": "US federal work \u2014 public domain (NLM MedlinePlus)",
+    "redistributable": true,
+    "evidence_url": "https://medlineplus.gov/copyright.html"
+   },
+   "chunks": 8
   },
   {
    "doc_id": "medlineplus-sym-000505",

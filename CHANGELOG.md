@@ -76,6 +76,18 @@ Follow-up to the 2026-11-28 round, closing the two gaps it named as unfinished.
 - **Coverage sentences are true for matches too.** A criterion that matched no longer
   carries failure phrasing ("is not below") in the assessment payload, and a `present:
   false` criterion is described by presence rather than by a number.
+- **Coverage explanations cite the branch that mattered, and confirm lines are next steps.** For
+  an `any` rule only the branch the report came closest to satisfying is shown, rather than every
+  branch's misses. A pattern's `confirm:` text is not gated against evidence the way a safety note
+  is, so those lines are written as next steps ("repeat the potassium on a sample without red cell
+  breakdown") — a physiological assertion there moved into a gated safety note.
+- **Source conflicts recorded:** chloride (98–107 vs 96–106) and sodium (135–145 vs 136–144)
+  between the dedicated pages and the metabolic panel. The dedicated page supplies the catalogue
+  fallback, the printed interval still wins, and neither number is averaged.
+- **Navigation is not corpus content.** MedlinePlus `/lab-tests/` pages end their sections with
+  "Learn more about <link>"; that link text was becoming a chunk tagged *reference interval*, and
+  the testosterone-interpretation chunk was missing from the gonadal referral. Both fixed, with
+  regression tests.
 - 191 tests, 73/73 contract checks.
 
 ### 2026-11-28 — the real-report fixes

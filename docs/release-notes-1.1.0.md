@@ -4,8 +4,11 @@ Released 2026-12-03. Local, open weights only, cited clinical decision support. 
 about the part of the job that has nothing to do with prose: whether the engine can even *name*
 what a laboratory printed, and whether it says honestly what it did with each result.
 
-Everything here is measured on the repository's own artifacts. There is still **no clinical
-accuracy claim** and **0 clinician-labelled cases** — see *What this release does not claim*.
+Every number here is either reproduced from the repository's own files (rules, corpus, tests,
+contract set) or comes from running one local laboratory report through the app. The report itself
+is a clinical upload and is **not shipped in the repository**; §*The report this release was built
+against* says how to reproduce those figures. There is still **no clinical accuracy claim** and
+**0 clinician-labelled cases** — see *What this release does not claim*.
 
 ## The short version
 
@@ -18,9 +21,11 @@ accuracy claim** and **0 clinician-labelled cases** — see *What this release d
 | Contract checks | 73/73 | **73/73** (same set) |
 | Rule audit | 0 issues | **0 issues, 0 stale** |
 
-On the 16-page NPAAC report that drove this release — 67 results — the engine resolved **36 → 63**
-of the printed names and had a cited rule for **34 → 54** of the analytes. The 12 results it still
-cannot interpret are listed in the coverage panel rather than passed over in silence.
+On the 16-page NPAAC report that drove this release — 67 printed results — the engine resolved
+**36 → 63** distinct analyte names and had a cited rule for **34 → 54** of them. Of the 67 results,
+**12 still have no interpretation**: 3 printed names the catalogue cannot resolve (haemolysis index,
+urine creatinine ratio, total-cholesterol/HDL ratio) and 9 analytes with no rule. Both lists are
+shown in the coverage panel rather than passed over in silence.
 
 ## What a practitioner will notice
 
@@ -133,6 +138,14 @@ date, retrieval date, next-review date and checksum.
   iodine 155 µg/L is not below 100 µg/L. A urine iodine result is reported per litre, so a dilute
   sample understates it…"*
 
+## The report this release was built against
+
+The driving artifact is a 16-page Sonic/NPAAC panel with 67 results, uploaded locally; it is a
+clinical document and is not in the repository. To reproduce the figures above, upload any report
+of similar shape and read the coverage panel, or run the same panel through
+`materia recommend <case.json>`; the rules, catalogue and corpus that produce them are all
+committed. Nothing in the release depends on the specific patient data.
+
 ## What this release does not claim
 
 - **No clinical accuracy.** The vignette set is self-authored and synthetic; clinician labels
@@ -140,7 +153,6 @@ date, retrieval date, next-review date and checksum.
 - **Not every analyte is covered.** 9 analytes on the test report have no rule and 3 printed names
   still do not canonicalise (haemolysis index, urine creatinine ratio, total-cholesterol/HDL ratio).
   The coverage panel reports both.
-- **The chat layer is a contract, not a prose model.** On the 60-question held-out open set the
-  deterministic responder answers 0/60 and MiniCPM5-2B Q8 scores 45/60 = 75.0% [62.8, 84.2], with
-  14 answers produced and rejected by the citation gate. Fine-tuning was not part of this release;
-  the measured failure is citation discipline, not missing medical knowledge.
+- **The chat layer is a contract, not a prose model.** Its grounded-chat contracts are unchanged
+  from 1.0.0 — 29/29 single-turn and 17/17 multi-turn — and it now answers questions about a named
+  analyte. Fine-tuning is not part of this release.

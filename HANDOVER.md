@@ -16,7 +16,7 @@
 > that separates *interpreted* / *rule checked, no match* / *no rule exists*, age+sex read from
 > the header, one-click confirm for clean values, and analyte-aware chat. Corpus 404 docs /
 > 5,342 chunks; 44 patterns / 51 options; 196 tests; 73/73 contract checks. See CHANGELOG
-> "Unreleased — 2026-11-28" for the defect list.
+> "2026-11-28 — the real-report fixes" for the defect list.
 >
 > **2026-11-06 — 1.0.0 local product.** 24 patterns / 31 options; 73/73 contract checks;
 > 164 tests; CPU-only chat (MiniCPM5-2B Q4/Q8, no GPU); default synthetic nutrient/lipid sample;

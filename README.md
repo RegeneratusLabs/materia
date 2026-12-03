@@ -1,6 +1,6 @@
 # materia
 
-**1.0.0 local product.** A cited clinical decision-support engine for naturopathic and
+**1.1.0 local product.** A cited clinical decision-support engine for naturopathic and
 integrative practitioners.
 Blood tests in; cited patterns, supplement/herb options, safety screens and a grounded
 conversation out.

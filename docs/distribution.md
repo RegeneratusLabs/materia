@@ -1,3 +1,7 @@
+> This page documents the **1.0.0** packaging record and is kept as history. A 1.1.0
+> tarball has not been built; `bash scripts/build_release.sh` is the entry point if one
+> is needed.
+
 # materia — local product 1.0.0
 
 A self-contained, local-only clinical decision-support product. One process, one browser tab,

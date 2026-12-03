@@ -211,7 +211,7 @@ that contains no dose at all.
 - `materia/rules/critical_values.yaml` — adult critical limits from a CC-BY survey of hospital
   point-of-care policies (`pmc-pmc13115040`). A critical value withholds supplement/herb options,
   keeps referral/lifestyle steps, and raises a critical banner in the Plan and chat.
-- Tests: 164 passing; citation integrity, dose support, note support, pattern matching, veto
+- Tests: 196 passing; citation integrity, dose support, note support, pattern matching, veto
   behaviour, chat citation rejection, review API.
 - 44 patterns / 51 options (10 supplement-herb, 6 lifestyle, 35 referral).
 

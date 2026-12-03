@@ -1,6 +1,6 @@
 # NOTICE
 
-**materia 1.0.0** — local clinical decision-support product.
+**materia 1.1.0** — local clinical decision-support product.
 
 This repository is an internal evaluation build. No license is granted to redistribute the
 code or the bundled corpus beyond the rights recorded in `corpus/manifest.json`. Contact the
